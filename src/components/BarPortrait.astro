@@ -1,0 +1,353 @@
+---
+/*
+  Retrato em barras: a foto vira uma meia-tinta feita só de barras de pontas redondas, alinhadas pela base.
+  Cada célula da grade leva uma barra; o comprimento vem do tom da foto naquele ponto
+  (no tema claro, traço escuro onde a foto é escura; no escuro, traço claro onde ela é clara).
+  - entrada: as barras começam em alturas soltas e se acomodam, coluna a coluna, até o rosto aparecer;
+  - cursor: perto dele as barras abaixam até virar ponto e ficam índigo;
+  - rolagem: o retrato inteiro abaixa conforme a abertura sai da tela;
+  - celular (sem cursor): uma faixa lenta passa de cima a baixo.
+  Com movimento reduzido, a imagem sai parada.
+*/
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** ponto da foto que fica no centro do quadro (0 a 1) */
+  focus?: [number, number];
+  /** aproximação sobre o recorte "cover" (1 = foto inteira cabendo) */
+  zoom?: number;
+  class?: string;
+}
+const { src, alt, focus = [0.6, 0.34], zoom = 1, class: cls } = Astro.props;
+const img = await getImage({ src, width: 640, format: 'webp' });
+---
+
+<div
+  class:list={['bp', cls]}
+  data-bp
+  data-src={img.src}
+  data-fx={focus[0]}
+  data-fy={focus[1]}
+  data-zoom={zoom}
+  role="img"
+  aria-label={alt}
+>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+  let stops: (() => void)[] = [];
+
+  /** média da vizinhança (caixa de lado 2r+1), em duas passadas */
+  function boxBlur(src: Float32Array, w: number, h: number, r: number) {
+    const tmp = new Float32Array(src.length);
+    const out = new Float32Array(src.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        let n = 0;
+        for (let k = Math.max(0, x - r); k <= Math.min(w - 1, x + r); k++, n++) sum += src[y * w + k];
+        tmp[y * w + x] = sum / n;
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < h; y++) {
+        let sum = 0;
+        let n = 0;
+        for (let k = Math.max(0, y - r); k <= Math.min(h - 1, y + r); k++, n++) sum += tmp[k * w + x];
+        out[y * w + x] = sum / n;
+      }
+    }
+    return out;
+  }
+
+  function portrait(box: HTMLElement) {
+    const canvas = box.querySelector('canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const touch = matchMedia('(hover: none)').matches;
+    const fx = Number(box.dataset.fx);
+    const fy = Number(box.dataset.fy);
+    const zoom = Number(box.dataset.zoom) || 1;
+
+    let img: HTMLImageElement | null = null;
+    let W = 0;
+    let H = 0;
+    let cell = 10;
+    let cols = 0;
+    let rows = 0;
+    let ox = 0;
+    let oy = 0;
+    let lum = new Float32Array(0); // tom da foto por célula, já esticado (0 escuro, 1 claro)
+    let target = new Float32Array(0); // comprimento de repouso (0 a 1)
+    let h = new Float32Array(0); // comprimento atual
+    let delay = new Float32Array(0); // atraso da entrada por célula, em ms
+    let fg = '#141412';
+    let ok = '#33456B';
+    let dark = false;
+    let born = -1;
+    let raf = 0;
+    let visible = false;
+    let px: number | null = null; // cursor dentro do quadro, em px
+    let py = 0;
+    let fall = 1; // 1 = abertura na tela; cai para perto de 0 conforme rola
+
+    const readTheme = () => {
+      const cs = getComputedStyle(document.documentElement);
+      fg = cs.getPropertyValue('--fg').trim() || fg;
+      ok = cs.getPropertyValue('--ok').trim() || ok;
+      dark = document.documentElement.dataset.luz === 'apagada';
+      for (let i = 0; i < lum.length; i++) {
+        const v = dark ? lum[i] : 1 - lum[i];
+        target[i] = Math.pow(v, 1.5);
+      }
+    };
+
+    const sample = () => {
+      if (!img || !cols || !rows) return;
+      const off = document.createElement('canvas');
+      off.width = cols;
+      off.height = rows;
+      const o = off.getContext('2d', { willReadFrequently: true });
+      if (!o) return;
+      // recorte "cover" em volta do ponto de foco
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const s = Math.max(cols / iw, rows / ih) * zoom;
+      const sw = cols / s;
+      const sh = rows / s;
+      const sx = Math.min(Math.max(fx * iw - sw / 2, 0), iw - sw);
+      const sy = Math.min(Math.max(fy * ih - sh / 2, 0), ih - sh);
+      o.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
+      const d = o.getImageData(0, 0, cols, rows).data;
+      const raw = new Float32Array(cols * rows);
+      for (let i = 0; i < raw.length; i++) raw[i] = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255;
+      // a foto é quente e lavada: três quartos esticados entre os percentis 3 e 97, um quarto equalizado
+      // (posição de cada tom na fila de todos), que abre os meios-tons do rosto
+      const sorted = Float32Array.from(raw).sort();
+      const n = sorted.length;
+      const lo = sorted[Math.floor(n * 0.03)];
+      const hi = sorted[Math.floor(n * 0.97)];
+      const rank = (v: number) => {
+        let a = 0;
+        let b = n;
+        while (a < b) {
+          const m = (a + b) >> 1;
+          if (sorted[m] < v) a = m + 1;
+          else b = m;
+        }
+        return a / n;
+      };
+      lum = raw.map((v) => 0.75 * Math.min(1, Math.max(0, (v - lo) / (hi - lo || 1))) + 0.25 * rank(v));
+      // máscara de nitidez forte: o rosto e o céu têm quase o mesmo tom, então o que desenha o rosto
+      // é a diferença de cada célula para a vizinhança (olhos, óculos, boca, contorno do cabelo)
+      const rad = Math.max(2, Math.round(Math.min(cols, rows) / 28));
+      const blur = boxBlur(lum, cols, rows, rad);
+      lum = lum.map((v, i) => Math.min(1, Math.max(0, v + 1.6 * (v - blur[i]))));
+      target = new Float32Array(lum.length);
+      readTheme();
+    };
+
+    const build = () => {
+      W = box.clientWidth;
+      H = box.clientHeight;
+      if (!W || !H) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = W < 640 ? 7 : 8;
+      cols = Math.floor(W / cell);
+      rows = Math.floor(H / cell);
+      ox = (W - cols * cell) / 2;
+      oy = (H - rows * cell) / 2;
+      const n = cols * rows;
+      const settled = born >= 0 || reduce;
+      h = new Float32Array(n);
+      delay = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        h[i] = Math.random() * 0.5;
+        delay[i] = (i % cols) * 9 + Math.random() * 380;
+      }
+      sample();
+      if (settled) h.set(target);
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const lw = cell * 0.44;
+      const room = cell - lw; // comprimento útil; a ponta redonda completa o resto
+      const R = Math.max(90, Math.min(W, H) * 0.22);
+      const accent: number[] = [];
+      ctx.lineCap = 'round';
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = fg;
+      ctx.beginPath();
+      for (let r = 0; r < rows; r++) {
+        const base = oy + (r + 1) * cell - lw / 2;
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          // onde a foto é quase branca não vai traço nenhum: o vazio também desenha
+          if (h[i] < 0.06) continue;
+          const x = ox + c * cell + cell / 2;
+          if (px !== null) {
+            const dx = x - px;
+            const dy = base - py;
+            if (dx * dx + dy * dy < R * R * 0.42 && h[i] > 0.02) {
+              accent.push(i);
+              continue;
+            }
+          }
+          ctx.moveTo(x, base);
+          ctx.lineTo(x, base - h[i] * room);
+        }
+      }
+      ctx.stroke();
+      if (accent.length) {
+        ctx.strokeStyle = ok;
+        ctx.beginPath();
+        for (const i of accent) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = ox + c * cell + cell / 2;
+          const base = oy + (r + 1) * cell - lw / 2;
+          ctx.moveTo(x, base);
+          ctx.lineTo(x, base - h[i] * room);
+        }
+        ctx.stroke();
+      }
+    };
+
+    const frame = (t: number) => {
+      raf = 0;
+      if (!visible || !cols) return;
+      if (born < 0) born = t;
+      const since = t - born;
+      const R = Math.max(90, Math.min(W, H) * 0.22);
+      const s2 = 2 * (R / 2) * (R / 2);
+      // faixa lenta para quem não tem cursor
+      const band = touch && px === null ? (((t / 1000) * 0.09) % 1.3) * H - 0.15 * H : null;
+      let moving = band !== null;
+      for (let r = 0; r < rows; r++) {
+        const y = oy + (r + 0.5) * cell;
+        const bandK = band !== null ? Math.exp(-((y - band) * (y - band)) / (2 * 34 * 34)) * 0.75 : 0;
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          if (since < delay[i]) {
+            moving = true;
+            continue;
+          }
+          let goal = target[i] * fall * (1 - bandK);
+          if (px !== null) {
+            const dx = ox + (c + 0.5) * cell - px;
+            const dy = y - py;
+            goal *= 1 - Math.exp(-(dx * dx + dy * dy) / s2) * 0.94;
+          }
+          const step = (goal - h[i]) * 0.11;
+          h[i] += step;
+          if (Math.abs(step) > 0.0004) moving = true;
+        }
+      }
+      draw();
+      // parado e sem nada mexendo: o laço dorme até o próximo evento
+      if (moving || px !== null) raf = requestAnimationFrame(frame);
+    };
+
+    const kick = () => {
+      if (reduce) return draw();
+      if (!raf && visible) raf = requestAnimationFrame(frame);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const b = box.getBoundingClientRect();
+      const x = e.clientX - b.left;
+      const y = e.clientY - b.top;
+      const inside = x > -60 && y > -60 && x < W + 60 && y < H + 60;
+      px = inside ? x : null;
+      py = y;
+      kick();
+    };
+    const onLeave = () => {
+      px = null;
+      kick();
+    };
+    const onUp = (e: PointerEvent) => e.pointerType === 'touch' && onLeave();
+    const onScroll = () => {
+      const b = box.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -b.top / (b.height * 0.8)));
+      fall = 1 - p * 0.9;
+      kick();
+    };
+
+    const ro = new ResizeObserver(() => {
+      build();
+      draw();
+      kick();
+    });
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) kick();
+    });
+    // o tema pode mudar pelo botão do rodapé ou pelo aparelho
+    const mo = new MutationObserver(() => {
+      readTheme();
+      draw();
+      kick();
+    });
+
+    const start = () => {
+      build();
+      if (reduce) h.set(target);
+      draw();
+      ro.observe(box);
+      io.observe(box);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-luz'] });
+      if (reduce) return;
+      const zone = box.closest<HTMLElement>('section') ?? box;
+      zone.addEventListener('pointermove', onMove);
+      zone.addEventListener('pointerleave', onLeave);
+      zone.addEventListener('pointerup', onUp);
+      zone.addEventListener('pointercancel', onLeave);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      stops.push(() => {
+        zone.removeEventListener('pointermove', onMove);
+        zone.removeEventListener('pointerleave', onLeave);
+        zone.removeEventListener('pointerup', onUp);
+        zone.removeEventListener('pointercancel', onLeave);
+        removeEventListener('scroll', onScroll);
+      });
+    };
+
+    const pic = new Image();
+    pic.decoding = 'async';
+    pic.onload = () => {
+      img = pic;
+      start();
+    };
+    pic.src = box.dataset.src ?? '';
+
+    stops.push(() => {
+      pic.onload = null;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      mo.disconnect();
+    });
+  }
+
+  function stopAll() {
+    stops.forEach((s) => s());
+    stops = [];
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    stopAll();
+    document.querySelectorAll<HTMLElement>('[data-bp]').forEach(portrait);
+  });
+  document.addEventListener('astro:before-swap', stopAll);
+</script>

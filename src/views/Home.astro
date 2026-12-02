@@ -4,8 +4,7 @@ import Base from '../layouts/Base.astro';
 import perfil from '../assets/retratos/perfil.jpg';
 import copo from '../assets/retratos/copo.jpg';
 import Work from '../components/Work.astro';
-import Quiet from '../components/Quiet.astro';
-import Slits from '../components/Slits.astro';
+import BarPortrait from '../components/BarPortrait.astro';
 import rio from '../assets/retratos/rio.jpg';
 import { pad } from '../data/site';
 import { getArticles } from '../data/articles';
@@ -27,17 +26,16 @@ const onWall = projects.filter((p) => p.wall);
 <Base>
   <!-- abertura -->
   <section class="intro grid">
-    <Slits src={rio} alt={t.portrait} class="intro__portrait" />
-    <h1 class="intro__text" data-r style="--d:80ms">
-      {t.lead}{' '}
-      <span class="mute">{t.leadMute}</span>
-    </h1>
-    <div class="intro__meta" data-r style="--d:160ms">
-      <a class="pill pill--solid" href="#contato">{t.start}</a>
-      <a class="pill" href="#obras">{t.seeWork}</a>
-      <span class="intro__status"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{site.status}</span>
+    <BarPortrait src={rio} alt={t.portrait} focus={[0.6, 0.36]} zoom={1.5} class="intro__portrait" />
+    <div class="intro__copy">
+      <h1 class="intro__text" data-r style="--d:80ms">{t.lead}</h1>
+      <p class="intro__sub mute" data-r style="--d:160ms">{t.leadMute}</p>
+      <div class="intro__meta" data-r style="--d:240ms">
+        <a class="pill pill--solid" href="#contato">{t.start}</a>
+        <a class="pill" href="#obras">{t.seeWork}</a>
+        <span class="intro__status"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{site.status}</span>
+      </div>
     </div>
-    <Quiet />
   </section>
 
   <!-- com quem -->

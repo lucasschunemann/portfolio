@@ -8,8 +8,8 @@ O visual é de catálogo de exposição: cubo branco, texto pequeno, imagens com
 ## Visual
 Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/` guarda o kit, mas o logo e o copy do guia não valem mais.
 - Cores vêm de `brand/tokens.css` (importado em `Base.astro`); `global.css` aponta `--bg`, `--fg`, `--mute`, `--panel`, `--ok` para elas. O índigo (`--q-indigo` #33456B, `--q-indigo-claro` #9DB0D1) é a cor de ação. Frases como "sem pressa" ou "produto que precisa de calma" estão vetadas.
-- Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`). Na abertura, o retrato do rio em fatias (`src/components/Slits.astro`: as fatias abrem perto do cursor; no celular, uma onda passa sozinha) e o campo de barras embaixo.
-- Motion com barras (o Lucas curte motion design): campo interativo `src/components/Quiet.astro` (abertura abaixa, rodapé sobe), status com três barras, fios de seção desenhando, cortina nas imagens e linha do tempo no "Como funciona" (`steps()` em `site.ts`). Tudo para com movimento reduzido.
+- Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`). A abertura é um pôster: frase grande embaixo à esquerda e, na metade direita, o retrato do rio feito só de barras (`src/components/BarPortrait.astro`, canvas: meia-tinta com máscara de nitidez; entrada que se acomoda coluna a coluna, barras abaixam e ficam índigo perto do cursor, o retrato abaixa ao rolar, faixa lenta no celular, invertido no tema escuro).
+- Motion com barras (o Lucas curte motion design): campo interativo `src/components/Quiet.astro` no rodapé (as barras sobem perto do cursor), status com três barras, fios de seção desenhando, cortina nas imagens e linha do tempo no "Como funciona" (`steps()` em `site.ts`). Tudo para com movimento reduzido.
 
 ## Como trabalhar aqui
 

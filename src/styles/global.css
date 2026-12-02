@@ -242,61 +242,69 @@ html.luz-switch::view-transition-old(root) {
 }
 
 /* ==========================================================================
-   Abertura
+   Abertura: pôster. Frase grande embaixo à esquerda, retrato em barras (BarPortrait.astro) à direita
    ========================================================================== */
 .intro {
-  padding-top: clamp(120px, 24vh, 260px);
-  padding-bottom: clamp(96px, 16vh, 180px);
+  min-height: calc(100svh - 52px);
+  align-items: stretch;
 }
-.intro {
-  align-items: start;
-}
-/* retrato em fatias (Slits.astro): ocupa as três primeiras colunas, ao lado da frase */
 .intro__portrait {
-  grid-column: 1 / span 3;
-  grid-row: 1 / span 2;
-  margin-top: 0.4em;
-  max-width: 300px;
+  grid-column: 7 / -1;
+  grid-row: 1;
+  position: relative;
+  margin-right: calc(-1 * var(--pad));
+  touch-action: pan-y;
 }
-.intro__portrait svg {
-  display: block;
+.intro__portrait canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  overflow: visible;
+  height: 100%;
+}
+.intro__copy {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  align-self: end;
+  padding: 120px 0 clamp(40px, 8vh, 96px);
 }
 .intro__text {
-  grid-column: 4 / span 7;
-  font-size: clamp(24px, 2.6vw, 42px);
-  line-height: 1.14;
-  letter-spacing: -0.028em;
+  font-size: clamp(36px, 4.1vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  max-width: 11.5em;
+}
+.intro__sub {
+  margin-top: clamp(20px, 3vh, 32px);
+  max-width: 31em;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.42;
   text-wrap: pretty;
 }
 .intro__meta {
-  grid-column: 4 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  margin-top: 36px;
+  margin-top: clamp(28px, 4vh, 44px);
   font-size: 13px;
   align-items: baseline;
 }
 @media (max-width: 760px) {
   .intro {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
-  .intro__text,
-  .intro__meta {
-    grid-column: 1 / -1;
+    min-height: 0;
   }
   .intro__portrait {
-    grid-column: 1 / span 2;
-    grid-row: auto;
-    margin: 0 0 32px;
+    grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--pad));
+    aspect-ratio: 4 / 5;
+  }
+  .intro__copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 28px 0 88px;
   }
   .intro__text {
-    font-size: 25px;
+    font-size: 36px;
   }
 }
 
@@ -1030,15 +1038,7 @@ html.luz-switch::view-transition-old(root) {
 .quiet .quiet__last {
   fill: var(--ok);
 }
-.intro {
-  align-items: start;
-}
-@media (max-width: 760px) {
-  .quiet {
-    height: 180px;
-    margin-top: 64px;
-  }
-}
+
 
 /* ==========================================================================
    Botões
