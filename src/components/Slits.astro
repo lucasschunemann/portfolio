@@ -1,0 +1,152 @@
+---
+/*
+  Retrato em fatias: a foto aparece através de barras verticais de pontas redondas, as mesmas do campo da abertura.
+  Em repouso as fatias ficam estreitas; perto do cursor elas alargam até se juntar e a foto fica inteira.
+  Sem cursor (celular), uma onda lenta atravessa o retrato. Com movimento reduzido, fica parado.
+  Tudo em unidades do viewBox (200 × 300), então o SVG escala sozinho e já sai desenhado do servidor.
+*/
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: cls } = Astro.props;
+const img = await getImage({ src, width: 800, format: 'webp' });
+
+const N = 10;
+const VW = 200;
+const VH = 300;
+const step = VW / N;
+const rest = step * 0.56;
+const id = `slits-${Math.random().toString(36).slice(2, 8)}`;
+const bars = Array.from({ length: N }, (_, i) => ({ x: i * step + (step - rest) / 2, w: rest, rx: rest / 2 }));
+---
+
+<figure class:list={['slits', cls]} data-slits>
+  <svg viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={alt}>
+    <defs>
+      <clipPath id={id}>
+        {bars.map((b) => <rect x={b.x} y="0" width={b.w} height={VH} rx={b.rx} />)}
+      </clipPath>
+    </defs>
+    <image href={img.src} width={VW} height={VH} preserveAspectRatio="xMidYMid slice" clip-path={`url(#${id})`} />
+  </svg>
+</figure>
+
+<script>
+  let stops: (() => void)[] = [];
+
+  function slits(box: HTMLElement) {
+    const rects = [...box.querySelectorAll<SVGRectElement>('clipPath rect')];
+    const svg = box.querySelector('svg');
+    if (!rects.length || !svg) return;
+    const N = rects.length;
+    const VW = 200;
+    const VH = 300;
+    const step = VW / N;
+    const rest = step * 0.56;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return; // o desenho do servidor já é o estado parado
+
+    // abertura de cada fatia (0 = estreita, 1 = junta com as vizinhas) e altura (entrada)
+    const open = rects.map(() => 0);
+    let pointer: number | null = null; // x do cursor em unidades do viewBox
+    let inside = false;
+    let raf = 0;
+    let visible = false;
+    let born = -1;
+
+    const near = (x: number, i: number, spread: number) => {
+      const d = (i + 0.5) * step - x;
+      return Math.exp(-(d * d) / (2 * spread * spread));
+    };
+
+    const frame = (t: number) => {
+      raf = 0;
+      if (!visible) return;
+      if (born < 0) born = t;
+      const sec = t / 1000;
+      const since = t - born;
+      // sem cursor, uma onda lenta passa pelo retrato, de um lado para o outro
+      const ghost = pointer === null ? (Math.sin(sec * 0.45) * 0.5 + 0.5) * VW : null;
+      rects.forEach((r, i) => {
+        let k = 0;
+        if (pointer !== null) k = inside ? Math.min(1, near(pointer, i, 70) * 1.5) : near(pointer, i, 55) * 0.6;
+        else if (ghost !== null) k = near(ghost, i, 34) * 0.7;
+        open[i] += (k - open[i]) * 0.1;
+        // entrada: as fatias sobem da base, uma depois da outra
+        const grow = Math.min(1, Math.max(0, (since - i * 55) / 900));
+        const h = VH * (1 - Math.pow(1 - grow, 3));
+        const breath = 1 + Math.sin(sec * 1.1 + i * 0.6) * 0.04 * (1 - open[i]);
+        // aberta, cada fatia passa um pouco da vizinha para não sobrar fio entre elas
+        const w = (rest + (step + 0.5 - rest) * open[i]) * breath;
+        r.setAttribute('x', String(i * step + (step - w) / 2));
+        r.setAttribute('width', String(w));
+        r.setAttribute('y', String(VH - h));
+        r.setAttribute('height', String(h));
+        r.setAttribute('rx', String((w / 2) * (1 - open[i] * 0.9)));
+      });
+      raf = requestAnimationFrame(frame);
+    };
+
+    const kick = () => {
+      if (!raf && visible) raf = requestAnimationFrame(frame);
+    };
+    const toBox = (e: PointerEvent) => {
+      const b = svg.getBoundingClientRect();
+      inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+      return ((e.clientX - b.left) / b.width) * VW;
+    };
+    const onMove = (e: PointerEvent) => {
+      pointer = toBox(e);
+      kick();
+    };
+    const onLeave = () => {
+      pointer = null;
+      inside = false;
+      kick();
+    };
+    const onUp = (e: PointerEvent) => e.pointerType === 'touch' && onLeave();
+
+    // antes do primeiro quadro, as fatias ficam na base para a entrada não piscar
+    rects.forEach((r) => {
+      r.setAttribute('y', String(VH));
+      r.setAttribute('height', '0');
+    });
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) kick();
+    });
+    io.observe(box);
+
+    const zone = box.closest<HTMLElement>('section') ?? box;
+    zone.addEventListener('pointermove', onMove);
+    zone.addEventListener('pointerleave', onLeave);
+    zone.addEventListener('pointerup', onUp);
+    zone.addEventListener('pointercancel', onLeave);
+
+    stops.push(() => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      zone.removeEventListener('pointermove', onMove);
+      zone.removeEventListener('pointerleave', onLeave);
+      zone.removeEventListener('pointerup', onUp);
+      zone.removeEventListener('pointercancel', onLeave);
+    });
+  }
+
+  function stopAll() {
+    stops.forEach((s) => s());
+    stops = [];
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    stopAll();
+    document.querySelectorAll<HTMLElement>('[data-slits]').forEach(slits);
+  });
+  document.addEventListener('astro:before-swap', stopAll);
+</script>

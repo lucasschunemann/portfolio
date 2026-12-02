@@ -5,6 +5,8 @@ import perfil from '../assets/retratos/perfil.jpg';
 import copo from '../assets/retratos/copo.jpg';
 import Work from '../components/Work.astro';
 import Quiet from '../components/Quiet.astro';
+import Slits from '../components/Slits.astro';
+import rio from '../assets/retratos/rio.jpg';
 import { pad } from '../data/site';
 import { getArticles } from '../data/articles';
 import { content, href, ui, type Lang } from '../i18n';
@@ -25,6 +27,7 @@ const onWall = projects.filter((p) => p.wall);
 <Base>
   <!-- abertura -->
   <section class="intro grid">
+    <Slits src={rio} alt={t.portrait} class="intro__portrait" />
     <h1 class="intro__text" data-r style="--d:80ms">
       {t.lead}{' '}
       <span class="mute">{t.leadMute}</span>

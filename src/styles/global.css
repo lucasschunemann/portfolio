@@ -248,6 +248,23 @@ html.luz-switch::view-transition-old(root) {
   padding-top: clamp(120px, 24vh, 260px);
   padding-bottom: clamp(96px, 16vh, 180px);
 }
+.intro {
+  align-items: start;
+}
+/* retrato em fatias (Slits.astro): ocupa as três primeiras colunas, ao lado da frase */
+.intro__portrait {
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 2;
+  margin-top: 0.4em;
+  max-width: 300px;
+}
+.intro__portrait svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  overflow: visible;
+}
 .intro__text {
   grid-column: 4 / span 7;
   font-size: clamp(24px, 2.6vw, 42px);
@@ -272,6 +289,11 @@ html.luz-switch::view-transition-old(root) {
   .intro__text,
   .intro__meta {
     grid-column: 1 / -1;
+  }
+  .intro__portrait {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    margin: 0 0 32px;
   }
   .intro__text {
     font-size: 25px;

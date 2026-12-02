@@ -49,6 +49,7 @@ export const ui = {
     },
     home: {
       lead: 'Desenho produtos digitais e sites que as pessoas entendem de primeira.',
+      portrait: 'Lucas Schünemann sorrindo, encostado num guarda-corpo à beira de um rio',
       leadMute:
         'Sou Lucas, product designer em Blumenau. Ajudo startups, SaaS e negócios a sair da ideia e chegar numa interface clara, pronta para desenvolvimento ou já publicada.',
       start: 'Iniciar um projeto →',
@@ -140,6 +141,7 @@ export const ui = {
     },
     home: {
       lead: 'I design digital products and websites that people understand the first time.',
+      portrait: 'Lucas Schünemann smiling, leaning on a railing by a river',
       leadMute:
         "I'm Lucas, a product designer in Blumenau, Brazil. I help startups, SaaS companies and businesses get from an idea to a clear interface, ready for development or already live.",
       start: 'Start a project →',
