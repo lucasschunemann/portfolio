@@ -1,18 +1,15 @@
-# Quieto, estúdio do Lucas Schünemann
+# Portfólio do Lucas Schünemann
 
-Site estático em Astro 7 (pt-BR). Objetivo: **atrair clientes** (produto, UX/UI, design systems e sites).
-Desde 20/11/2026 o site é da Quieto, o estúdio do Lucas: só a marca mudou (nome, logo, cores, favicon, texto em "a gente").
-O visual continua de catálogo de exposição: cubo branco, texto pequeno, imagens como obras na parede.
+Site estático em Astro 7 (pt-BR e inglês). Objetivo: **atrair clientes** (produto, UX/UI, design systems e sites).
+O site é pessoal, em primeira pessoa ("eu" / "I"). De 20/11 a 02/12/2026 ele foi da Quieto, um estúdio; o Lucas voltou atrás e o texto voltou a ser dele. Não reintroduzir voz de estúdio ("a gente", "we") nem o nome Quieto.
+O visual é de catálogo de exposição: cubo branco, texto pequeno, imagens como obras na parede.
 **Menos é mais:** antes de acrescentar, veja o que dá para tirar.
 
-## Marca
-`brand/` tem o kit da Quieto. Do guia (`brand/QUIETO-BRAND.md`) vale **só a marca**: logo, cores e fontes.
-**Não aplicar** o layout, a estrutura de páginas, a especificação de componentes nem os exemplos de copy do guia
-(decisão do Lucas em 20/11/2026: a versão anterior do site era melhor, e frases como "sem pressa" ou "produto que precisa de calma" estão vetadas).
-- Cores vêm de `brand/tokens.css` (importado em `Base.astro`); `global.css` aponta `--bg`, `--fg`, `--mute`, `--panel`, `--ok` para elas. No site, o índigo (`--q-indigo` #33456B, `--q-indigo-claro` #9DB0D1) ocupa o lugar do musgo e da sálvia (20/11/2026).
-- Voz de estúdio: o Lucas aparece só na ficha do Sobre ("Fundador"), na assinatura dos textos e nos depoimentos (que não se reescrevem). Sem retratos na home.
-- Logo em `src/components/Logo.astro`; a barra baixa fica índigo claro no tema escuro.
-- Motion com as barras do símbolo (o Lucas curte motion design): campo interativo `src/components/Quiet.astro` (abertura abaixa, rodapé sobe), status com três barras, fios de seção desenhando, cortina nas imagens e linha do tempo no "Como funciona" (`steps()` em `site.ts`). Tudo para com movimento reduzido.
+## Visual
+Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/` guarda o kit, mas o logo e o copy do guia não valem mais.
+- Cores vêm de `brand/tokens.css` (importado em `Base.astro`); `global.css` aponta `--bg`, `--fg`, `--mute`, `--panel`, `--ok` para elas. O índigo (`--q-indigo` #33456B, `--q-indigo-claro` #9DB0D1) é a cor de ação. Frases como "sem pressa" ou "produto que precisa de calma" estão vetadas.
+- Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`); a abertura tem o campo de barras no lugar da foto.
+- Motion com barras (o Lucas curte motion design): campo interativo `src/components/Quiet.astro` (abertura abaixa, rodapé sobe), status com três barras, fios de seção desenhando, cortina nas imagens e linha do tempo no "Como funciona" (`steps()` em `site.ts`). Tudo para com movimento reduzido.
 
 ## Como trabalhar aqui
 
@@ -38,7 +35,7 @@ O visual continua de catálogo de exposição: cubo branco, texto pequeno, image
 | Textos/artigos (um Markdown cada) | `src/content/artigos/*.md` |
 | Imagens e vídeos das obras (pranchas já compostas) | `src/assets/work/<slug>/` |
 | Retratos | `src/assets/retratos/` |
-| Marca (guia, tokens, movimento, símbolo) | `brand/` · logo em `src/components/Logo.astro` |
+| Tokens de cor e movimento (kit antigo da Quieto) | `brand/` |
 | Home / obra / textos | `src/views/Home.astro`, `Room.astro`, `Texts.astro`, `Text.astro` |
 | Figura da obra (layouts `full/right/left/center`, imagem ou vídeo) | `src/components/Fig.astro` |
 | Diagrama do Acompanha | `src/components/Diagram.astro` |

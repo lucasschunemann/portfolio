@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import { content, href, ui, type Lang } from '../i18n';
 
 interface Props {
@@ -21,7 +20,7 @@ const other = lang === 'pt' ? 'en' : 'pt-BR';
 ---
 
 <header class="top grid">
-  <Logo class="top__name" lang={lang} intro={Astro.url.pathname === href(lang, '/')} />
+  <a class="top__name" href={href(lang, '/')} aria-label={t.logo}>{site.name}</a>
   <span class="top__role mute">{site.role}</span>
   <span class="top__place mute">
     Blumenau <span class="mono" data-clock aria-label={t.clock}>--<i>:</i>--</span>

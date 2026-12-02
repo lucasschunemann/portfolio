@@ -3,11 +3,11 @@
 // Depoimentos: o texto original fica em site.ts e não muda; `quote.text` aqui é a tradução, exibida como tal.
 
 export const site = {
-  role: 'Product design studio',
+  role: 'Product designer, UX/UI',
   city: 'Blumenau, Brazil',
   status: 'Next opening: December',
   description:
-    'Quieto is a design studio in Blumenau, Brazil. We design digital products, design systems and websites for startups, SaaS and B2B companies, a few projects at a time.',
+    'Lucas Schünemann, product designer in Blumenau, Brazil. Digital products, design systems and websites for startups, SaaS and B2B companies, from discovery to an interface ready for development.',
 };
 
 /** mesma ordem de `services` em site.ts */
@@ -30,21 +30,21 @@ export const services = [
 ];
 
 export const process = [
-  { title: 'Conversation', text: 'We learn about the business, who will use it and what needs to change. Scope and timeline come out of this.' },
+  { title: 'Conversation', text: 'I learn about the business, who will use it and what needs to change. Scope and timeline come out of this.' },
   { title: 'Structure', text: 'Journey mapping and information architecture: what goes in, in what order and why.' },
   { title: 'Interface', text: 'Prototype and high fidelity in Figma, or straight in Framer for websites. You see and comment at every stage.' },
   { title: 'Delivery', text: 'Handoff to the development team, or the site published on your domain.' },
 ];
 
 export const bio = [
-  'Quieto is a product design studio in Blumenau, Brazil. We stay with each project from research to handoff, which is why we take on only a few clients at a time.',
-  'At neth!, a digital health and wellbeing startup, we handle product direction, Figma prototyping, the roadmap and the development team.',
-  'At Área Central, we built a cross-platform design system that unified visual and interaction patterns across several products and shortened the path from design to development. We also restructured the document viewing flow of a complex platform, reducing friction on the main screens and increasing task completion.',
-  'Most of our projects are B2B data platforms and websites.',
+  "I'm a product designer focused on UX/UI with more than five years of experience, and co-founder and CPO of neth!, a digital health and wellbeing startup.",
+  'At neth! I handle product direction, Figma prototyping, the roadmap and managing the development team.',
+  'At Área Central, as a UX/UI designer, I led the creation of a cross-platform design system that unified visual and interaction patterns across several products and shortened the path from design to development. I also restructured the document viewing flow of a complex platform, reducing friction on the main screens and increasing task completion.',
+  'Alongside that I take on freelance projects, mostly B2B data platforms and websites. I work on each one from research to handoff, so I take only a few at a time.',
 ];
 
 export const facts: [string, string][] = [
-  ['Founder', 'Lucas Schünemann'],
+  ['Now', 'CPO and co-founder of neth!'],
   ['Experience', '5+ years'],
   ['Education', 'Interaction Design Foundation'],
   ['Based in', 'Blumenau, Santa Catarina, Brazil'],

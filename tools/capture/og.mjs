@@ -1,4 +1,4 @@
-// Gera public/og.jpg e public/og-en.jpg (1200x630): assinatura da Quieto, a frase da abertura e o campo de barras parado.
+// Gera public/og.jpg e public/og-en.jpg (1200x630): o nome, a frase da abertura e o campo de barras parado.
 // Não precisa do dev server. Cores de brand/tokens.css; fontes do node_modules.
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
@@ -33,8 +33,8 @@ const bars = Array.from({ length: n }, (_, i) => {
 }).join('');
 
 const copy = {
-  'og.jpg': ['Estúdio de design de produto · Blumenau', 'Desenhamos produtos digitais e sites que as pessoas entendem de primeira.'],
-  'og-en.jpg': ['Product design studio · Blumenau, Brazil', 'We design digital products and websites that people understand the first time.'],
+  'og.jpg': ['Product designer, UX/UI · Blumenau', 'Desenho produtos digitais e sites que as pessoas entendem de primeira.'],
+  'og-en.jpg': ['Product designer, UX/UI · Blumenau, Brazil', 'I design digital products and websites that people understand the first time.'],
 };
 
 const html = (role, line) => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -42,13 +42,12 @@ const html = (role, line) => `<!doctype html><html><head><meta charset="utf-8"><
 @font-face { font-family: 'Fragment Mono'; src: url(${font('@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2')}) format('woff2'); }
 * { margin: 0; box-sizing: border-box; }
 body { width: ${W}px; height: ${H}px; background: ${perola}; color: ${grafite}; font-family: 'Host Grotesk', sans-serif; position: relative; overflow: hidden; }
-.logo { position: absolute; left: 56px; top: 52px; display: flex; align-items: center; gap: 0.17em; font: 600 44px/0.9 'Host Grotesk'; letter-spacing: -0.055em; }
-.logo svg { width: 0.64em; height: 0.64em; overflow: visible; }
+.name { position: absolute; left: 56px; top: 58px; font: 500 22px/1 'Host Grotesk'; letter-spacing: -0.01em; }
 .role { position: absolute; right: 56px; top: 62px; font: 400 15px/1 'Fragment Mono'; color: ${mute}; }
 h1 { position: absolute; left: 56px; top: 150px; width: 860px; font-weight: 500; font-size: 50px; line-height: 1.08; letter-spacing: -0.03em; }
 svg.field { position: absolute; left: 0; bottom: 0; }
 </style></head><body>
-<div class="logo"><svg viewBox="0 0 100 100"><rect x="22" y="14" width="20" height="72" rx="10" fill="${grafite}"/><rect x="56" y="34" width="20" height="52" rx="10" fill="${grafite}"/></svg>quieto</div>
+<div class="name">Lucas Schünemann</div>
 <div class="role">${role}</div>
 <h1>${line}</h1>
 <svg class="field" width="${W}" height="${fieldH}" viewBox="0 0 ${W} ${fieldH}">${bars}</svg>

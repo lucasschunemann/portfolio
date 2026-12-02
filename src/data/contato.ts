@@ -18,17 +18,17 @@ export const budgets: Record<Lang, string[]> = {
 const words = {
   pt: {
     subject: 'Novo projeto',
-    body: ['Olá!', '', 'O que eu preciso:', 'Em que ponto o projeto está:', 'Prazo ideal:'],
+    body: ['Olá, Lucas!', '', 'O que eu preciso:', 'Em que ponto o projeto está:', 'Prazo ideal:'],
     budget: 'Orçamento',
     budgetAsk: 'Orçamento (uma faixa ou valor aproximado):',
-    wa: 'Olá! Vi o site da Quieto e quero conversar sobre um projeto.',
+    wa: 'Olá, Lucas! Vi o seu site e quero conversar sobre um projeto.',
   },
   en: {
     subject: 'New project',
-    body: ['Hi!', '', 'What I need:', 'Where the project stands:', 'Ideal timeline:'],
+    body: ['Hi Lucas,', '', 'What I need:', 'Where the project stands:', 'Ideal timeline:'],
     budget: 'Budget',
     budgetAsk: 'Budget (a range or a rough amount):',
-    wa: "Hi! I saw Quieto's website and would like to talk about a project.",
+    wa: 'Hi Lucas! I saw your website and would like to talk about a project.',
   },
 };
 

@@ -3,10 +3,8 @@ import { email, phone } from './contato';
 
 
 export const site = {
-  name: 'Quieto',
-  /** aparece só na ficha do Sobre e na assinatura dos textos (escritos em primeira pessoa) */
-  founder: 'Lucas Schünemann',
-  role: 'Estúdio de design de produto',
+  name: 'Lucas Schünemann',
+  role: 'Product designer, UX/UI',
   city: 'Blumenau, Brasil',
   email,
   whatsapp: phone,
@@ -15,7 +13,7 @@ export const site = {
   /** troque quando a data passar */
   status: 'Próxima vaga: dezembro',
   description:
-    'A Quieto é um estúdio de design em Blumenau. Desenhamos produtos digitais, design systems e sites para startups, SaaS e empresas B2B, com poucos projetos por vez.',
+    'Lucas Schünemann, product designer em Blumenau. Produtos digitais, design systems e sites para startups, SaaS e empresas B2B, do discovery à interface pronta para desenvolvimento.',
 };
 
 export const clients = ['Área Central', 'neth!', 'Acompanha', 'PF Advogados', 'WF Odontologia', 'RealPlay', 'MetaCumprida', 'Sendeski Café'];
@@ -43,21 +41,21 @@ export const services = [
 ];
 
 export const process = [
-  { title: 'Conversa', text: 'Entendemos o negócio, quem vai usar e o que precisa mudar. Daqui saem o escopo e o prazo.' },
+  { title: 'Conversa', text: 'Entendo o negócio, quem vai usar e o que precisa mudar. Daqui saem o escopo e o prazo.' },
   { title: 'Estrutura', text: 'Mapeamento de jornada e arquitetura de informação: o que entra, em que ordem e por quê.' },
   { title: 'Interface', text: 'Protótipo e alta fidelidade no Figma, ou direto no Framer quando é site. Você vê e comenta a cada etapa.' },
   { title: 'Entrega', text: 'Handoff com o time de desenvolvimento, ou o site publicado no seu domínio.' },
 ];
 
 export const bio = [
-  'A Quieto é um estúdio de design de produto em Blumenau. Acompanhamos cada projeto da pesquisa ao handoff, e por isso pegamos poucos clientes por vez.',
-  'No neth!, startup de saúde e bem-estar digital, cuidamos da direção de produto, da prototipação em Figma, do roadmap e do time de desenvolvimento.',
-  'Na Área Central, criamos um design system multiplataforma que unificou padrões visuais e de interação entre vários produtos, encurtando o caminho do design até o desenvolvimento. Também reestruturamos o fluxo de visualização de documentos de uma plataforma complexa, reduzindo atrito nas telas principais e aumentando a conclusão das tarefas.',
-  'A maior parte dos projetos são plataformas de dados B2B e sites.',
+  'Sou product designer com foco em UX/UI há mais de cinco anos, co-fundador e CPO do neth!, uma startup de saúde e bem-estar digital.',
+  'No neth! cuido da direção de produto, da prototipação em Figma, do roadmap e da gestão do time de desenvolvimento.',
+  'Na Área Central, como UX/UI designer, liderei a criação de um design system multiplataforma que unificou padrões visuais e de interação entre vários produtos, encurtando o caminho do design até o desenvolvimento. Também reestruturei o fluxo de visualização de documentos de uma plataforma complexa, reduzindo atrito nas telas principais e aumentando a conclusão das tarefas.',
+  'Em paralelo atendo projetos freelance, na maioria plataformas de dados B2B e sites. Faço cada um da pesquisa ao handoff, por isso aceito poucos por vez.',
 ];
 
 export const facts: [string, string][] = [
-  ['Fundador', 'Lucas Schünemann'],
+  ['Hoje', 'CPO e co-fundador do neth!'],
   ['Experiência', '5+ anos'],
   ['Formação', 'Interaction Design Foundation'],
   ['Base', 'Blumenau, Santa Catarina'],
@@ -112,7 +110,7 @@ export type Project = {
   result?: string[];
   /** as palavras de quem contratou, como foram ditas, com nome e permissão */
   quote?: { text: string; author: string; role: string; /** só no inglês, marcada como tradução */ translation?: string };
-  /** o que faríamos diferente hoje */
+  /** o que eu faria diferente hoje */
   retro?: string;
   /** a capa (a primeira) e as figuras que não pertencem a nenhuma decisão */
   images: Figure[];
