@@ -358,40 +358,6 @@ export const projects: Project[] = [
     wall: { col: '1 / span 6', ratio: '16 / 10' },
   },
   {
-    slug: 'acompanha',
-    name: 'Acompanha',
-    year: '2025—26',
-    when: '2025 a 2026',
-    type: 'Produto',
-    service: 'Design de produto',
-    client: 'Acompanha',
-    industry: 'Materiais de construção',
-    tools: 'Figma',
-    role: 'Telas e fluxos do produto, do motor de créditos ao módulo de Educação',
-    summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
-    challenge: [
-      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha acompanha preço e demanda do mercado regional e compara com o que a loja de fato pagou. Entrei no produto para desenhar as telas e os fluxos que hoje seguem para desenvolvimento.',
-    ],
-    decisions: [
-      {
-        title: 'Uma coluna, com a confiança à vista',
-        text: 'A tela de produto passou por várias versões inteiras até fechar num layout de coluna única, com indicadores de confiança nos dados. Quem decide uma compra precisa saber o quanto pode confiar no número que está vendo. O vocabulário visual ficou próximo do Linear.',
-      },
-      {
-        title: 'Um simulador em vez de um cenário',
-        text: 'A Reforma Tributária troca PIS, COFINS, ICMS e ISS por CBS e IBS. Em vez de mostrar um cenário fixo dessa transição, o motor de créditos traz um simulador editável na própria tela: a loja muda as premissas e vê o efeito na hora.',
-      },
-    ],
-    // aprovado por Rodrigo de Moraes em 09/10/2026
-    quote: {
-      text: 'O Lucas pegou um assunto árido como a Reforma Tributária e transformou num simulador que o lojista entende. A tela de produto foi e voltou várias vezes até ficar simples, e ele nunca se apegou à primeira versão.',
-      author: 'Rodrigo de Moraes',
-      role: 'Product Manager',
-    },
-    images: [],
-    wall: { col: '8 / span 5', ratio: '4 / 3', drop: '18vh' },
-  },
-  {
     slug: 'von',
     name: 'VON',
     year: '2026',
@@ -438,10 +404,43 @@ export const projects: Project[] = [
       { src: img('von/04-caso'), caption: 'O caso completo abre em tela cheia, com as imagens num monitor.', layout: 'left' },
       { src: img('von/06-celular'), caption: 'No celular: toque no chão para andar, pinça para o zoom.', layout: 'full' },
     ],
-    wall: { col: '2 / span 10', ratio: '16 / 9' },
+    wall: { col: '8 / span 5', ratio: '16 / 10', drop: '18vh' },
   },
 
   /* fora da parede: só no índice */
+  {
+    slug: 'acompanha',
+    name: 'Acompanha',
+    year: '2025—26',
+    when: '2025 a 2026',
+    type: 'Produto',
+    service: 'Design de produto',
+    client: 'Acompanha',
+    industry: 'Materiais de construção',
+    tools: 'Figma',
+    role: 'Telas e fluxos do produto, do motor de créditos ao módulo de Educação',
+    summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
+    challenge: [
+      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha acompanha preço e demanda do mercado regional e compara com o que a loja de fato pagou. Entrei no produto para desenhar as telas e os fluxos que hoje seguem para desenvolvimento.',
+    ],
+    decisions: [
+      {
+        title: 'Uma coluna, com a confiança à vista',
+        text: 'A tela de produto passou por várias versões inteiras até fechar num layout de coluna única, com indicadores de confiança nos dados. Quem decide uma compra precisa saber o quanto pode confiar no número que está vendo. O vocabulário visual ficou próximo do Linear.',
+      },
+      {
+        title: 'Um simulador em vez de um cenário',
+        text: 'A Reforma Tributária troca PIS, COFINS, ICMS e ISS por CBS e IBS. Em vez de mostrar um cenário fixo dessa transição, o motor de créditos traz um simulador editável na própria tela: a loja muda as premissas e vê o efeito na hora.',
+      },
+    ],
+    // aprovado por Rodrigo de Moraes em 09/10/2026
+    quote: {
+      text: 'O Lucas pegou um assunto árido como a Reforma Tributária e transformou num simulador que o lojista entende. A tela de produto foi e voltou várias vezes até ficar simples, e ele nunca se apegou à primeira versão.',
+      author: 'Rodrigo de Moraes',
+      role: 'Product Manager',
+    },
+    images: [],
+  },
   // segunda versão, em código; a primeira (Framer, 2025) segue em wfodontologia.framer.website
   {
     slug: 'wf-odontologia',

@@ -30,8 +30,8 @@ Legenda descreve; o texto da decisão explica o porquê. Uma figura pode ser um 
 | 02 | neth! | sim | somosneth.com | 3 | não | não | telas do painel por dentro, quais decisões foram do Lucas, números |
 | 03 | Acronos | sim | acronosds.framer.website | 3 | sim | não | adoção (produtos, times), antes e depois de um componente |
 | 04 | TravelDone | sim | traveldone.vercel.app | 3 (uma em vídeo) | sim | não | número de vendas ou alunos, se puder |
-| 05 | Acompanha | sim | não | 2, só texto | não | não | sem imagens por enquanto (decidido); nº de versões, módulo de Educação |
-| 06 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
+| 05 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
+| 06 | Acompanha | não | não | 2, só texto | não | não | saiu da parede em 03/12/2026; sem imagens por enquanto (decidido); nº de versões, módulo de Educação |
 | 07 | WF Odontologia | não | wfodondotologia.vercel.app | 3 (antes e depois) | sim | não | analytics da versão nova |
 | 08 | PF Advogados | não | passigfirmino.adv.br | 3 (uma em vídeo) | não | sim, a confirmar | saiu da parede em 09/10/2026 (o Lucas preferiu um site mais bonito) |
 | 09 | Real | não | somosreal.framer.website | não | não | não | ano, frase dos mentores |
