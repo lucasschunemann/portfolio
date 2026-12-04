@@ -34,7 +34,7 @@ export const services = [
   },
   {
     title: 'Sites e landing pages',
-    text: 'Sites institucionais e páginas de venda, no Framer ou direto em código, publicados no seu domínio.',
+    text: 'Sites institucionais e páginas de venda, no Framer ou direto em código. Claros, rápidos e publicados no seu domínio.',
     from: 'R$ 2 mil',
     refs: ['traveldone', 'wf-odontologia', 'pf-advogados'],
   },
@@ -79,8 +79,10 @@ const clip = (key: string) => {
   return hit;
 };
 
+/** full: largura toda · right/left: pendurada de um lado · center: centralizada e menor */
+export type Layout = 'full' | 'right' | 'left' | 'center';
 /** Com `video`, a figura vira um vídeo curto em loop e `src` serve de pôster. */
-export type Figure = { src: ImageMetadata; caption: string; video?: string };
+export type Figure = { src: ImageMetadata; caption: string; layout?: Layout; video?: string };
 
 /** O que foi decidido e por quê, com a figura que mostra a decisão (se houver). */
 export type Decision = { title: string; text: string; fig?: Figure };
@@ -114,9 +116,9 @@ export type Project = {
   images: Figure[];
   /**
    * Só os casos completos vão para a parede da home; os outros ficam no índice.
-   * Posição em colunas de 12, proporção, e imagem própria (em pé).
+   * Posição em colunas de 12, proporção, recuo vertical e imagem própria.
    */
-  wall?: { col: string; ratio: string; img?: ImageMetadata };
+  wall?: { col: string; ratio: string; drop?: string; img?: ImageMetadata };
 };
 
 export const projects: Project[] = [
@@ -145,6 +147,7 @@ export const projects: Project[] = [
         fig: {
           src: img('yi/02-prateleira'),
           caption: 'A prateleira: a linha sobe, a letra engrossa e a cor escurece do primeiro ao último chá.',
+          layout: 'full',
         },
       },
       {
@@ -154,6 +157,7 @@ export const projects: Project[] = [
           src: img('yi/03-infusao'),
           video: clip('yi/03-infusao'),
           caption: 'A primeira infusão do Da Hong Pao, em tempo real: dez segundos a 95 °C.',
+          layout: 'full',
         },
       },
       {
@@ -162,6 +166,7 @@ export const projects: Project[] = [
         fig: {
           src: img('yi/04-idiomas'),
           caption: 'O mesmo cartão nos dois idiomas: o Longjing com a letra mais fina da escala e a linha em 10%.',
+          layout: 'full',
         },
       },
     ],
@@ -170,7 +175,7 @@ export const projects: Project[] = [
     },
     images: [
       { src: img('yi/01-capa'), caption: 'A abertura: as seis latas em ordem de oxidação, cada uma com a sua linha.' },
-      { src: img('yi/05-celular'), caption: 'No celular, as colunas da prateleira viram faixas, na mesma ordem.' },
+      { src: img('yi/05-celular'), caption: 'No celular, as colunas da prateleira viram faixas, na mesma ordem.', layout: 'full' },
     ],
     wall: { col: '1 / -1', ratio: '16 / 9' },
   },
@@ -197,6 +202,7 @@ export const projects: Project[] = [
         fig: {
           src: img('neth/02-celular'),
           caption: 'No celular: a abertura, as playlists por tema e o espaço sem anúncio.',
+          layout: 'full',
         },
       },
       {
@@ -205,6 +211,7 @@ export const projects: Project[] = [
         fig: {
           src: img('neth/03-metodo'),
           caption: 'O método na própria home: pauta com origem, nome e registro, revisão antes da câmera.',
+          layout: 'right',
         },
       },
       {
@@ -213,6 +220,7 @@ export const projects: Project[] = [
         fig: {
           src: img('neth/04-empresas'),
           caption: 'Para empresas: o que o RH vê e o que não vê, lado a lado.',
+          layout: 'center',
         },
       },
     ],
@@ -222,7 +230,7 @@ export const projects: Project[] = [
         caption: 'A abertura, com a Janeth: a personagem que dá as boas-vindas e aparece nos assuntos mais pesados, onde só texto deixaria a tela dura demais.',
       },
     ],
-    wall: { col: '1 / span 8', ratio: '1.64' },
+    wall: { col: '1 / span 7', ratio: '16 / 10' },
   },
   {
     slug: 'acronos',
@@ -247,17 +255,18 @@ export const projects: Project[] = [
         fig: {
           src: img('acronos/04-cores'),
           caption: 'Cores: as famílias da marca em escala, do tom mais escuro ao mais claro.',
+          layout: 'right',
         },
       },
       {
         title: 'Poucas opções, bem nomeadas',
         text: 'Cada opção que o sistema oferece é uma decisão a mais para o time. Por isso há só dois estilos de sombra, e os botões se organizam em três eixos: hierarquia, cor e estado.',
-        fig: { src: img('acronos/05-botoes'), caption: 'Botões: variações de hierarquia, cor e estado.' },
+        fig: { src: img('acronos/05-botoes'), caption: 'Botões: variações de hierarquia, cor e estado.', layout: 'center' },
       },
       {
         title: 'Documentação fora do Figma',
         text: 'O sistema mora num site, não só num arquivo: quem é de design ou de desenvolvimento encontra o componente, vê a prévia e lê como usar sem abrir o Figma. Um changelog registra o que mudou em cada versão.',
-        fig: { src: img('acronos/03-componentes'), caption: 'O índice de componentes, cada um com a sua prévia.' },
+        fig: { src: img('acronos/03-componentes'), caption: 'O índice de componentes, cada um com a sua prévia.', layout: 'left' },
       },
     ],
     process: {
@@ -274,10 +283,10 @@ export const projects: Project[] = [
         src: img('acronos/01-capa'),
         caption: 'A documentação no tema escuro: navegação lateral com guias de estilo e componentes, e atalhos para os mais usados.',
       },
-      { src: img('acronos/02-claro'), caption: 'O mesmo início no tema claro.' },
-      { src: img('acronos/06-celular'), caption: 'No celular, a documentação vira uma coluna, com o menu recolhido.' },
+      { src: img('acronos/02-claro'), caption: 'O mesmo início no tema claro.', layout: 'right' },
+      { src: img('acronos/06-celular'), caption: 'No celular, a documentação vira uma coluna, com o menu recolhido.', layout: 'full' },
     ],
-    wall: { col: '9 / span 4', ratio: '4 / 5', img: img('acronos/00-parede') },
+    wall: { col: '9 / span 4', ratio: '4 / 5', drop: '14vh', img: img('acronos/00-parede') },
   },
   // segunda versão, em código; a primeira (Framer, 2025) segue em traveldone.framer.website
   {
@@ -303,6 +312,7 @@ export const projects: Project[] = [
         fig: {
           src: img('traveldone/05-celular'),
           caption: 'No celular: a abertura, para quem é o curso e o preço. A barra com a garantia e o botão de compra fica fixa no pé da tela.',
+          layout: 'full',
         },
       },
       {
@@ -312,6 +322,7 @@ export const projects: Project[] = [
           src: img('traveldone/02-viagens'),
           video: clip('traveldone/02-viagens'),
           caption: 'A galeria de viagens: a página para e as fotos correm na horizontal.',
+          layout: 'full',
         },
       },
       {
@@ -320,6 +331,7 @@ export const projects: Project[] = [
         fig: {
           src: img('traveldone/03-depoimentos'),
           caption: 'O que os alunos disseram, cada frase com o print da conversa.',
+          layout: 'right',
         },
       },
     ],
@@ -340,6 +352,7 @@ export const projects: Project[] = [
       {
         src: img('traveldone/04-preco'),
         caption: 'O preço como um ingresso: o que vem no curso de um lado, a garantia de sete dias do outro.',
+        layout: 'center',
       },
     ],
     wall: { col: '1 / span 6', ratio: '16 / 10' },
@@ -367,6 +380,7 @@ export const projects: Project[] = [
         fig: {
           src: img('von/02-sala'),
           caption: 'A sala do Acronos: a escultura de módulos e a placa com o resumo do caso.',
+          layout: 'right',
         },
       },
       {
@@ -376,27 +390,28 @@ export const projects: Project[] = [
           src: img('von/03-passeio'),
           video: clip('von/03-passeio'),
           caption: 'Um passeio de dia, de noite e pelo tubo de vidro até a colina. Tudo o que aparece é gerado em código, na hora.',
+          layout: 'full',
         },
       },
       {
         title: 'Andar é opcional',
         text: 'Quem anda acha mais: NPCs que conversam, um fliperama com jogo de verdade, uma lagoa, um mirante e um jardim com respiração guiada. Quem tem pressa abre o catálogo e vai direto a qualquer sala. Sem WebGL, a galeria abre como lista e continua navegável.',
-        fig: { src: img('von/05-catalogo'), caption: 'O catálogo: os seis trabalhos e as outras salas, a um clique.' },
+        fig: { src: img('von/05-catalogo'), caption: 'O catálogo: os seis trabalhos e as outras salas, a um clique.', layout: 'center' },
       },
     ],
     images: [
       { src: img('von/01-capa'), caption: 'A entrada: a galeria inteira aparece ao fundo antes de você entrar.' },
-      { src: img('von/04-caso'), caption: 'O caso completo abre em tela cheia, com as imagens num monitor.' },
-      { src: img('von/06-celular'), caption: 'No celular: toque no chão para andar, pinça para o zoom.' },
+      { src: img('von/04-caso'), caption: 'O caso completo abre em tela cheia, com as imagens num monitor.', layout: 'left' },
+      { src: img('von/06-celular'), caption: 'No celular: toque no chão para andar, pinça para o zoom.', layout: 'full' },
     ],
-    wall: { col: '7 / span 6', ratio: '16 / 10' },
+    wall: { col: '8 / span 5', ratio: '16 / 10', drop: '18vh' },
   },
 
   /* fora da parede: só no índice */
   {
     slug: 'acompanha',
     name: 'Acompanha',
-    year: '2025–26',
+    year: '2025—26',
     when: '2025 a 2026',
     type: 'Produto',
     service: 'Design de produto',
@@ -450,6 +465,7 @@ export const projects: Project[] = [
         fig: {
           src: img('wf-odontologia/02-antes-depois'),
           caption: 'À esquerda, a primeira versão, no Framer; à direita, a atual.',
+          layout: 'full',
         },
       },
       {
@@ -458,6 +474,7 @@ export const projects: Project[] = [
         fig: {
           src: img('wf-odontologia/03-especialidades'),
           caption: 'As especialidades, da clínica geral à odontopediatria.',
+          layout: 'right',
         },
       },
       {
@@ -466,6 +483,7 @@ export const projects: Project[] = [
         fig: {
           src: img('wf-odontologia/04-clinicas'),
           caption: 'As duas unidades, cada uma com o seu WhatsApp e o seu mapa.',
+          layout: 'left',
         },
       },
     ],
@@ -484,6 +502,7 @@ export const projects: Project[] = [
         src: img('wf-odontologia/05-celular'),
         caption:
           'No celular, o botão de agendar acompanha a rolagem. Na versão anterior, quase nove em cada dez visitas chegavam pelo celular, a maioria pelo Instagram (Framer Analytics, setembro a outubro de 2026).',
+        layout: 'full',
       },
     ],
   },
@@ -511,6 +530,7 @@ export const projects: Project[] = [
           src: img('pf-advogados/05-rolagem'),
           video: clip('pf-advogados/05-rolagem'),
           caption: 'No celular, o botão do WhatsApp acompanha a rolagem do começo ao fim.',
+          layout: 'full',
         },
       },
       {
@@ -519,6 +539,7 @@ export const projects: Project[] = [
         fig: {
           src: img('pf-advogados/02-servicos'),
           caption: 'As áreas de atuação: compra e venda, contratos, regularização, locações, posse e condomínios.',
+          layout: 'right',
         },
       },
       {
@@ -527,6 +548,7 @@ export const projects: Project[] = [
         fig: {
           src: img('pf-advogados/04-duvidas'),
           caption: 'As perguntas frequentes, abertas uma de cada vez.',
+          layout: 'center',
         },
       },
     ],
@@ -574,12 +596,16 @@ export const projects: Project[] = [
       {
         src: img('real/02-projeto'),
         caption: 'Os dois mentores e o que a mentoria inclui, de sessões comentadas a trocas em grupo.',
+        layout: 'right',
       },
       {
         src: img('real/03-celular'),
         caption:
           'No celular: a abertura, o que é o Real e para quem é. É por ele que chegam quase nove em cada dez visitas (Framer Analytics, setembro a outubro de 2026).',
+        layout: 'full',
       },
     ],
   },
 ];
+
+export const pad = (n: number) => String(n).padStart(2, '0');

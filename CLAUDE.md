@@ -2,17 +2,14 @@
 
 Site estático em Astro 7 (pt-BR e inglês). Objetivo: **atrair clientes** (produto, UX/UI, design systems e sites).
 O site é pessoal, em primeira pessoa ("eu" / "I"). De 20/11 a 02/12/2026 ele foi da Quieto, um estúdio; o Lucas voltou atrás e o texto voltou a ser dele. Não reintroduzir voz de estúdio ("a gente", "we") nem o nome Quieto.
-O visual é limpo, na direção da Apple: branco, letra do sistema, títulos grandes, imagens em molduras arredondadas.
+O visual é de catálogo de exposição: cubo branco, texto pequeno, imagens como obras na parede.
 **Menos é mais:** antes de acrescentar, veja o que dá para tirar.
 
 ## Visual
-Refeito em 03/12/2026, quando o Lucas pediu para tirar a "cara de IA" e puxar para o design da Apple, sem mudar a estrutura.
-- Tokens no `:root` de `src/styles/global.css` (claro e escuro). Branco/preto, cinza `--panel`, e o índigo (`--ok`, #33456B / #9DB0D1) só em botões e links. O kit `brand/` não é mais importado.
-- Letra: São Francisco nos aparelhos da Apple (`-apple-system`), Inter nos outros. Uma família só. Títulos em 600.
-- Conteúdo com no máximo 1280 px, alinhado à esquerda. Cabeçalho translúcido. Faixas cinzas (`block--panel`, `.cta`) no lugar de fios.
-- A abertura é a frase à esquerda e o retrato do rio feito de barras à direita (`src/components/BarPortrait.astro`). É a única animação que começa sozinha e a única assinatura visual: o resto da página fica quieto.
-- Saíram e não devem voltar: fundo creme, fonte mono, "Nº 01", "Fig. 1", "Decisão 01", relógio, barrinhas pulsando, setas em botões, pontos separando dados, animação de entrada em cada bloco, campo de barras no rodapé, e o vocabulário de galeria ("Obras", "Luz acesa", "Sala vazia"). Na interface é "Projetos" e "Tema"; as rotas continuam `/obras/`.
-- Frases como "sem pressa" ou "produto que precisa de calma" estão vetadas.
+Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/` guarda o kit, mas o logo e o copy do guia não valem mais.
+- Cores vêm de `brand/tokens.css` (importado em `Base.astro`); `global.css` aponta `--bg`, `--fg`, `--mute`, `--panel`, `--ok` para elas. O índigo (`--q-indigo` #33456B, `--q-indigo-claro` #9DB0D1) é a cor de ação. Frases como "sem pressa" ou "produto que precisa de calma" estão vetadas.
+- Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`). A abertura é um pôster: frase grande embaixo à esquerda e, na metade direita, o retrato do rio feito só de barras (`src/components/BarPortrait.astro`, canvas: meia-tinta com máscara de nitidez; entrada que se acomoda coluna a coluna, barras abaixam e ficam índigo perto do cursor, o retrato abaixa ao rolar, faixa lenta no celular, invertido no tema escuro).
+- Motion com barras (o Lucas curte motion design): campo interativo `src/components/Quiet.astro` no rodapé (as barras sobem perto do cursor), status com três barras, fios de seção desenhando, cortina nas imagens e linha do tempo no "Como funciona" (`steps()` em `site.ts`). Tudo para com movimento reduzido.
 
 ## Como trabalhar aqui
 
@@ -23,13 +20,13 @@ Refeito em 03/12/2026, quando o Lucas pediu para tirar a "cara de IA" e puxar pa
 - Texto do site em pt-BR, com versão em inglês em `/en/` (`/en/work/<slug>/`, `/en/writing/<slug>/`). O inglês mora em `src/data/site.en.ts` (conteúdo e casos, mesmas chaves de `site.ts`), `src/content/artigos-en/` (artigos, mesmo nome de arquivo) e `ui.en` em `src/i18n.ts` (textos fixos e rotas). Mudou um texto em português? Mude o inglês também; o build reclama se faltar decisão ou legenda. Depoimentos ficam no original, com a tradução marcada ("Translated from Portuguese") embaixo.
 - Grafia: **"o neth!"** (masculino). Instagram: `_vonhelden`.
 - Não invente métricas nem depoimentos. Só números reais ("5+ anos" confirmado pelo Lucas em 09/10/2026). Depoimento só com as palavras da pessoa, nome e permissão (`material/depoimentos.md`).
-- Tema: segue o aparelho. No rodapé, "Tema: automático / claro / escuro". A chave `tema` no localStorage guarda `acesa` ou `apagada`, e o `<html>` leva `data-luz` (nomes antigos, mantidos para não perder a escolha de ninguém).
+- Tema: segue o aparelho. No rodapé, "Luz: automática / acesa / apagada" (chave `tema` no localStorage). O botão é `button[data-tema]`: o `<html>` também tem `data-luz`.
 
 ## Mapa
 
 | O quê | Onde |
 |---|---|
-| Todo o conteúdo (bio, serviços, processo, obras, legendas) | `src/data/site.ts` |
+| Todo o conteúdo (bio, serviços, processo, obras, legendas, layout das figuras) | `src/data/site.ts` |
 | O mesmo conteúdo em inglês (só texto) | `src/data/site.en.ts` |
 | Rotas por idioma, textos fixos de interface (pt e en) e a junção do conteúdo | `src/i18n.ts` |
 | Páginas de verdade (uma por tipo, recebem `lang`); `src/pages/` só as chama | `src/views/` |
@@ -38,9 +35,9 @@ Refeito em 03/12/2026, quando o Lucas pediu para tirar a "cara de IA" e puxar pa
 | Textos/artigos (um Markdown cada) | `src/content/artigos/*.md` |
 | Imagens e vídeos das obras (pranchas já compostas) | `src/assets/work/<slug>/` |
 | Retratos | `src/assets/retratos/` |
-| Kit antigo da Quieto (não é mais usado pelo site) | `brand/` |
+| Tokens de cor e movimento (kit antigo da Quieto) | `brand/` |
 | Home / obra / textos | `src/views/Home.astro`, `Room.astro`, `Texts.astro`, `Text.astro` |
-| Figura do projeto (imagem ou vídeo) | `src/components/Fig.astro` |
+| Figura da obra (layouts `full/right/left/center`, imagem ou vídeo) | `src/components/Fig.astro` |
 | Diagrama do Acompanha | `src/components/Diagram.astro` |
 | Estilo (tokens no `:root`) | `src/styles/global.css` |
 | Material bruto e perguntas por obra (não vai pro git) | `material/<slug>/`, `material/<slug>/notas.md` |
@@ -62,7 +59,7 @@ Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as pergu
 
 ## Pontos em aberto
 
-- Textos que eu escrevi e o Lucas ainda deve revisar: abertura, serviços, etapas, "Fale comigo sobre o seu projeto", "Eu respondo com os próximos passos", e os desafios e decisões de cada caso (a lista do que confirmar está em cada `notas.md`).
+- Textos que eu escrevi e o Lucas ainda deve revisar: abertura, serviços, etapas, "Vamos tirar o seu projeto do papel", "Eu respondo com os próximos passos", e os desafios e decisões de cada caso (a lista do que confirmar está em cada `notas.md`).
 - Acompanha fica sem imagens por enquanto (decidido em 09/10/2026): diagrama e duas decisões em texto.
 - O site da PF Advogados hoje é de Direito Imobiliário; nasceu para defesa de CNH (Wayback, dez/2024). Isso está no Resultado, a confirmar.
 - Status "Próxima vaga: dezembro" (viagem do Lucas). Trocar quando dezembro chegar.
@@ -72,3 +69,4 @@ Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as pergu
 - E-mail e domínio próprios: o Lucas vai mandar.
 - Domínio próprio: definir `site` em `astro.config.mjs` e usar URL absoluta no `og:image` (os `hreflang` já viram absolutos quando `site` existir). `og.jpg` e `og-en.jpg` saem de `tools/capture/og.mjs`.
 - O rodapé dos sites novos da WF e do TravelDone ("Site por") ainda leva a lucasvon.framer.website, o portfólio antigo. Trocar quando houver domínio.
+- Há "—" em títulos e anos (`2025—26`). Na galeria VON o Lucas tirou todo "—" do copy; confirmar se vale aqui.

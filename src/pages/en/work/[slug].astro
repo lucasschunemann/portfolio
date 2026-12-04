@@ -7,7 +7,7 @@ export function getStaticPaths() {
   const at = (i: number) => (i + projects.length) % projects.length;
   return projects.map((p, i) => ({
     params: { slug: p.slug },
-    props: { p, prev: projects[at(i - 1)], next: projects[at(i + 1)] },
+    props: { p, n: i + 1, prev: projects[at(i - 1)], prevN: at(i - 1) + 1, next: projects[at(i + 1)], nextN: at(i + 1) + 1 },
   }));
 }
 ---

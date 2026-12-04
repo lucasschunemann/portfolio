@@ -1,5 +1,9 @@
 ---
-import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/host-grotesk/wght.css';
+import '@fontsource-variable/host-grotesk/wght-italic.css';
+import '@fontsource/fragment-mono/400.css';
+import '../../brand/tokens.css';
+import '../../brand/motion.css';
 import '../styles/global.css';
 
 import { ClientRouter } from 'astro:transitions';
@@ -51,8 +55,8 @@ const enPath = lang === 'en' ? here : alt;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EEEAE2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // tema: segue o aparelho (e acompanha quando ele muda); "acesa" ou "apagada" só se a pessoa escolher no rodapé
       (function () {
@@ -64,6 +68,7 @@ const enPath = lang === 'en' ? here : alt;
           } catch (e) {}
           if (t !== 'acesa' && t !== 'apagada') t = dark.matches ? 'apagada' : 'acesa';
           doc.documentElement.dataset.luz = t;
+          doc.documentElement.classList.add('js');
         };
         try {
           // chave antiga, gravada por cliques sem querer: todo mundo volta a seguir o aparelho

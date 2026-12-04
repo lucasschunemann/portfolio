@@ -4,9 +4,10 @@
 import { ui, type Lang } from '../i18n';
 
 interface Props {
+  compact?: boolean;
   lang?: Lang;
 }
-const { lang = 'pt' } = Astro.props;
+const { compact = false, lang = 'pt' } = Astro.props;
 const t = ui[lang].diagram;
 const from = ['PIS', 'COFINS', 'ICMS', 'ISS'];
 const to = ['CBS', 'IBS'];
@@ -20,8 +21,8 @@ const paths = from.map((_, i) => {
 });
 ---
 
-<div class="diagram" role="img" aria-label={t.aria}>
-  <svg viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<div class:list={['diagram', { 'diagram--compact': compact }]} role="img" aria-label={t.aria}>
+  <svg viewBox="0 0 1200 860" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <text x="80" y="96" class="d-k">{t.title}</text>
     <text x="80" y="124" class="d-m">{t.sub}</text>
     {paths.map((d) => <path d={d} class="d-line" />)}
@@ -37,5 +38,7 @@ const paths = from.map((_, i) => {
         <text x={x1 + 28} y={ts[i] + 13} class="d-t d-t--to">{t}</text>
       </g>
     ))}
+    <text x="80" y="780" class="d-m">{t.foot}</text>
+    <text x="1120" y="780" text-anchor="end" class="d-m">{t.collection}</text>
   </svg>
 </div>

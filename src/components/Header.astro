@@ -12,22 +12,26 @@ const t = ui[lang];
 const { site } = content(lang);
 const nav = [
   { label: t.nav.obras, href: href(lang, '/#obras'), key: 'obras' },
-  { label: t.nav.servicos, href: href(lang, '/#servicos'), key: 'servicos', hide: true },
+  { label: t.nav.servicos, href: href(lang, '/#servicos'), key: 'servicos' },
   { label: t.nav.sobre, href: href(lang, '/#sobre'), key: 'sobre', hide: true },
   { label: t.nav.textos, href: href(lang, '/artigos/'), key: 'textos', hide: true },
 ];
 const other = lang === 'pt' ? 'en' : 'pt-BR';
 ---
 
-<header class="top">
+<header class="top grid">
   <a class="top__name" href={href(lang, '/')} aria-label={t.logo}>{site.name}</a>
+  <span class="top__role mute">{site.role}</span>
+  <span class="top__place mute">
+    Blumenau <span class="mono" data-clock aria-label={t.clock}>--<i>:</i>--</span>
+  </span>
   <nav class="top__nav" aria-label={t.nav.main}>
     {nav.map((n) => (
       <a href={n.href} class:list={{ 'hide-s': n.hide }} aria-current={section === n.key ? 'page' : undefined}>
         {n.label}
       </a>
     ))}
-    <a href={alt} hreflang={other} lang={other} title={t.switchTo.title}>{t.switchTo.label}</a>
-    <a href={href(lang, '/#contato')} class="pill pill--solid top__cta">{t.nav.contato}</a>
+    <a href={href(lang, '/#contato')} class="top__cta"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{t.nav.contato}</a>
+    <a href={alt} class="top__lang" hreflang={other} lang={other} title={t.switchTo.title}>{t.switchTo.label}</a>
   </nav>
 </header>

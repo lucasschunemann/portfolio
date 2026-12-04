@@ -4,12 +4,15 @@ import type { Figure } from '../data/site';
 
 interface Props {
   f: Figure;
+  n: number;
 }
-const { f } = Astro.props;
+const { f, n } = Astro.props;
+const layout = f.layout ?? 'full';
+const sizes = layout === 'full' ? '100vw' : '(max-width: 760px) 100vw, 66vw';
 const poster = f.video ? await getImage({ src: f.src, width: 1600, format: 'webp' }) : undefined;
 ---
 
-<figure class="fig">
+<figure class={`fig fig--${layout} grid`} data-r>
   <div class="fig__frame">
     {f.video && poster ? (
       <video
@@ -25,8 +28,11 @@ const poster = f.video ? await getImage({ src: f.src, width: 1600, format: 'webp
         data-clip
       />
     ) : (
-      <Image src={f.src} alt={f.caption} widths={[800, 1200, 1600, 2000, 2400]} sizes="(max-width: 1320px) 100vw, 1280px" />
+      <Image src={f.src} alt={f.caption} widths={[800, 1200, 1600, 2000, 2400]} sizes={sizes} />
     )}
   </div>
-  <figcaption>{f.caption}</figcaption>
+  <figcaption class="fig__cap">
+    <span class="mono mute">Fig. {n}</span>
+    <span class="mute">{f.caption}</span>
+  </figcaption>
 </figure>
