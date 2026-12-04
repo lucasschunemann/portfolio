@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Diagram from './Diagram.astro';
-import { pad, type Project } from '../data/site';
+import type { Project } from '../data/site';
 import { href, type Lang } from '../i18n';
 
 interface Props {
@@ -13,33 +13,31 @@ const { p, n, lang } = Astro.props;
 const wall = p.wall ?? { col: '1 / -1', ratio: '16 / 10' };
 const cover = wall.img ?? p.images[0]?.src;
 const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
+// projeto pessoal vem dito na frente; cliente com o mesmo nome do projeto não se repete
+const own = /^(Projeto pessoal|Personal project)$/.test(p.client);
+const by = own
+  ? `${p.client}: ${p.service[0].toLowerCase()}${p.service.slice(1)}`
+  : p.client === p.name
+    ? p.service
+    : `${p.service}, ${p.client}`;
 ---
 
-<a
-  href={href(lang, `/obras/${p.slug}/`)}
-  class="work"
-  style={`grid-column:${wall.col}; --ratio:${wall.ratio}; --drop:${wall.drop ?? '0px'}`}
-  data-r
->
-  <div class="work__frame" transition:name={`obra-${p.slug}`}>
+<a href={href(lang, `/obras/${p.slug}/`)} class="work" style={`grid-column:${wall.col}; --ratio:${wall.ratio}`}>
+  <div class:list={['work__frame', { 'work__frame--tall': wall.img }]} transition:name={`obra-${p.slug}`}>
     {cover ? (
       <Image
         src={cover}
         alt={alt}
-        widths={[480, 800, 1200, 1600, 2000]}
-        sizes="(max-width: 760px) 100vw, 60vw"
-        loading={n <= 2 ? 'eager' : 'lazy'}
+        widths={[480, 800, 1200, 1600, 2000, 2400]}
+        sizes={wall.col === '1 / -1' ? '(max-width: 1320px) 100vw, 1280px' : '(max-width: 760px) 100vw, 840px'}
+        loading={n <= 1 ? 'eager' : 'lazy'}
       />
     ) : (
-      <Diagram compact lang={lang} />
+      <Diagram lang={lang} />
     )}
   </div>
   <div class="label">
-    <span class="label__n mono">Nº {pad(n)}</span>
-    <span class="label__body">
-      <span class="label__t">{p.name}, <span class="mute">{p.year}</span></span>
-      <span class="mute">{p.service} · {p.client}</span>
-    </span>
-    <span class="label__go" aria-hidden="true">→</span>
+    <span class="label__t">{p.name}</span>
+    <span class="mute">{by}</span>
   </div>
 </a>
