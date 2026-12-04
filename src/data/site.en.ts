@@ -5,7 +5,7 @@
 export const site = {
   role: 'Product designer, UX/UI',
   city: 'Blumenau, Brazil',
-  status: '',
+  status: 'I am open to new projects and also happy to talk about roles at companies',
   description:
     'Lucas Schünemann, product designer in Blumenau, Brazil. Digital products, design systems and websites for startups, SaaS and B2B companies, from research to an interface ready to build.',
 };
@@ -24,7 +24,7 @@ export const services = [
   },
   {
     title: 'Websites and landing pages',
-    text: 'Company websites and sales pages, built in Framer or directly in code, and published on your domain.',
+    text: 'Company websites and sales pages, built in Framer or directly in code, and published on your domain. A landing page usually takes less than 20 days.',
     from: 'R$ 2k',
   },
 ];
@@ -41,7 +41,7 @@ export const bio = [
   'At neth! I handle product direction, Figma prototyping, the roadmap and managing the development team.',
   'At Área Central, as a UX/UI designer, I led the creation of Acronos, a design system that unified the patterns of several products and shortened the path to development. I also restructured the document viewing flow of one of the platforms, which increased task completion.',
   'Before design I was a frontend developer, and I still build some of the websites I design in code.',
-  'Alongside that I take on freelance projects, mostly B2B data platforms and websites. I work on each one from research to delivery, so I take only a few at a time.',
+  'Alongside that I take on freelance projects, mostly B2B data platforms and websites. I work on each one from research to delivery.',
 ];
 
 export const facts: [string, string][] = [

@@ -67,7 +67,7 @@ Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as pergu
 - Textos que eu escrevi e o Lucas ainda deve revisar: abertura, serviços, etapas, "Conte sobre o seu projeto", "Eu respondo com os próximos passos", e os desafios e decisões de cada caso (a lista do que confirmar está em cada `notas.md`).
 - Acompanha fica sem imagens por enquanto (decidido em 09/10/2026): diagrama e duas decisões em texto.
 - O site da PF Advogados hoje é de Direito Imobiliário; nasceu para defesa de CNH (Wayback, dez/2024). Isso está no Resultado, a confirmar.
-- `site.status` ("Próxima vaga: …") está vazio desde 04/12/2026 e a linha some do contato. Preencher em `site.ts` e `site.en.ts` quando o Lucas disser o mês.
+- Respostas do Lucas (04/12/2026): agenda aberta, sem mês de vaga (`site.status`); aceita propostas de emprego, mesmo empregado (não citar no site que está empregado e procurando); landing page costuma levar menos de 20 dias; neth! segue em andamento; não vai levantar duração nem números do Acronos, não perguntar de novo.
 - Preços de referência (09/10/2026): sites a partir de R$ 2 mil, produto e UX/UI R$ 8 mil, design systems R$ 15 mil. Faixas do contato: até R$ 5 mil, R$ 5 a 15 mil, acima de R$ 15 mil.
 - Depoimentos (09/10/2026): rascunhados por mim e aprovados um a um pelas pessoas, em seis obras (o neth! fica sem, por ser a empresa do Lucas). Novo depoimento segue o mesmo caminho: rascunho em `material/depoimentos.md`, aprovação, publicação.
 - Inglês (22/11/2026): traduções minhas, a revisar pelo Lucas. Preços continuam em reais ("From R$ 8k"). As traduções dos depoimentos não passaram pelas pessoas; se preferir, apague `quote.text` em `site.en.ts` e só o original aparece.

@@ -10,8 +10,8 @@ export const site = {
   whatsapp: phone,
   linkedin: 'https://www.linkedin.com/in/lucas-von-helden/',
   instagram: 'https://www.instagram.com/_vonhelden/',
-  /** ex.: 'Próxima vaga: março'. Vazio, a linha some do contato */
-  status: '',
+  /** linha de agenda no contato, sem ponto final. Vazia, some */
+  status: 'Estou com a agenda aberta para projetos e também converso sobre vagas em empresas',
   description:
     'Lucas Schünemann, product designer em Blumenau. Produtos digitais, design systems e sites para startups, SaaS e empresas B2B, da pesquisa à interface pronta para desenvolver.',
 };
@@ -34,7 +34,7 @@ export const services = [
   },
   {
     title: 'Sites e landing pages',
-    text: 'Sites institucionais e páginas de venda, no Framer ou direto em código, publicados no seu domínio.',
+    text: 'Sites institucionais e páginas de venda, no Framer ou direto em código, publicados no seu domínio. Uma landing page costuma ficar pronta em menos de 20 dias.',
     from: 'R$ 2 mil',
     refs: ['traveldone', 'wf-odontologia', 'pf-advogados'],
   },
@@ -52,7 +52,7 @@ export const bio = [
   'No neth! cuido da direção de produto, da prototipação em Figma, do roadmap e da gestão do time de desenvolvimento.',
   'Na Área Central, como UX/UI designer, liderei a criação do Acronos, um design system que unificou os padrões de vários produtos e encurtou o caminho até o desenvolvimento. Também reestruturei o fluxo de visualização de documentos de uma das plataformas, o que aumentou a conclusão das tarefas.',
   'Antes do design fui desenvolvedor frontend, e ainda faço em código parte dos sites que desenho.',
-  'Em paralelo atendo projetos freelance, na maioria plataformas de dados B2B e sites. Faço cada um da pesquisa à entrega, por isso aceito poucos por vez.',
+  'Em paralelo atendo projetos freelance, na maioria plataformas de dados B2B e sites. Faço cada um da pesquisa à entrega.',
 ];
 
 export const facts: [string, string][] = [
