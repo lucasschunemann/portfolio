@@ -1,5 +1,5 @@
 ---
-title: 'Focus Rituals: How Small Habits Can Change Your Creative Process'
+title: 'Focus rituals in the creative process'
 date: 2025-03-12
 theme: Discipline
 excerpt: 'How focus rituals helped my creative process, and how to bring them into your own working routine.'

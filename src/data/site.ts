@@ -10,10 +10,10 @@ export const site = {
   whatsapp: phone,
   linkedin: 'https://www.linkedin.com/in/lucas-von-helden/',
   instagram: 'https://www.instagram.com/_vonhelden/',
-  /** troque quando a data passar */
-  status: 'Próxima vaga: dezembro',
+  /** ex.: 'Próxima vaga: março'. Vazio, a linha some do contato */
+  status: '',
   description:
-    'Lucas Schünemann, product designer em Blumenau. Produtos digitais, design systems e sites para startups, SaaS e empresas B2B, do discovery à interface pronta para desenvolvimento.',
+    'Lucas Schünemann, product designer em Blumenau. Produtos digitais, design systems e sites para startups, SaaS e empresas B2B, da pesquisa à interface pronta para desenvolver.',
 };
 
 export const clients = ['Área Central', 'neth!', 'Acompanha', 'PF Advogados', 'WF Odontologia', 'RealPlay', 'MetaCumprida', 'Sendeski Café'];
@@ -21,7 +21,7 @@ export const clients = ['Área Central', 'neth!', 'Acompanha', 'PF Advogados', '
 export const services = [
   {
     title: 'Produto e UX/UI',
-    text: 'Telas e fluxos para SaaS e plataformas de dados. Pesquisa, arquitetura de informação, protótipos e interface em alta fidelidade no Figma, prontos para o time desenvolver.',
+    text: 'Telas e fluxos para SaaS e plataformas de dados. Inclui pesquisa, arquitetura de informação, protótipo e a interface final no Figma, pronta para o time desenvolver.',
     /** preço de referência: ancora o valor e já filtra quem chega */
     from: 'R$ 8 mil',
     refs: ['neth', 'acompanha', 'acronos'],
@@ -42,16 +42,17 @@ export const services = [
 
 export const process = [
   { title: 'Conversa', text: 'Entendo o negócio, quem vai usar e o que precisa mudar. Daqui saem o escopo e o prazo.' },
-  { title: 'Estrutura', text: 'Mapeamento de jornada e arquitetura de informação: o que entra, em que ordem e por quê.' },
-  { title: 'Interface', text: 'Protótipo e alta fidelidade no Figma, ou direto no Framer quando é site. Você vê e comenta a cada etapa.' },
-  { title: 'Entrega', text: 'Handoff com o time de desenvolvimento, ou o site publicado no seu domínio.' },
+  { title: 'Estrutura', text: 'Defino o que entra, em que ordem e por quê, antes de desenhar as telas.' },
+  { title: 'Interface', text: 'Desenho e protótipo no Figma. Site pode ir direto para o Framer ou para o código. Você vê e comenta a cada etapa.' },
+  { title: 'Entrega', text: 'Telas e especificações entregues ao time de desenvolvimento, ou o site publicado no seu domínio.' },
 ];
 
 export const bio = [
-  'Sou product designer com foco em UX/UI há mais de cinco anos, co-fundador e CPO do neth!, uma startup de saúde e bem-estar digital.',
+  'Sou product designer com foco em UX/UI há mais de cinco anos, cofundador e CPO do neth!, uma startup de vídeos sobre saúde mental.',
   'No neth! cuido da direção de produto, da prototipação em Figma, do roadmap e da gestão do time de desenvolvimento.',
-  'Na Área Central, como UX/UI designer, liderei a criação de um design system multiplataforma que unificou padrões visuais e de interação entre vários produtos, encurtando o caminho do design até o desenvolvimento. Também reestruturei o fluxo de visualização de documentos de uma plataforma complexa, reduzindo atrito nas telas principais e aumentando a conclusão das tarefas.',
-  'Em paralelo atendo projetos freelance, na maioria plataformas de dados B2B e sites. Faço cada um da pesquisa ao handoff, por isso aceito poucos por vez.',
+  'Na Área Central, como UX/UI designer, liderei a criação do Acronos, um design system que unificou os padrões de vários produtos e encurtou o caminho até o desenvolvimento. Também reestruturei o fluxo de visualização de documentos de uma das plataformas, o que aumentou a conclusão das tarefas.',
+  'Antes do design fui desenvolvedor frontend, e ainda faço em código parte dos sites que desenho.',
+  'Em paralelo atendo projetos freelance, na maioria plataformas de dados B2B e sites. Faço cada um da pesquisa à entrega, por isso aceito poucos por vez.',
 ];
 
 export const facts: [string, string][] = [
@@ -186,16 +187,16 @@ export const projects: Project[] = [
     client: 'neth!',
     industry: 'Saúde mental, educação em saúde',
     tools: 'Figma',
-    role: 'Co-fundador e CPO: direção de produto, protótipos, roadmap e gestão do time de desenvolvimento',
+    role: 'Cofundador e CPO: direção de produto, protótipos, roadmap e gestão do time de desenvolvimento',
     link: 'https://somosneth.com',
     summary: 'Vídeos curtos sobre saúde mental, feitos por profissionais de saúde, para pessoas, empresas e consultórios.',
     challenge: [
-      'Quem tenta entender a própria saúde mental na internet esbarra antes em opinião e em promessa fácil, num formato feito para prender a atenção. O neth! precisava ser leve como as redes e confiável como a ciência, sem virar mais uma tarefa nem mais um feed.',
+      'Quem tenta entender a própria saúde mental na internet esbarra antes em opinião e em promessa fácil, num formato feito para prender a atenção. O neth! precisava ser fácil de assistir e ter fonte para o que diz, sem tomar mais tempo de tela da pessoa.',
     ],
     decisions: [
       {
-        title: 'Leve como as redes, sem o algoritmo',
-        text: 'O formato é o vídeo curto, porque conteúdo que ninguém assiste até o fim não serve para nada. Mas não há feed infinito, anúncio nem meta de tempo de tela: a pessoa escolhe uma playlist por tema, assiste e sai. Avaliações curtas mostram a evolução em números.',
+        title: 'Vídeo curto, sem feed infinito',
+        text: 'O formato é o vídeo curto. Não há feed infinito, anúncio nem meta de tempo de tela: a pessoa escolhe uma playlist por tema, assiste e sai. Avaliações curtas mostram a evolução em números.',
         fig: {
           src: img('neth/02-celular'),
           caption: 'No celular: a abertura, as playlists por tema e o espaço sem anúncio.',
@@ -204,7 +205,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Nome e registro em cada vídeo',
-        text: 'Confiança não vem de seguidores. Cada vídeo tem um responsável técnico com nome, formação e registro no conselho, e o roteiro passa por revisão antes da gravação. O site mostra esse caminho inteiro, inclusive os pontos em que um vídeo pode ser barrado.',
+        text: 'Cada vídeo tem um responsável técnico com nome, formação e registro no conselho, e o roteiro passa por revisão antes da gravação. O site mostra esse caminho inteiro, inclusive os pontos em que um vídeo pode ser barrado.',
         fig: {
           src: img('neth/03-metodo'),
           caption: 'O método na própria home: pauta com origem, nome e registro, revisão antes da câmera.',
@@ -213,7 +214,7 @@ export const projects: Project[] = [
       },
       {
         title: 'A conta é de quem assiste',
-        text: 'O mesmo catálogo chega por três caminhos: a assinatura individual, o plano para empresas, que cobre a etapa de informação e prevenção da NR-01, e o neth! Clínica, em que um profissional convida até 14 pacientes. Em todos, a conta é de quem usa. O RH vê números do time, não quais vídeos cada pessoa viu; o profissional libera o acesso, não acompanha o paciente. Sem esse limite, as pessoas aprendem a marcar presença sem assistir a nada.',
+        text: 'O mesmo catálogo chega por três caminhos: a assinatura individual, o plano para empresas, que cobre a etapa de informação e prevenção da NR-01, e o neth! Clínica, em que um profissional convida até 14 pacientes. Em todos, a conta é de quem usa. O RH vê números do time, não quais vídeos cada pessoa viu; o profissional libera o acesso, não acompanha o paciente.',
         fig: {
           src: img('neth/04-empresas'),
           caption: 'Para empresas: o que o RH vê e o que não vê, lado a lado.',
@@ -262,7 +263,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Documentação fora do Figma',
-        text: 'O sistema mora num site, não só num arquivo: quem é de design ou de desenvolvimento encontra o componente, vê a prévia e lê como usar sem abrir o Figma. Um changelog registra o que mudou em cada versão.',
+        text: 'A documentação fica num site aberto. Quem é de design ou de desenvolvimento encontra o componente, vê a prévia e lê como usar sem abrir o Figma. Um changelog registra o que mudou em cada versão.',
         fig: { src: img('acronos/03-componentes'), caption: 'O índice de componentes, cada um com a sua prévia.', layout: 'left' },
       },
     ],
@@ -300,7 +301,7 @@ export const projects: Project[] = [
     link: 'https://traveldone.vercel.app',
     summary: 'Página de venda de um curso sobre planejar viagens em família.',
     challenge: [
-      'O TravelDone é um curso online sobre juntar dinheiro, achar promoção, usar milhas e montar roteiro, ensinado por um casal que viaja em família há mais de 15 anos. A página precisava vender sem soar como propaganda de curso: mostrar quem ensina, para quem serve e quanto custa, sem esconder nada.',
+      'O TravelDone é um curso online sobre juntar dinheiro, achar promoção, usar milhas e montar roteiro, ensinado por um casal que viaja em família há mais de 15 anos. A página precisava mostrar logo quem ensina, para quem serve e quanto custa.',
     ],
     decisions: [
       {
@@ -368,7 +369,7 @@ export const projects: Project[] = [
     link: 'https://galery-lemon.vercel.app',
     summary: 'Um portfólio por onde se anda: uma galeria 3D em ilhas flutuantes, com cada projeto exposto como escultura.',
     challenge: [
-      'A pergunta era se um portfólio podia ser um lugar que se visita, e não uma página que se rola, sem pesar mais que um site comum. Na VON, um boneco de cromo percorre ilhas brancas sobre um mar de nuvens, e cada projeto está exposto numa sala, como escultura, com uma placa que abre o caso completo.',
+      'Eu queria saber se dava para fazer um portfólio em que a pessoa anda, sem pesar mais que um site comum. Na VON, um boneco de cromo percorre ilhas brancas sobre um mar de nuvens, e cada projeto está exposto numa sala, como escultura, com uma placa que abre o caso completo.',
     ],
     decisions: [
       {
@@ -418,7 +419,7 @@ export const projects: Project[] = [
     role: 'Telas e fluxos do produto, do motor de créditos ao módulo de Educação',
     summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
     challenge: [
-      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha acompanha preço e demanda do mercado regional e compara com o que a loja de fato pagou. Entrei no produto para desenhar as telas e os fluxos que hoje seguem para desenvolvimento.',
+      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O produto monitora preço e demanda do mercado regional e compara com o que a loja de fato pagou. Entrei no produto para desenhar as telas e os fluxos que hoje seguem para desenvolvimento.',
     ],
     decisions: [
       {
@@ -445,7 +446,7 @@ export const projects: Project[] = [
     year: '2026',
     when: 'Primeira versão em 2025, a atual em 2026',
     type: 'Web',
-    service: 'Website',
+    service: 'Site',
     client: 'WF Odontologia',
     industry: 'Odontologia',
     tools: 'HTML, CSS e JavaScript, na Vercel',
@@ -509,7 +510,7 @@ export const projects: Project[] = [
     year: '2024',
     when: 'Janeiro de 2024',
     type: 'Web',
-    service: 'Website',
+    service: 'Site',
     client: 'Passig & Firmino Advogados',
     industry: 'Advocacia, direito imobiliário',
     tools: 'Framer',

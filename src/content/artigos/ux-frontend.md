@@ -1,36 +1,32 @@
 ---
-title: 'Do Código ao Design: Minha Jornada do Frontend para o UX'
+title: 'Do frontend para o UX'
 date: 2024-12-31
 theme: Tech e design
 featured: true
-excerpt: 'Sair do desenvolvimento frontend para me tornar um UX Designer foi um processo de aprendizado constante, cheio de desafios e descobertas.'
+excerpt: 'Por que troquei o desenvolvimento frontend pelo design, o que levei comigo e o que precisei aprender.'
 ---
 
-Mudar de carreira nunca é fácil, especialmente quando se trata de transitar entre duas áreas que, à primeira vista, podem parecer bem diferentes. No meu caso, sair do desenvolvimento frontend para me tornar um UX Designer foi um processo de aprendizado constante, cheio de desafios e descobertas. Hoje, vejo como minha experiência anterior enriqueceu minha forma de pensar design e criar experiências digitais melhores.
+Antes de ser designer, fui desenvolvedor frontend. Este texto conta por que mudei, o que levei do código para o design e o que precisei aprender no caminho.
 
-## De desenvolvedor a designer: O que me levou à mudança?
+## Por que mudei
 
-Trabalhando como frontend, eu sempre tive interesse na maneira como os usuários interagiam com os produtos digitais que eu ajudava a desenvolver. Ao implementar layouts e funcionalidades, comecei a perceber que algumas escolhas visuais e estruturais influenciavam diretamente a usabilidade. Eu me perguntava: "Por que alguns designs funcionam tão bem enquanto outros parecem frustrantes?" Foi assim que descobri o universo do UX Design.
+Implementando layouts que outras pessoas desenhavam, comecei a reparar que algumas escolhas visuais e de estrutura mudavam muito a facilidade de uso. Eu me perguntava por que alguns designs funcionavam tão bem e outros eram frustrantes.
 
-O desejo de não apenas construir interfaces, mas projetá-las com uma abordagem centrada no usuário, me levou a estudar mais sobre UX. Aos poucos, passei a explorar temas como pesquisa de usuários, wireframing, testes de usabilidade e design thinking.
+Procurando a resposta, cheguei ao UX. Estudei pesquisa com usuários, wireframes, testes de usabilidade e design thinking, até querer decidir a interface, além de construir.
 
-## O que o frontend me ensinou sobre UX?
+## O que o frontend me ensinou
 
-Minha base técnica como desenvolvedor me deu várias vantagens ao fazer essa transição:
+- **Estrutura.** No código, cada elemento tem um papel. Uso o mesmo raciocínio para montar fluxos de navegação.
+- **Limites técnicos.** Sei o que é viável desenvolver, então desenho telas que podem ser construídas.
+- **Conversa com o time.** Como já programei, falo com desenvolvedores nos termos deles.
+- **Componentes.** Quem vem do frontend já pensa em peças reutilizáveis. Design systems fizeram sentido para mim desde o começo.
 
-- **Pensamento lógico e estrutura**: No frontend, cada elemento tem um papel específico no código. Essa noção me ajudou a estruturar fluxos de navegação mais coerentes e funcionais no UX.
-- **Compreensão de limitações técnicas**: Saber o que é viável dentro do desenvolvimento me permitiu criar designs mais realistas, que podem ser implementados sem grandes dores de cabeça.
-- **Colaboração com desenvolvedores**: Como ex-dev, consigo me comunicar de forma eficaz com os times de engenharia, traduzindo melhor as necessidades dos designers e dos programadores.
-- **Componentização e design systems**: Vindo do mundo do frontend, a ideia de sistemas de design sempre fez sentido para mim. Isso me ajudou a criar soluções mais escaláveis e consistentes.
+## O que foi difícil
 
-## Os desafios da transição
+Faltava repertório em pesquisa e em design visual. No início eu pensava primeiro no que dava para implementar e só depois em quem ia usar. Levei um tempo para equilibrar as duas coisas.
 
-Nem tudo foi fácil. Mudar para UX exigiu um novo conjunto de habilidades, especialmente relacionadas a pesquisa de usuários e design visual. No início, eu tendia a focar mais na viabilidade técnica do que na experiência do usuário. Aprender a equilibrar esses dois mundos foi essencial.
+Também precisei me apresentar de outro jeito ao mercado, porque a minha experiência era técnica. Projetos próprios e o estudo de casos reais me ajudaram a montar o primeiro portfólio de UX.
 
-Outro desafio foi me posicionar no mercado. Como minha formação e experiência eram mais técnicas, precisei construir um portfólio forte para mostrar meu pensamento estratégico e habilidades de UX. Trabalhar em projetos próprios e estudar casos reais me ajudou muito nessa fase.
+## Se você está pensando em mudar
 
-## Conclusão: Valeu a pena?
-
-Definitivamente. O UX Design me permite trabalhar com o que realmente me interessa: criar experiências significativas para os usuários. Minha jornada do frontend para o UX me fez enxergar produtos digitais de uma forma mais ampla e integrada.
-
-Se você está pensando em fazer essa transição, meu conselho é: mergulhe no aprendizado, desenvolva um portfólio prático e use sua experiência técnica a seu favor. O mercado valoriza profissionais com esse olhar híbrido entre tecnologia e design.
+Valeu a pena para mim. O meu conselho é montar um portfólio com projetos práticos e usar a experiência técnica a seu favor.

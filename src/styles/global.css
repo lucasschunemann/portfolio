@@ -205,6 +205,11 @@ html.luz-switch::view-transition-old(root) {
     gap: 12px;
   }
 }
+@media (max-width: 359px) {
+  .top__nav a:first-child {
+    display: none;
+  }
+}
 /* ==========================================================================
    Abertura: pôster. Frase grande embaixo à esquerda, retrato em barras (BarPortrait.astro) à direita
    ========================================================================== */
@@ -229,18 +234,25 @@ html.luz-switch::view-transition-old(root) {
   grid-column: 1 / span 6;
   grid-row: 1;
   align-self: end;
-  padding: 120px 0 clamp(40px, 8vh, 96px);
+  padding: 64px 0 clamp(40px, 8vh, 96px);
 }
 .intro__text {
-  font-size: clamp(36px, 4.1vw, 70px);
+  font-size: min(5.5vw, 9.8svh, 112px);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.042em;
-  text-wrap: balance;
-  max-width: 11.5em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+/* a frase desce em degraus, desencontrada como a parede de projetos */
+.intro__text span {
+  display: block;
+  white-space: nowrap;
+}
+.intro__text span:nth-child(3),
+.intro__text span:nth-child(4) {
+  margin-left: 1.15em;
 }
 .intro__sub {
-  margin-top: clamp(20px, 3vh, 32px);
+  margin-top: clamp(24px, 4vh, 44px);
   max-width: 31em;
   font-size: clamp(16px, 1.2vw, 19px);
   line-height: 1.42;
@@ -259,7 +271,7 @@ html.luz-switch::view-transition-old(root) {
   .intro__portrait {
     grid-column: 1 / -1;
     margin-inline: calc(-1 * var(--pad));
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
   }
   .intro__copy {
     grid-column: 1 / -1;
@@ -267,7 +279,11 @@ html.luz-switch::view-transition-old(root) {
     padding: 28px 0 88px;
   }
   .intro__text {
-    font-size: 36px;
+    font-size: min(11.6vw, 72px);
+  }
+  .intro__text span:nth-child(3),
+  .intro__text span:nth-child(4) {
+    margin-left: 0.7em;
   }
 }
 
@@ -312,15 +328,21 @@ html.luz-switch::view-transition-old(root) {
   padding-bottom: clamp(104px, 16vh, 180px);
 }
 .block__t,
-.block__t h2 {
-  font-size: clamp(30px, 3vw, 48px);
+.block__t h2,
+.diptych h2,
+.contact h2 {
+  font-size: clamp(52px, 7.6vw, 148px);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
 .block__t {
   padding-inline: var(--pad);
-  margin-bottom: clamp(28px, 4.5vh, 48px);
+  margin-bottom: clamp(32px, 6vh, 72px);
+}
+/* começa na quarta coluna, junto com o texto da seção */
+.block__t--in {
+  padding-left: calc(var(--pad) + (100% - 2 * var(--pad) + var(--gap)) / 4);
 }
 .block__t--link {
   display: flex;
@@ -342,6 +364,7 @@ html.luz-switch::view-transition-old(root) {
 /* pendurados como numa galeria: cada projeto tem largura e altura próprias (wall, em site.ts) */
 .work {
   display: block;
+  container-type: inline-size;
   margin-top: var(--drop, 0px);
 }
 .work__frame {
@@ -356,23 +379,28 @@ html.luz-switch::view-transition-old(root) {
 }
 .label {
   display: grid;
-  margin-top: 14px;
+  margin-top: 16px;
+  gap: 6px;
   line-height: 1.4;
 }
+/* o nome cresce com a peça: cqi é a largura do projeto na parede */
 .label__t {
   justify-self: start;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-size: clamp(28px, 6cqi, 84px);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 .work:hover .label__t,
 .row:hover .row__t,
 .pager a:hover .pager__t {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.14em;
 }
 @media (max-width: 760px) {
+  .block__t--in {
+    padding-left: var(--pad);
+  }
   .work {
     grid-column: 1 / -1 !important;
     margin-top: 0;
@@ -427,8 +455,9 @@ html.luz-switch::view-transition-old(root) {
   padding: 15px 0 14px;
 }
 .row__t {
-  font-size: 18px;
-  letter-spacing: -0.012em;
+  font-size: clamp(21px, 1.9vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 .row > :last-child {
   min-width: 6.5em;
@@ -469,10 +498,11 @@ html.luz-switch::view-transition-old(root) {
 }
 .service h3 {
   grid-column: 1 / span 3;
-  font-size: clamp(21px, 1.6vw, 25px);
+  font-size: clamp(25px, 2.1vw, 36px);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .service__text {
   grid-column: 4 / span 6;
@@ -483,6 +513,14 @@ html.luz-switch::view-transition-old(root) {
 .service__from {
   grid-column: 10 / -1;
   justify-self: end;
+  white-space: nowrap;
+}
+.service__from strong {
+  margin-left: 0.15em;
+  font-size: clamp(25px, 2.1vw, 36px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 .process ol {
   grid-column: 4 / span 6;
@@ -508,6 +546,9 @@ html.luz-switch::view-transition-old(root) {
   align-items: start;
   margin-bottom: clamp(64px, 12vh, 130px);
 }
+.diptych h2 {
+  grid-column: 1 / span 3;
+}
 .diptych__a {
   grid-column: 4 / span 4;
 }
@@ -529,9 +570,14 @@ html.luz-switch::view-transition-old(root) {
   margin-top: 1em;
 }
 .about__lead {
-  font-size: clamp(19px, 1.5vw, 23px);
-  line-height: 1.38;
-  letter-spacing: -0.015em;
+  font-size: clamp(22px, 2vw, 33px);
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.about__more {
+  display: inline-block;
+  margin-top: 20px;
 }
 .about__side {
   grid-column: 9 / -1;
@@ -542,6 +588,10 @@ html.luz-switch::view-transition-old(root) {
   margin-top: 14px;
 }
 @media (max-width: 760px) {
+  .diptych h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 32px;
+  }
   .diptych__a {
     grid-column: 1 / span 2;
   }
@@ -566,12 +616,17 @@ html.luz-switch::view-transition-old(root) {
 .cta__body {
   grid-column: 4 / span 8;
 }
-.contact__body h2,
+.contact h2 {
+  grid-column: 1 / -1;
+  max-width: 7.4em;
+  margin-bottom: clamp(20px, 4vh, 48px);
+}
 .cta__body h2 {
-  font-size: clamp(30px, 3vw, 48px);
+  font-size: clamp(38px, 4.6vw, 84px);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 .contact__sub,
 .cta__body p {
@@ -583,7 +638,8 @@ html.luz-switch::view-transition-old(root) {
 .contact__sub + .contact__sub {
   margin-top: 8px;
 }
-.contact__actions {
+.contact__actions,
+.cta__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -630,9 +686,6 @@ html.luz-switch::view-transition-old(root) {
 }
 .cta {
   padding-block: clamp(24px, 5vh, 56px) clamp(88px, 14vh, 150px);
-}
-.cta .pill {
-  margin-top: 26px;
 }
 @media (max-width: 760px) {
   .contact__body,
@@ -717,28 +770,29 @@ html.luz-switch::view-transition-old(root) {
 .room__head {
   padding-top: clamp(40px, 8vh, 88px);
   padding-bottom: clamp(40px, 7vh, 72px);
+  grid-template-rows: auto auto 1fr;
   align-items: start;
   row-gap: 24px;
 }
 .room__crumb {
-  grid-column: 1 / span 3;
-  padding-top: 0.7em;
+  grid-column: 1 / span 9;
+}
+.room__head h1 {
+  grid-column: 1 / span 9;
+  font-size: clamp(54px, 9.6vw, 190px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  margin: 0 0 clamp(12px, 3vh, 32px) -0.04em;
 }
 .room__title {
   grid-column: 4 / span 5;
 }
-.room__title h1 {
-  font-size: clamp(40px, 4.6vw, 76px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
 .room__title p {
-  margin-top: 18px;
-  font-size: clamp(18px, 1.4vw, 21px);
-  line-height: 1.4;
-  letter-spacing: -0.012em;
-  max-width: 25em;
+  font-size: clamp(20px, 1.8vw, 29px);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  max-width: 22em;
   text-wrap: pretty;
 }
 .room__title .pill {
@@ -746,6 +800,7 @@ html.luz-switch::view-transition-old(root) {
 }
 .room__meta {
   grid-column: 10 / span 3;
+  grid-row: 1 / span 3;
   font-size: 15px;
   line-height: 1.4;
 }
@@ -754,9 +809,11 @@ html.luz-switch::view-transition-old(root) {
 }
 @media (max-width: 900px) {
   .room__crumb,
+  .room__head h1,
   .room__title,
   .room__meta {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
   .room__meta {
     display: grid;
@@ -833,19 +890,21 @@ html.luz-switch::view-transition-old(root) {
   margin-top: 1em;
 }
 .prose h3 {
-  font-size: clamp(22px, 1.8vw, 27px);
+  font-size: clamp(28px, 2.7vw, 46px);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
   margin-bottom: 0.45em;
 }
 .quote {
-  grid-column: 4 / span 6;
+  grid-column: 4 / span 8;
 }
 .quote p {
-  font-size: clamp(20px, 1.7vw, 25px);
-  line-height: 1.36;
-  letter-spacing: -0.018em;
+  font-size: clamp(24px, 2.5vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-indent: -0.42em; /* a aspa fica para fora da margem */
   text-wrap: pretty;
 }
 .quote footer {
@@ -853,6 +912,7 @@ html.luz-switch::view-transition-old(root) {
 }
 /* no inglês: a tradução vem abaixo do original, menor e marcada */
 .quote .quote__tr {
+  text-indent: 0;
   margin-top: 14px;
   display: grid;
   gap: 4px;
@@ -880,9 +940,9 @@ html.luz-switch::view-transition-old(root) {
   gap: 4px;
 }
 .pager__t {
-  font-size: clamp(20px, 2vw, 30px);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: clamp(24px, 3.6vw, 64px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
 }
 .pager__prev {
   grid-column: 1 / span 6;
@@ -919,10 +979,11 @@ html.luz-switch::view-transition-old(root) {
   grid-column: 1 / -1;
 }
 .page-head h1 {
-  font-size: clamp(40px, 4.6vw, 76px);
+  font-size: clamp(56px, 11.5vw, 224px);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  margin-left: -0.04em;
 }
 .page-head p {
   font-size: 18px;
@@ -953,10 +1014,10 @@ html.luz-switch::view-transition-old(root) {
   grid-column: 4 / span 6;
 }
 .text__main h1 {
-  font-size: clamp(32px, 3.4vw, 54px);
+  font-size: clamp(42px, 5.4vw, 100px);
   font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
   margin-bottom: clamp(28px, 5vh, 52px);
   text-wrap: balance;
 }

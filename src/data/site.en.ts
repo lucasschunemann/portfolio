@@ -5,16 +5,16 @@
 export const site = {
   role: 'Product designer, UX/UI',
   city: 'Blumenau, Brazil',
-  status: 'Next opening: December',
+  status: '',
   description:
-    'Lucas Schünemann, product designer in Blumenau, Brazil. Digital products, design systems and websites for startups, SaaS and B2B companies, from discovery to an interface ready for development.',
+    'Lucas Schünemann, product designer in Blumenau, Brazil. Digital products, design systems and websites for startups, SaaS and B2B companies, from research to an interface ready to build.',
 };
 
 /** mesma ordem de `services` em site.ts */
 export const services = [
   {
     title: 'Product and UX/UI',
-    text: 'Screens and flows for SaaS and data platforms. Research, information architecture, prototypes and high-fidelity interface in Figma, ready for your team to build.',
+    text: 'Screens and flows for SaaS and data platforms. Includes research, information architecture, a prototype and the final interface in Figma, ready for your team to build.',
     from: 'R$ 8k',
   },
   {
@@ -31,16 +31,17 @@ export const services = [
 
 export const process = [
   { title: 'Conversation', text: 'I learn about the business, who will use it and what needs to change. Scope and timeline come out of this.' },
-  { title: 'Structure', text: 'Journey mapping and information architecture: what goes in, in what order and why.' },
-  { title: 'Interface', text: 'Prototype and high fidelity in Figma, or straight in Framer for websites. You see and comment at every stage.' },
-  { title: 'Delivery', text: 'Handoff to the development team, or the site published on your domain.' },
+  { title: 'Structure', text: 'I define what goes in, in what order and why, before drawing the screens.' },
+  { title: 'Interface', text: 'Design and prototype in Figma. Websites can go straight to Framer or code. You see and comment at every stage.' },
+  { title: 'Delivery', text: 'Screens and specs delivered to the development team, or the site published on your domain.' },
 ];
 
 export const bio = [
-  "I'm a product designer focused on UX/UI with more than five years of experience, and co-founder and CPO of neth!, a digital health and wellbeing startup.",
+  "I'm a product designer focused on UX/UI with more than five years of experience, and co-founder and CPO of neth!, a startup that makes videos about mental health.",
   'At neth! I handle product direction, Figma prototyping, the roadmap and managing the development team.',
-  'At Área Central, as a UX/UI designer, I led the creation of a cross-platform design system that unified visual and interaction patterns across several products and shortened the path from design to development. I also restructured the document viewing flow of a complex platform, reducing friction on the main screens and increasing task completion.',
-  'Alongside that I take on freelance projects, mostly B2B data platforms and websites. I work on each one from research to handoff, so I take only a few at a time.',
+  'At Área Central, as a UX/UI designer, I led the creation of Acronos, a design system that unified the patterns of several products and shortened the path to development. I also restructured the document viewing flow of one of the platforms, which increased task completion.',
+  'Before design I was a frontend developer, and I still build some of the websites I design in code.',
+  'Alongside that I take on freelance projects, mostly B2B data platforms and websites. I work on each one from research to delivery, so I take only a few at a time.',
 ];
 
 export const facts: [string, string][] = [
@@ -120,22 +121,22 @@ export const projects: Record<string, ProjectText> = {
     role: 'Co-founder and CPO: product direction, prototypes, roadmap and managing the development team',
     summary: 'Short videos about mental health, made by health professionals, for individuals, companies and private practices.',
     challenge: [
-      'Anyone trying to understand their own mental health online runs first into opinions and easy promises, in a format built to hold attention. neth! had to be as light as social media and as reliable as science, without becoming one more chore or one more feed.',
+      'Anyone trying to understand their own mental health online runs first into opinions and easy promises, in a format built to hold attention. neth! had to be easy to watch and have a source for what it says, without adding to anyone\'s screen time.',
     ],
     decisions: [
       {
-        title: 'Light like social media, without the algorithm',
-        text: 'The format is the short video, because content nobody watches to the end is of no use. But there is no infinite feed, no ads and no screen-time goal: people pick a playlist by topic, watch and leave. Short assessments show progress in numbers.',
+        title: 'Short videos, no infinite feed',
+        text: 'The format is the short video. There is no infinite feed, no ads and no screen-time goal: people pick a playlist by topic, watch and leave. Short assessments show progress in numbers.',
         caption: 'On the phone: the opening, the playlists by topic and the ad-free space.',
       },
       {
         title: 'A name and a license on every video',
-        text: 'Trust does not come from followers. Every video has a technical lead with a name, credentials and a professional council registration, and the script is reviewed before recording. The site shows that whole path, including the points where a video can be stopped.',
+        text: 'Every video has a technical lead with a name, credentials and a professional council registration, and the script is reviewed before recording. The site shows that whole path, including the points where a video can be stopped.',
         caption: 'The method on the home page itself: a topic with a source, a name and a registration, review before the camera.',
       },
       {
         title: 'The account belongs to the viewer',
-        text: "The same catalog reaches people in three ways: the individual subscription, the company plan, which covers the information and prevention stage of NR-01 (Brazil's workplace health and safety rule), and neth! Clínica, where a professional invites up to 14 patients. In every case, the account belongs to the person using it. HR sees team numbers, not which videos each person watched; the professional grants access but does not monitor the patient. Without that limit, people learn to check in without watching anything.",
+        text: "The same catalog reaches people in three ways: the individual subscription, the company plan, which covers the information and prevention stage of NR-01 (Brazil's workplace health and safety rule), and neth! Clínica, where a professional invites up to 14 patients. In every case, the account belongs to the person using it. HR sees team numbers, not which videos each person watched; the professional grants access but does not monitor the patient.",
         caption: 'For companies: what HR sees and what it does not, side by side.',
       },
     ],
@@ -167,7 +168,7 @@ export const projects: Record<string, ProjectText> = {
       },
       {
         title: 'Documentation outside Figma',
-        text: 'The system lives on a website, not only in a file: designers and developers can find a component, see a preview and read how to use it without opening Figma. A changelog records what changed in each version.',
+        text: 'The documentation is on an open website. Designers and developers can find a component, see a preview and read how to use it without opening Figma. A changelog records what changed in each version.',
         caption: 'The component index, each one with its own preview.',
       },
     ],
@@ -193,7 +194,7 @@ export const projects: Record<string, ProjectText> = {
     role: 'Design and development',
     summary: 'Sales page for a course on planning family trips.',
     challenge: [
-      'TravelDone is an online course on saving money, finding deals, using miles and building itineraries, taught by a couple who have traveled as a family for more than 15 years. The page had to sell without sounding like a course ad: show who teaches, who it is for and how much it costs, with nothing hidden.',
+      'TravelDone is an online course on saving money, finding deals, using miles and building itineraries, taught by a couple who have traveled as a family for more than 15 years. The page had to show right away who teaches, who it is for and how much it costs.',
     ],
     decisions: [
       {
@@ -234,7 +235,7 @@ export const projects: Record<string, ProjectText> = {
     role: 'Product screens and flows, from the credit engine to the Education module',
     summary: 'A SaaS that shows building materials stores whether they are buying well.',
     challenge: [
-      'A building materials store buys all the time, but does not always know whether it bought well. Acompanha tracks regional market prices and demand and compares them with what the store actually paid. I joined the product to design the screens and flows that are now going into development.',
+      'A building materials store buys all the time, but does not always know whether it bought well. The product tracks regional market prices and demand and compares them with what the store actually paid. I joined the product to design the screens and flows that are now going into development.',
     ],
     decisions: [
       {
@@ -262,7 +263,7 @@ export const projects: Record<string, ProjectText> = {
     role: 'Solo project: concept, design, code and sound',
     summary: 'A portfolio you walk through: a 3D gallery on floating islands, with each project shown as a sculpture.',
     challenge: [
-      'The question was whether a portfolio could be a place you visit rather than a page you scroll, without weighing more than a regular website. In VON, a chrome figure walks across white islands above a sea of clouds, and each project is shown in a room, as a sculpture, with a plaque that opens the full case.',
+      'I wanted to know if I could make a portfolio you walk through without it weighing more than a regular website. In VON, a chrome figure walks across white islands above a sea of clouds, and each project is shown in a room, as a sculpture, with a plaque that opens the full case.',
     ],
     decisions: [
       {

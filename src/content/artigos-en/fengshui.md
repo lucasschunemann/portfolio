@@ -1,5 +1,5 @@
 ---
-title: 'Feng Shui in UX Design'
+title: 'Feng Shui in UX design'
 date: 2025-02-12
 theme: UX design
 excerpt: 'How Feng Shui concepts can improve usability and the user experience in digital products.'

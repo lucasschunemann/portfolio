@@ -1,5 +1,5 @@
 ---
-title: 'A Arte da Simplicidade: Filosofia Budista e UX Design'
+title: 'Filosofia budista e UX design'
 date: 2025-02-27
 theme: Vida e design
 featured: true

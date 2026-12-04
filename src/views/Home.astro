@@ -27,7 +27,7 @@ const offWall = projects.filter((p) => !p.wall);
   <section class="intro grid">
     <BarPortrait src={rio} alt={t.portrait} focus={[0.6, 0.36]} zoom={1.5} class="intro__portrait" />
     <div class="intro__copy">
-      <h1 class="intro__text">{t.lead}</h1>
+      <h1 class="intro__text">{t.lead.map((l) => <span>{l} </span>)}</h1>
       <p class="intro__sub mute">{t.leadMute}</p>
       <div class="intro__meta">
         <a class="pill pill--solid" href="#contato">{t.start}</a>
@@ -68,7 +68,7 @@ const offWall = projects.filter((p) => !p.wall);
 
   <!-- serviços, e logo depois como eles acontecem -->
   <section class="block" id="servicos" aria-labelledby="servicos-t">
-    <h2 class="block__t" id="servicos-t">{t.services}</h2>
+    <h2 class="block__t block__t--in" id="servicos-t">{t.services}</h2>
     <ul class="services">
       {services.map((s) => (
         <li class="service grid">
@@ -85,7 +85,7 @@ const offWall = projects.filter((p) => !p.wall);
               ))}
             </p>
           </div>
-          <p class="service__from"><span class="mute">{t.from}</span> {s.from}</p>
+          <p class="service__from"><span class="mute">{t.from}</span> <strong>{s.from}</strong></p>
         </li>
       ))}
     </ul>
@@ -101,8 +101,8 @@ const offWall = projects.filter((p) => !p.wall);
 
   <!-- sobre -->
   <section class="block" id="sobre" aria-labelledby="sobre-t">
-    <h2 class="block__t" id="sobre-t">{t.about}</h2>
     <div class="diptych grid">
+      <h2 id="sobre-t">{t.about}</h2>
       <figure class="diptych__a">
         <Image src={perfil} alt={t.portraits[0]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 30vw" />
       </figure>
@@ -124,6 +124,7 @@ const offWall = projects.filter((p) => !p.wall);
             </div>
           ))}
         </dl>
+        <a class="link--line about__more" href={site.linkedin} target="_blank" rel="noopener">{t.linkedin}</a>
       </div>
     </div>
   </section>
@@ -150,10 +151,10 @@ const offWall = projects.filter((p) => !p.wall);
   <!-- contato -->
   <section class="block contact" id="contato" aria-labelledby="contato-t">
     <div class="grid">
+      <h2 id="contato-t">{t.contactLead}</h2>
       <div class="contact__body">
-        <h2 id="contato-t">{t.contactLead}</h2>
         <p class="contact__sub">{t.contactMute}</p>
-        <p class="contact__sub mute">{site.status}.</p>
+        {site.status && <p class="contact__sub mute">{site.status}.</p>}
         <fieldset class="budget" data-budget>
           <legend>{t.budget}</legend>
           <div class="budget__opts">
@@ -166,8 +167,8 @@ const offWall = projects.filter((p) => !p.wall);
           </div>
         </fieldset>
         <div class="contact__actions">
-          <a class="pill pill--solid" href={mailto()} data-mail>{t.email}</a>
-          <a class="pill" href={whatsapp()} target="_blank" rel="noopener" data-wa>{t.wa}</a>
+          <a class="pill pill--solid" href={whatsapp()} target="_blank" rel="noopener" data-wa>{t.wa}</a>
+          <a class="pill" href={mailto()} data-mail>{t.email}</a>
           <button type="button" class="pill" data-copy={site.email} data-copy-label={t.copied} data-copy-fail={t.copyFail}>{t.copy}</button>
         </div>
         <p class="contact__links">

@@ -14,7 +14,8 @@ interface Props {
 
 const { p, prev, next, lang } = Astro.props;
 const t = ui[lang].room;
-const { mailto } = content(lang);
+const h = ui[lang].home;
+const { mailto, whatsapp } = content(lang);
 const [cover, ...rest] = p.images;
 
 const meta = [p.when, p.client, p.industry, p.service, p.role, p.duration, p.tools]
@@ -27,8 +28,8 @@ const personal = p.kind === 'personal';
   <article class="room">
     <header class="room__head grid">
       <p class="room__crumb"><a class="link--line" href={href(lang, '/#obras')}>{t.crumb}</a></p>
+      <h1>{p.name}</h1>
       <div class="room__title">
-        <h1>{p.name}</h1>
         <p class="mute">{p.summary}</p>
         {p.link && (
           <a class="pill" href={p.link} target="_blank" rel="noopener">
@@ -129,7 +130,10 @@ const personal = p.kind === 'personal';
       <div class="cta__body">
         <h2>{p.kind === 'personal' ? t.ctaPersonal : t.cta[p.kind]}</h2>
         <p>{t.ctaMute}</p>
-        <a class="pill pill--solid" href={mailto(t.mailSubject(p.name))}>{t.start}</a>
+        <div class="cta__actions">
+          <a class="pill pill--solid" href={whatsapp()} target="_blank" rel="noopener">{h.wa}</a>
+          <a class="pill" href={mailto(t.mailSubject(p.name))}>{h.email}</a>
+        </div>
       </div>
     </section>
 

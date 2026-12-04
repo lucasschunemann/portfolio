@@ -1,5 +1,5 @@
 ---
-title: 'Rituais de Foco: Como Pequenos Hábitos Podem Transformar seu Processo Criativo'
+title: 'Rituais de foco no processo criativo'
 date: 2025-03-12
 theme: Disciplina
 excerpt: 'Como rituais de foco ajudaram meu processo criativo, e como aplicar isso na sua rotina profissional.'

@@ -33,7 +33,7 @@ export function altPath(pathname: string): string {
 
 export const ui = {
   pt: {
-    title: 'Product designer em Blumenau',
+    title: 'product designer em Blumenau',
     skip: 'Pular para o conteúdo',
     nav: { obras: 'Projetos', servicos: 'Serviços', sobre: 'Sobre', textos: 'Textos', contato: 'Contato', main: 'Principal' },
     logo: 'Lucas Schünemann, início',
@@ -45,10 +45,11 @@ export const ui = {
       top: 'Topo',
     },
     home: {
-      lead: 'Desenho produtos digitais e sites que as pessoas entendem de primeira.',
+      /** uma linha por item: a quebra faz parte do desenho da abertura */
+      lead: ['Desenho produtos', 'digitais e sites', 'que as pessoas', 'entendem', 'de primeira.'],
       portrait: 'Lucas Schünemann sorrindo, encostado num guarda-corpo à beira de um rio',
       leadMute:
-        'Sou Lucas, product designer em Blumenau. Ajudo startups, SaaS e negócios a sair da ideia e chegar numa interface clara, pronta para desenvolvimento ou já publicada.',
+        'Sou Lucas, product designer em Blumenau. Trabalho com startups, empresas de software e negócios locais, da pesquisa até a interface pronta para desenvolver ou o site no ar.',
       start: 'Falar sobre um projeto',
       seeWork: 'Ver projetos',
       clients: 'Com quem já trabalhei',
@@ -60,13 +61,14 @@ export const ui = {
       and: 'e',
       process: 'Como funciona',
       about: 'Sobre',
+      linkedin: 'Ver experiência no LinkedIn',
       portraits: [
         'Lucas de perfil, olhando um rio, com morros e prédios ao fundo',
         'Lucas de boné, bebendo de um copo, diante de casas em estilo enxaimel',
       ],
       texts: 'Textos',
       allTexts: 'Todos os textos',
-      contactLead: 'Conte sobre o seu projeto',
+      contactLead: 'Conte sobre o\u00a0seu\u00a0projeto',
       contactMute:
         'Escreva em poucas linhas o que você precisa, em que ponto está, o prazo e quanto pretende investir. Eu respondo com os próximos passos.',
       budget: 'Orçamento previsto',
@@ -80,7 +82,7 @@ export const ui = {
       crumb: 'Projetos',
       live: 'Ver o site no ar',
       liveGallery: 'Ver a galeria no ar',
-      meta: ['Ano', 'Cliente', 'Indústria', 'Disciplina', 'Papel', 'Duração', 'Ferramentas'],
+      meta: ['Quando', 'Cliente', 'Setor', 'Serviço', 'Papel', 'Duração', 'Ferramentas'],
       noCover: 'Diagrama do motor de créditos. Produto em desenvolvimento; as telas não são públicas.',
       challenge: 'Desafio',
       decisions: 'Decisões',
@@ -92,9 +94,8 @@ export const ui = {
       prev: 'Projeto anterior',
       next: 'Próximo projeto',
       ctaPersonal: 'Precisa de um site para a sua marca?',
-      cta: { ds: 'Precisa de um design system?', site: 'Precisa de um site assim?', product: 'Precisa de um produto assim?' },
+      cta: { ds: 'Precisa de um design system?', site: 'Precisa de um site assim?', product: 'Tem um produto para desenhar?' },
       ctaMute: 'Conte o que você precisa e eu respondo com os próximos passos.',
-      start: 'Falar sobre um projeto',
       mailSubject: (name: string) => `Projeto parecido com ${name}`,
       pager: 'Outros projetos',
     },
@@ -115,7 +116,7 @@ export const ui = {
     months: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
   },
   en: {
-    title: 'Product designer in Blumenau, Brazil',
+    title: 'product designer in Blumenau, Brazil',
     skip: 'Skip to content',
     nav: { obras: 'Work', servicos: 'Services', sobre: 'About', textos: 'Writing', contato: 'Contact', main: 'Main' },
     logo: 'Lucas Schünemann, home',
@@ -127,10 +128,10 @@ export const ui = {
       top: 'Top',
     },
     home: {
-      lead: 'I design digital products and websites that people understand the first time.',
+      lead: ['I design digital', 'products and sites', 'that people', 'understand', 'the first time.'],
       portrait: 'Lucas Schünemann smiling, leaning on a railing by a river',
       leadMute:
-        "I'm Lucas, a product designer in Blumenau, Brazil. I help startups, SaaS companies and businesses get from an idea to a clear interface, ready for development or already live.",
+        "I'm Lucas, a product designer in Blumenau, Brazil. I work with startups, software companies and local businesses, from research to an interface ready to build or a live website.",
       start: 'Discuss a project',
       seeWork: 'See the work',
       clients: "Who I've worked with",
@@ -142,13 +143,14 @@ export const ui = {
       and: 'and',
       process: 'How it works',
       about: 'About',
+      linkedin: 'See my experience on LinkedIn',
       portraits: [
         'Lucas in profile, looking at a river, with hills and buildings behind',
         'Lucas in a cap, drinking from a glass, in front of half-timbered houses',
       ],
       texts: 'Writing',
       allTexts: 'All articles',
-      contactLead: 'Tell me about your project',
+      contactLead: 'Tell me about your\u00a0project',
       contactMute:
         'A few lines are enough: what you need, where it stands, the timeline and how much you plan to invest. I reply with the next steps.',
       budget: 'Expected budget',
@@ -162,7 +164,7 @@ export const ui = {
       crumb: 'Work',
       live: 'See the live site',
       liveGallery: 'See the live gallery',
-      meta: ['Year', 'Client', 'Industry', 'Discipline', 'Role', 'Duration', 'Tools'],
+      meta: ['When', 'Client', 'Industry', 'Service', 'Role', 'Duration', 'Tools'],
       noCover: 'Diagram of the credit engine. The product is in development; the screens are not public.',
       challenge: 'Challenge',
       decisions: 'Decisions',
@@ -174,9 +176,8 @@ export const ui = {
       prev: 'Previous project',
       next: 'Next project',
       ctaPersonal: 'Need a website for your brand?',
-      cta: { ds: 'Need a design system?', site: 'Need a website like this?', product: 'Need a product like this?' },
+      cta: { ds: 'Need a design system?', site: 'Need a website like this?', product: 'Have a product to design?' },
       ctaMute: 'Tell me what you need and I will reply with the next steps.',
-      start: 'Discuss a project',
       mailSubject: (name: string) => `Project similar to ${name}`,
       pager: 'More work',
     },
