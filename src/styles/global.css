@@ -62,6 +62,9 @@ button {
   outline: 2px solid var(--ok);
   outline-offset: 3px;
 }
+[tabindex='-1']:focus {
+  outline: none;
+}
 html {
   background: var(--bg);
   color: var(--fg);

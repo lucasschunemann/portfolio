@@ -1,5 +1,40 @@
 // Comportamentos pequenos. Rodam a cada página, inclusive depois das View Transitions.
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { mailto, whatsapp } from '../data/contato';
+
+/**
+ * Rolagem suave na roda do mouse e nos links para seções. No toque, vale a rolagem do aparelho.
+ * Com movimento reduzido não é criada, e tudo volta ao comportamento do navegador.
+ */
+let lenis: Lenis | null = null;
+function smooth() {
+  lenis?.destroy();
+  lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({ lerp: 0.09, autoRaf: true });
+}
+document.addEventListener('astro:before-swap', () => {
+  lenis?.destroy();
+  lenis = null;
+});
+// na captura, para chegar antes do roteador do Astro, que pularia direto para a seção
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!lenis || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || a.target === '_blank' || a.origin !== location.origin || a.pathname !== location.pathname) return;
+    const to = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!to) return;
+    e.preventDefault();
+    history.replaceState(history.state, '', a.hash);
+    // se o navegador acabou de rolar por conta própria (foco no menu fixo), a Lenis ainda não sabe: a diferença entra na conta
+    lenis.scrollTo(to, { duration: 1.2, offset: window.scrollY - lenis.animatedScroll });
+    // quem navega pelo teclado continua a partir da seção
+    to.tabIndex = -1;
+    to.focus({ preventScroll: true });
+  },
+  true,
+);
 
 /** Vídeos das obras tocam só enquanto estão na tela. Com movimento reduzido, ficam parados, com controles. */
 let clipIo: IntersectionObserver | null = null;
@@ -101,12 +136,14 @@ function toTop() {
   document.querySelectorAll<HTMLAnchorElement>('[data-top]').forEach((a) => {
     a.onclick = (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+      else window.scrollTo(0, 0);
     };
   });
 }
 
 document.addEventListener('astro:page-load', () => {
+  smooth();
   clips();
   light();
   budget();
