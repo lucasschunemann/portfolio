@@ -103,10 +103,10 @@ const offWall = projects.filter((p) => !p.wall);
   <section class="block" id="sobre" aria-labelledby="sobre-t">
     <h2 class="block__t" id="sobre-t">{t.about}</h2>
     <div class="diptych grid">
-      <figure>
+      <figure class="diptych__a">
         <Image src={perfil} alt={t.portraits[0]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 30vw" />
       </figure>
-      <figure>
+      <figure class="diptych__b">
         <Image src={copo} alt={t.portraits[1]} widths={[480, 800]} sizes="(max-width: 760px) 50vw, 22vw" />
       </figure>
     </div>

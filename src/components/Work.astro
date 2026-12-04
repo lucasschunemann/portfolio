@@ -25,7 +25,7 @@ const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
 <a
   href={href(lang, `/obras/${p.slug}/`)}
   class="work"
-  style={`grid-column:${wall.col}; --ratio:${wall.ratio}`}
+  style={`grid-column:${wall.col}; --ratio:${wall.ratio}; --drop:${wall.drop ?? '0px'}`}
 >
   <div class="work__frame" transition:name={`obra-${p.slug}`}>
     {cover ? (

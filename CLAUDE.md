@@ -9,9 +9,10 @@ O visual é sóbrio: fundo pérola, Host Grotesk, imagens grandes e texto direto
 Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/` guarda o kit, mas o logo e o copy do guia não valem mais.
 - Cores vêm de `brand/tokens.css` (importado em `Base.astro`); `global.css` aponta `--bg`, `--fg`, `--mute`, `--panel`, `--ok` para elas. O índigo (`--q-indigo` #33456B, `--q-indigo-claro` #9DB0D1) é a cor de ação. Frases como "sem pressa" ou "produto que precisa de calma" estão vetadas.
 - Uma letra só, Host Grotesk. Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`). A abertura é um pôster: frase grande embaixo à esquerda e, na metade direita, o retrato do rio feito só de barras (`src/components/BarPortrait.astro`).
+- Organização de galeria (pedido do Lucas em 04/12/2026): projetos na parede, fotos do Sobre e figuras dos casos ficam fora do grid, com larguras e alturas diferentes (`wall` e `layout` em `site.ts`). Ele gosta da quebra de expectativa; não alinhar tudo. O que ele não quer são os detalhes da lista abaixo.
 - Motion: só o retrato de barras na abertura e o campo de barras no rodapé (`src/components/Quiet.astro`). O resto da página não anima sozinho. Tudo para com movimento reduzido.
 - Home: projetos na parede com "Outros projetos" logo abaixo (sem índice repetido), serviços em linhas com o preço, "Como funciona" dentro de Serviços, sobre, textos, contato.
-- Limpeza de 04/12/2026, a pedido do Lucas ("tirar todos os AI slop da estrutura e UX/UI"). Não devem voltar: fonte mono em rótulos, "Nº 01", "Fig. 1", "Decisão 01", "Retrato, I", contagens ("09 obras"), relógio, barrinhas pulsando, setas em botões e links, "·" separando dados, entrada animada em cada bloco, cortina nas imagens, linha que enche com a rolagem, lista que apaga no hover, figuras em zigue-zague, "Composto em", "Atualizado em" e o vocabulário de galeria na interface ("Obras", "Luz acesa", "Sala vazia"). As rotas continuam `/obras/`.
+- Limpeza de 04/12/2026, a pedido do Lucas ("tirar todos os AI slop da estrutura e UX/UI"). Não devem voltar: fonte mono em rótulos, "Nº 01", "Fig. 1", "Decisão 01", "Retrato, I", contagens ("09 obras"), relógio, barrinhas pulsando, setas em botões e links, "·" separando dados, entrada animada em cada bloco, cortina nas imagens, linha que enche com a rolagem, lista que apaga no hover, "Composto em", "Atualizado em" e o vocabulário de galeria na interface ("Obras", "Luz acesa", "Sala vazia"). As rotas continuam `/obras/`.
 - O redesign na direção da Apple (03/12/2026, commit 5c17dd6) foi rejeitado: não mexer em fundo, letra e cores sem ele pedir.
 
 ## Como trabalhar aqui
@@ -40,7 +41,7 @@ Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/
 | Retratos | `src/assets/retratos/` |
 | Tokens de cor e movimento (kit antigo da Quieto) | `brand/` |
 | Home / obra / textos | `src/views/Home.astro`, `Room.astro`, `Texts.astro`, `Text.astro` |
-| Figura da obra (layouts `full/right`, imagem ou vídeo) | `src/components/Fig.astro` |
+| Figura da obra (layouts `full/right/left/center`, imagem ou vídeo) | `src/components/Fig.astro` |
 | Diagrama do Acompanha | `src/components/Diagram.astro` |
 | Estilo (tokens no `:root`) | `src/styles/global.css` |
 | Material bruto e perguntas por obra (não vai pro git) | `material/<slug>/`, `material/<slug>/notas.md` |

@@ -336,23 +336,20 @@ html.luz-switch::view-transition-old(root) {
 
 /* projetos */
 .wall {
-  row-gap: clamp(48px, 7vh, 80px);
+  row-gap: clamp(88px, 16vh, 190px);
+  align-items: start;
 }
-/* na mesma linha, as imagens terminam na mesma altura */
+/* pendurados como numa galeria: cada projeto tem largura e altura próprias (wall, em site.ts) */
 .work {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  margin-top: var(--drop, 0px);
 }
 .work__frame {
-  flex: 1 0 auto;
-  position: relative;
   aspect-ratio: var(--ratio);
   overflow: hidden;
   background: var(--panel);
 }
 .work__frame img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -378,6 +375,7 @@ html.luz-switch::view-transition-old(root) {
 @media (max-width: 760px) {
   .work {
     grid-column: 1 / -1 !important;
+    margin-top: 0;
   }
 }
 
@@ -394,6 +392,9 @@ html.luz-switch::view-transition-old(root) {
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -0.015em;
+}
+.more {
+  margin-top: clamp(88px, 16vh, 190px);
 }
 .more h3 {
   padding-top: 14px;
@@ -504,17 +505,19 @@ html.luz-switch::view-transition-old(root) {
 
 /* sobre */
 .diptych {
-  margin-bottom: clamp(40px, 7vh, 72px);
+  align-items: start;
+  margin-bottom: clamp(64px, 12vh, 130px);
 }
-.diptych figure {
-  grid-column: span 4;
-}
-.diptych figure:first-child {
+.diptych__a {
   grid-column: 4 / span 4;
+}
+.diptych__b {
+  grid-column: 9 / span 3;
+  margin-top: clamp(80px, 22vh, 260px);
 }
 .diptych img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   background: var(--panel);
 }
@@ -539,9 +542,12 @@ html.luz-switch::view-transition-old(root) {
   margin-top: 14px;
 }
 @media (max-width: 760px) {
-  .diptych figure,
-  .diptych figure:first-child {
-    grid-column: span 2;
+  .diptych__a {
+    grid-column: 1 / span 2;
+  }
+  .diptych__b {
+    grid-column: 3 / span 2;
+    margin-top: 64px;
   }
 }
 @media (max-width: 900px) {
@@ -774,6 +780,12 @@ html.luz-switch::view-transition-old(root) {
 .fig--right .fig__frame {
   grid-column: 4 / -1;
 }
+.fig--left .fig__frame {
+  grid-column: 1 / span 9;
+}
+.fig--center .fig__frame {
+  grid-column: 3 / span 8;
+}
 .fig__frame img,
 .fig__frame video {
   display: block;
@@ -785,6 +797,12 @@ html.luz-switch::view-transition-old(root) {
   font-size: 15px;
   line-height: 1.45;
   color: var(--mute);
+}
+.fig--left .fig__cap {
+  grid-column: 1 / span 6;
+}
+.fig--center .fig__cap {
+  grid-column: 3 / span 6;
 }
 .room__text {
   margin-bottom: clamp(48px, 8vh, 88px);
@@ -843,8 +861,8 @@ html.luz-switch::view-transition-old(root) {
   letter-spacing: 0;
 }
 @media (max-width: 760px) {
-  .fig--right .fig__frame,
-  .fig__cap,
+  .fig .fig__frame,
+  .fig .fig__cap,
   .room__k,
   .prose,
   .quote {
