@@ -21,17 +21,13 @@ const other = lang === 'pt' ? 'en' : 'pt-BR';
 
 <header class="top grid">
   <a class="top__name" href={href(lang, '/')} aria-label={t.logo}>{site.name}</a>
-  <span class="top__role mute">{site.role}</span>
-  <span class="top__place mute">
-    Blumenau <span class="mono" data-clock aria-label={t.clock}>--<i>:</i>--</span>
-  </span>
   <nav class="top__nav" aria-label={t.nav.main}>
     {nav.map((n) => (
       <a href={n.href} class:list={{ 'hide-s': n.hide }} aria-current={section === n.key ? 'page' : undefined}>
         {n.label}
       </a>
     ))}
-    <a href={href(lang, '/#contato')} class="top__cta"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{t.nav.contato}</a>
+    <a href={href(lang, '/#contato')} class="top__cta">{t.nav.contato}</a>
     <a href={alt} class="top__lang" hreflang={other} lang={other} title={t.switchTo.title}>{t.switchTo.label}</a>
   </nav>
 </header>

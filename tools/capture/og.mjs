@@ -17,7 +17,7 @@ const W = 1200;
 const H = 630;
 const perola = '#EEEAE2';
 const grafite = '#141412';
-const mute = '#8F8D89';
+const mute = '#5E5A52';
 const indigo = '#33456B';
 
 // mesmo desenho do campo da abertura (src/components/Quiet.astro), sem movimento
@@ -33,17 +33,16 @@ const bars = Array.from({ length: n }, (_, i) => {
 }).join('');
 
 const copy = {
-  'og.jpg': ['Product designer, UX/UI · Blumenau', 'Desenho produtos digitais e sites que as pessoas entendem de primeira.'],
-  'og-en.jpg': ['Product designer, UX/UI · Blumenau, Brazil', 'I design digital products and websites that people understand the first time.'],
+  'og.jpg': ['Product designer em Blumenau', 'Desenho produtos digitais e sites que as pessoas entendem de primeira.'],
+  'og-en.jpg': ['Product designer in Blumenau, Brazil', 'I design digital products and websites that people understand the first time.'],
 };
 
 const html = (role, line) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Host Grotesk'; src: url(${font('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')}) format('woff2'); font-weight: 300 800; }
-@font-face { font-family: 'Fragment Mono'; src: url(${font('@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2')}) format('woff2'); }
 * { margin: 0; box-sizing: border-box; }
 body { width: ${W}px; height: ${H}px; background: ${perola}; color: ${grafite}; font-family: 'Host Grotesk', sans-serif; position: relative; overflow: hidden; }
 .name { position: absolute; left: 56px; top: 58px; font: 500 22px/1 'Host Grotesk'; letter-spacing: -0.01em; }
-.role { position: absolute; right: 56px; top: 62px; font: 400 15px/1 'Fragment Mono'; color: ${mute}; }
+.role { position: absolute; right: 56px; top: 59px; font: 400 20px/1 'Host Grotesk'; color: ${mute}; }
 h1 { position: absolute; left: 56px; top: 150px; width: 860px; font-weight: 500; font-size: 50px; line-height: 1.08; letter-spacing: -0.03em; }
 svg.field { position: absolute; left: 0; bottom: 0; }
 </style></head><body>

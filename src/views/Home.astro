@@ -6,7 +6,6 @@ import copo from '../assets/retratos/copo.jpg';
 import Work from '../components/Work.astro';
 import BarPortrait from '../components/BarPortrait.astro';
 import rio from '../assets/retratos/rio.jpg';
-import { pad } from '../data/site';
 import { getArticles } from '../data/articles';
 import { content, href, ui, type Lang } from '../i18n';
 
@@ -18,9 +17,9 @@ const t = ui[lang].home;
 const { bio, budgets, clients, facts, mailto, process, projects, services, site, whatsapp } = content(lang);
 const articles = await getArticles(lang);
 const featuredArticles = articles.filter((a) => a.data.featured);
-const years = projects.flatMap((p) => p.when.match(/\d{4}/g) ?? []).sort();
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
 const onWall = projects.filter((p) => p.wall);
+const offWall = projects.filter((p) => !p.wall);
 ---
 
 <Base>
@@ -28,129 +27,95 @@ const onWall = projects.filter((p) => p.wall);
   <section class="intro grid">
     <BarPortrait src={rio} alt={t.portrait} focus={[0.6, 0.36]} zoom={1.5} class="intro__portrait" />
     <div class="intro__copy">
-      <h1 class="intro__text" data-r style="--d:80ms">{t.lead}</h1>
-      <p class="intro__sub mute" data-r style="--d:160ms">{t.leadMute}</p>
-      <div class="intro__meta" data-r style="--d:240ms">
+      <h1 class="intro__text">{t.lead}</h1>
+      <p class="intro__sub mute">{t.leadMute}</p>
+      <div class="intro__meta">
         <a class="pill pill--solid" href="#contato">{t.start}</a>
         <a class="pill" href="#obras">{t.seeWork}</a>
-        <span class="intro__status"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{site.status}</span>
       </div>
     </div>
   </section>
 
   <!-- com quem -->
-  <section class="clients grid" aria-label={t.clients} data-r>
-    <p class="mono mute">{t.clients}</p>
+  <section class="clients grid" aria-label={t.clients}>
+    <p class="mute">{t.clients}</p>
     <ul>
       {clients.map((c) => <li>{c}</li>)}
     </ul>
   </section>
 
-  <!-- parede -->
+  <!-- projetos: os casos completos com imagem, os outros em lista logo abaixo -->
   <section class="block" id="obras" aria-labelledby="obras-t">
-    <header class="block__head grid" data-r>
-      <h2 id="obras-t">{t.wall}</h2>
-      <span class="mono mute">Nº 01—{pad(onWall.length)}</span>
-      <span class="mute block__aside">{years[0]}—{years[years.length - 1]}</span>
-    </header>
+    <h2 class="block__t" id="obras-t">{t.wall}</h2>
     <div class="wall grid">
       {onWall.map((p, i) => <Work p={p} n={i + 1} lang={lang} />)}
     </div>
+    <div class="more grid">
+      <h3>{t.more}</h3>
+      <ul class="rows rows--works">
+        {offWall.map((p) => (
+          <li>
+            <a class="row" href={href(lang, `/obras/${p.slug}/`)}>
+              <span class="row__t">{p.name}</span>
+              <span class="mute">{p.service}</span>
+              <span class="mute">{p.year}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <!-- serviços -->
+  <!-- serviços, e logo depois como eles acontecem -->
   <section class="block" id="servicos" aria-labelledby="servicos-t">
-    <header class="block__head grid" data-r>
-      <h2 id="servicos-t">{t.services}</h2>
-      <span class="mute">{t.servicesAside}</span>
-    </header>
-    <ol class="services grid">
-      {services.map((s, i) => (
-        <li class="service" data-r style={`--d:${i * 80}ms`}>
-          <span class="mono mute">{pad(i + 1)}</span>
+    <h2 class="block__t" id="servicos-t">{t.services}</h2>
+    <ul class="services">
+      {services.map((s) => (
+        <li class="service grid">
           <h3>{s.title}</h3>
-          <p class="mute">{s.text}</p>
-          <dl class="service__meta">
-            <div>
-              <dt class="mono mute">{t.from}</dt>
-              <dd>{s.from}</dd>
-            </div>
-            <div>
-              <dt class="mono mute">{t.see}</dt>
-              <dd>
-                {s.refs.map((slug, j) => (
-                  <>
-                    {j > 0 && ', '}
-                    <a class="link link--line" href={href(lang, `/obras/${slug}/`)}>{bySlug.get(slug)!.name}</a>
-                  </>
-                ))}
-              </dd>
-            </div>
-          </dl>
+          <div class="service__text">
+            <p>{s.text}</p>
+            <p class="mute">
+              {t.see}{' '}
+              {s.refs.map((slug, j) => (
+                <>
+                  {j > 0 && (j === s.refs.length - 1 ? ` ${t.and} ` : ', ')}
+                  <a class="link--line" href={href(lang, `/obras/${slug}/`)}>{bySlug.get(slug)!.name}</a>
+                </>
+              ))}
+            </p>
+          </div>
+          <p class="service__from"><span class="mute">{t.from}</span> {s.from}</p>
         </li>
       ))}
-    </ol>
-  </section>
-
-  <!-- como funciona -->
-  <section class="block" aria-labelledby="processo-t">
-    <header class="block__head grid" data-r>
-      <h2 id="processo-t">{t.process}</h2>
-      <span class="mute">{t.processAside}</span>
-    </header>
-    <ol class="steps grid" data-steps>
-      {process.map((s, i) => (
-        <li data-r style={`--d:${i * 80}ms`}>
-          <span class="mono mute">{pad(i + 1)}</span>
-          <h3>{s.title}</h3>
-          <p class="mute">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- índice -->
-  <section class="block" aria-labelledby="indice-t">
-    <header class="block__head grid" data-r>
-      <h2 id="indice-t">{t.index}</h2>
-      <span class="mono mute">{pad(projects.length)} {t.works}</span>
-    </header>
-    <ol class="rows rows--works" data-r>
-      {projects.map((p, i) => (
-        <li>
-          <a class="row" href={href(lang, `/obras/${p.slug}/`)}>
-            <span class="mono mute">Nº {pad(i + 1)}</span>
-            <span class="row__t">{p.name}</span>
-            <span class="mute">{p.service}</span>
-            <span class="mute hide-s">{p.client}</span>
-            <span class="mono mute">{p.year}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
+    </ul>
+    <div class="process grid">
+      <h3>{t.process}</h3>
+      <ol>
+        {process.map((s) => (
+          <li><strong>{s.title}.</strong> {s.text}</li>
+        ))}
+      </ol>
+    </div>
   </section>
 
   <!-- sobre -->
   <section class="block" id="sobre" aria-labelledby="sobre-t">
-    <header class="block__head grid" data-r>
-      <h2 id="sobre-t">{t.about}</h2>
-    </header>
+    <h2 class="block__t" id="sobre-t">{t.about}</h2>
     <div class="diptych grid">
-      <figure class="diptych__a" data-r>
-        <Image src={perfil} alt={t.portraits[0][0]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 30vw" />
-        <figcaption class="mono mute">{t.portraits[0][1]}</figcaption>
+      <figure>
+        <Image src={perfil} alt={t.portraits[0]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 30vw" />
       </figure>
-      <figure class="diptych__b" data-r style="--d:120ms">
-        <Image src={copo} alt={t.portraits[1][0]} widths={[480, 800]} sizes="(max-width: 760px) 50vw, 22vw" />
-        <figcaption class="mono mute">{t.portraits[1][1]}</figcaption>
+      <figure>
+        <Image src={copo} alt={t.portraits[1]} widths={[480, 800]} sizes="(max-width: 760px) 50vw, 22vw" />
       </figure>
     </div>
     <div class="about grid">
-      <div class="about__text" data-r>
+      <div class="about__text">
         <p class="about__lead">{bio[0]}</p>
         {bio.slice(1).map((b) => <p>{b}</p>)}
       </div>
-      <div class="about__side" data-r style="--d:120ms">
+      <div class="about__side">
         <dl class="facts">
           {facts.map(([k, v]) => (
             <div>
@@ -165,39 +130,32 @@ const onWall = projects.filter((p) => p.wall);
 
   <!-- textos -->
   <section class="block" aria-labelledby="textos-t">
-    <header class="block__head grid" data-r>
+    <div class="block__t block__t--link">
       <h2 id="textos-t">{t.texts}</h2>
-      <span class="mono mute">{pad(articles.length)} {t.textsCount}</span>
-      <a class="link block__aside" href={href(lang, '/artigos/')}>{t.allTexts}</a>
-    </header>
-    <ol class="rows rows--texts" data-r>
+      <a class="link--line" href={href(lang, '/artigos/')}>{t.allTexts}</a>
+    </div>
+    <ul class="rows rows--texts">
       {featuredArticles.map((a) => (
         <li>
           <a class="row" href={a.href}>
-            <span class="mono mute">{a.dateLabel}</span>
             <span class="row__t">{a.data.title}</span>
-            <span class="mute hide-s">{a.data.theme}</span>
-            <span class="mono mute">{a.minutes} min</span>
+            <span class="mute">{a.data.theme}</span>
+            <span class="mute">{a.dateLabel}</span>
           </a>
         </li>
       ))}
-    </ol>
+    </ul>
   </section>
 
   <!-- contato -->
   <section class="block contact" id="contato" aria-labelledby="contato-t">
-    <header class="block__head grid" data-r>
-      <h2 id="contato-t">{t.contact}</h2>
-      <span class="mute"><i class="dot" aria-hidden="true"><i></i><i></i><i></i></i>{site.status}</span>
-    </header>
     <div class="grid">
-      <div class="contact__body" data-r>
-        <p class="contact__lead">
-          {t.contactLead}{' '}
-          <span class="mute">{t.contactMute}</span>
-        </p>
+      <div class="contact__body">
+        <h2 id="contato-t">{t.contactLead}</h2>
+        <p class="contact__sub">{t.contactMute}</p>
+        <p class="contact__sub mute">{site.status}.</p>
         <fieldset class="budget" data-budget>
-          <legend class="mono mute">{t.budget}</legend>
+          <legend>{t.budget}</legend>
           <div class="budget__opts">
             {budgets.map((b) => (
               <label class="pill choice">
@@ -213,9 +171,9 @@ const onWall = projects.filter((p) => p.wall);
           <button type="button" class="pill" data-copy={site.email} data-copy-label={t.copied} data-copy-fail={t.copyFail}>{t.copy}</button>
         </div>
         <p class="contact__links">
-          <a class="link" href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="link" href={site.instagram} target="_blank" rel="noopener">Instagram ↗</a>
-          <span class="mute">{site.city} · GMT-3</span>
+          <a class="link--line" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="link--line" href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+          <span class="mute">{site.city}</span>
         </p>
       </div>
     </div>

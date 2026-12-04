@@ -44,8 +44,6 @@ export const bio = [
 ];
 
 export const facts: [string, string][] = [
-  ['Now', 'CPO and co-founder of neth!'],
-  ['Experience', '5+ years'],
   ['Education', 'Interaction Design Foundation'],
   ['Based in', 'Blumenau, Santa Catarina, Brazil'],
   ['Time zone', 'GMT-3'],

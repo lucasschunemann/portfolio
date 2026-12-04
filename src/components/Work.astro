@@ -1,25 +1,31 @@
 ---
 import { Image } from 'astro:assets';
 import Diagram from './Diagram.astro';
-import { pad, type Project } from '../data/site';
-import { href, type Lang } from '../i18n';
+import { href, type Lang, type LocalProject } from '../i18n';
 
 interface Props {
-  p: Project;
+  p: LocalProject;
   n: number;
   lang: Lang;
 }
 const { p, n, lang } = Astro.props;
 const wall = p.wall ?? { col: '1 / -1', ratio: '16 / 10' };
 const cover = wall.img ?? p.images[0]?.src;
+// "Projeto pessoal: marca, design…" ou "Landing page, MetaCumprida"
+const personal = /^(projeto pessoal|personal project)$/i.test(p.client);
+const sub =
+  personal
+    ? `${p.client}: ${p.service[0].toLowerCase()}${p.service.slice(1)}`
+    : p.client === p.name
+      ? p.service
+      : `${p.service}, ${p.client}`;
 const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
 ---
 
 <a
   href={href(lang, `/obras/${p.slug}/`)}
   class="work"
-  style={`grid-column:${wall.col}; --ratio:${wall.ratio}; --drop:${wall.drop ?? '0px'}`}
-  data-r
+  style={`grid-column:${wall.col}; --ratio:${wall.ratio}`}
 >
   <div class="work__frame" transition:name={`obra-${p.slug}`}>
     {cover ? (
@@ -35,11 +41,7 @@ const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
     )}
   </div>
   <div class="label">
-    <span class="label__n mono">Nº {pad(n)}</span>
-    <span class="label__body">
-      <span class="label__t">{p.name}, <span class="mute">{p.year}</span></span>
-      <span class="mute">{p.service} · {p.client}</span>
-    </span>
-    <span class="label__go" aria-hidden="true">→</span>
+    <span class="label__t">{p.name}</span>
+    <span class="mute">{sub}</span>
   </div>
 </a>
