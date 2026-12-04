@@ -75,6 +75,44 @@ export type ProjectText = {
 };
 
 export const projects: Record<string, ProjectText> = {
+  yi: {
+    when: 'December 2026',
+    type: 'Web',
+    service: 'Brand, design and development',
+    client: 'Personal project',
+    industry: 'Tea, online shop (fictional brand)',
+    tools: 'HTML, CSS and JavaScript, with GSAP, on Vercel',
+    role: 'Solo project: brand, design and code',
+    summary: "Website for a fictional Chinese tea brand, where the leaf's oxidation sets the line, the lettering and the color of each product.",
+    challenge: [
+      'People who are new to Chinese tea find six difficult names and no clue about what changes from one to the next. The site had to show that difference before anyone read a description.',
+      'yī is a study. The teas, places and brewing times are real; the shop and the prices are made up, and the site itself says so.',
+    ],
+    decisions: [
+      {
+        title: 'One number sets the design',
+        text: 'The teas are ordered by oxidation, which is how much the leaf reacted with the air before it was fired: from 10% for Longjing to 76% for Lapsang. That number sets the height of the line on each canister. The weight of the lettering, from 200 to 800, and the color, from green to oxblood, follow the same order. You can compare two teas just by looking.',
+        caption: 'The shelf: the line rises, the lettering gets heavier and the color darkens from the first tea to the last.',
+      },
+      {
+        title: 'The screen becomes the cup',
+        text: 'Each tea has a right time for the first steep, which is hard to remember when it is only a number on a label. Here you pick a tea, hold down the mouse button and let go when you think it is ready. The color rises in real time toward the line that marks the right moment, and the site tells you whether the cup came out weak, right or bitter. On the phone and the keyboard, a button does the same.',
+        caption: 'The first steep of Da Hong Pao, in real time: ten seconds at 95 °C.',
+      },
+      {
+        title: 'The same rule in English and Chinese',
+        text: 'The whole site exists in both languages, with prices in dollars in one and in yuan in the other. The names in Chinese characters use the same weights as the names in Latin letters, so the scale still reads when the language changes.',
+        caption: 'The same card in both languages: Longjing with the thinnest lettering on the scale and its line at 10%.',
+      },
+    ],
+    process: {
+      text: 'I started with the brand. A kit brought together the three rules (weight, line and color), the logo, the tokens in CSS and JSON and the data for the six teas in a single file. The site was built on top of it: each section reads the color, weight and line of the tea it is showing. The photos are from Unsplash.',
+    },
+    images: [
+      'The opening: the six canisters in order of oxidation, each with its own line.',
+      'On the phone, the columns of the shelf become horizontal bands, in the same order.',
+    ],
+  },
   neth: {
     when: 'In progress',
     type: 'Product',

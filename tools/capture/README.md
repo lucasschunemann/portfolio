@@ -10,6 +10,7 @@ Scripts Node (ESM) que tiram capturas de sites no ar e montam as pranchas das ob
 | `dark.mjs` | exemplo de captura com `colorScheme: dark` (Acronos) |
 | `links.mjs <url>` | lista os links internos de um site |
 | `von2.mjs`, `von3.mjs` | exemplos de captura do mundo 3D da VON (clica, abre caso, troca para noite) |
+| `yi.mjs` | seções alinhadas do yī em inglês e chinês, celular e o vídeo da infusão gravado em tempo real (`node yi.mjs foto` pula o vídeo) |
 | `sheet.mjs` | folhas de contato (`sheet-<slug>.jpg`) para escolher as melhores capturas |
 | `compose.mjs [slug...]` | monta as pranchas em passe-partout e grava em `src/assets/work/`; com slugs, só as dessas obras |
 | `video.mjs <slug> <url> <nome>` | vídeo curto de rolagem no celular (ou no desktop, com `--desk`), no mesmo passe-partout; `--from`/`--max` limitam o trecho. Grava `<nome>.mp4` e o pôster `<nome>.jpg` em `src/assets/work/<slug>/` |

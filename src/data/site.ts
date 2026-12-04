@@ -122,6 +122,63 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // marca fictícia, feita como estudo: o texto precisa dizer isso
+  {
+    slug: 'yi',
+    name: 'yī',
+    year: '2026',
+    when: 'Dezembro de 2026',
+    type: 'Web',
+    service: 'Marca, design e desenvolvimento',
+    client: 'Projeto pessoal',
+    industry: 'Chá, loja online (marca fictícia)',
+    tools: 'HTML, CSS e JavaScript, com GSAP, na Vercel',
+    role: 'Projeto solo: marca, design e código',
+    link: 'https://yi-site-theta.vercel.app',
+    summary: 'Site de uma marca fictícia de chá chinês, em que a oxidação da folha define a linha, a letra e a cor de cada produto.',
+    challenge: [
+      'Quem não conhece chá chinês encontra seis nomes difíceis e nenhuma pista do que muda de um para o outro. O site precisava mostrar essa diferença antes de a pessoa ler qualquer descrição.',
+      'O yī é um estudo. Os chás, os lugares e os tempos de preparo são reais; a loja e os preços são inventados, e o próprio site avisa.',
+    ],
+    decisions: [
+      {
+        title: 'Um número define o desenho',
+        text: 'Os chás estão em ordem de oxidação, que é o quanto a folha reagiu com o ar antes de ir ao fogo: de 10% no Longjing a 76% no Lapsang. Esse número marca a altura da linha em cada lata. O peso da letra, de 200 a 800, e a cor, do verde ao vinho, seguem a mesma ordem. Dá para comparar dois chás só de olhar.',
+        fig: {
+          src: img('yi/02-prateleira'),
+          caption: 'A prateleira: a linha sobe, a letra engrossa e a cor escurece do primeiro ao último chá.',
+          layout: 'full',
+        },
+      },
+      {
+        title: 'A tela vira a xícara',
+        text: 'Cada chá tem um tempo certo para a primeira infusão, difícil de guardar quando é só um número na ficha. Aqui a pessoa escolhe o chá, segura o botão do mouse e solta quando acha que está pronto. A cor sobe em tempo real até a linha do ponto certo, e o site responde se ficou fraco, no ponto ou amargo. No celular e no teclado, um botão faz o mesmo.',
+        fig: {
+          src: img('yi/03-infusao'),
+          video: clip('yi/03-infusao'),
+          caption: 'A primeira infusão do Da Hong Pao, em tempo real: dez segundos a 95 °C.',
+          layout: 'full',
+        },
+      },
+      {
+        title: 'A mesma regra em inglês e em chinês',
+        text: 'O site inteiro existe nos dois idiomas, com o preço em dólar num e em yuan no outro. Os nomes em caracteres chineses usam os mesmos pesos dos nomes em letras latinas, então a escala continua legível quando o idioma muda.',
+        fig: {
+          src: img('yi/04-idiomas'),
+          caption: 'O mesmo cartão nos dois idiomas: o Longjing com a letra mais fina da escala e a linha em 10%.',
+          layout: 'full',
+        },
+      },
+    ],
+    process: {
+      text: 'Comecei pela marca. Um kit reuniu as três regras (peso, linha e cor), o logo, os tokens em CSS e JSON e os dados dos seis chás num arquivo só. O site foi construído em cima dele: cada seção lê a cor, o peso e a linha do chá que está mostrando. As fotos são do Unsplash.',
+    },
+    images: [
+      { src: img('yi/01-capa'), caption: 'A abertura: as seis latas em ordem de oxidação, cada uma com a sua linha.' },
+      { src: img('yi/05-celular'), caption: 'No celular, as colunas da prateleira viram faixas, na mesma ordem.', layout: 'full' },
+    ],
+    wall: { col: '1 / -1', ratio: '16 / 9' },
+  },
   {
     slug: 'neth',
     name: 'neth!',

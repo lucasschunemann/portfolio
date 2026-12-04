@@ -92,6 +92,7 @@ const o = (slug, f) => {
 };
 
 const tint = {
+  yi: '#e2e3dc',
   neth: '#ece3de',
   acronos: '#e9e6e8',
   'pf-advogados': '#e6e1dc',
@@ -111,6 +112,15 @@ function clear(slug) {
 }
 
 const jobs = {
+  async yi() {
+    clear('yi');
+    const yi = (f) => p('yi', f);
+    await desk(yi('d-00.png'), tint.yi, o('yi', '01-capa.jpg'));
+    await desk(yi('x-prateleira-en.png'), tint.yi, o('yi', '02-prateleira.jpg'));
+    // 03-infusao (vídeo) e as capturas x-*: node yi.mjs
+    await pair(yi('x-cartoes-en.png'), yi('x-cartoes-zh.png'), tint.yi, o('yi', '04-idiomas.jpg'));
+    await phones([yi('m-00.png'), yi('m-01.png'), yi('x-m-prateleira.png')], tint.yi, o('yi', '05-celular.jpg'));
+  },
   async neth() {
     clear('neth');
     await desk(p('neth', 'd-00.png'), tint.neth, o('neth', '01-capa.jpg'));

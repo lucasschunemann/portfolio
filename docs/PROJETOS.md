@@ -1,6 +1,6 @@
 # Projetos: o que existe e o que falta
 
-Estado em 09/10/2026. Imagens e vídeos em `src/assets/work/<slug>/`. "Ao vivo" = dá para capturar de novo com `tools/capture`.
+Estado em 03/12/2026. Imagens e vídeos em `src/assets/work/<slug>/`. "Ao vivo" = dá para capturar de novo com `tools/capture`.
 
 ## Como um caso é montado
 
@@ -26,14 +26,15 @@ Legenda descreve; o texto da decisão explica o porquê. Uma figura pode ser um 
 
 | Nº | Obra | Na parede | Ao vivo | Decisões | Processo | Resultado | Falta |
 |---|---|---|---|---|---|---|---|
-| 01 | neth! | sim | somosneth.com | 3 | não | não | telas do painel por dentro, quais decisões foram do Lucas, números |
-| 02 | Acronos | sim | acronosds.framer.website | 3 | sim | não | adoção (produtos, times), antes e depois de um componente |
-| 03 | TravelDone | sim | traveldone.vercel.app | 3 (uma em vídeo) | sim | não | número de vendas ou alunos, se puder |
-| 04 | Acompanha | sim | não | 2, só texto | não | não | sem imagens por enquanto (decidido); nº de versões, módulo de Educação |
-| 05 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
-| 06 | WF Odontologia | não | wfodondotologia.vercel.app | 3 (antes e depois) | sim | não | analytics da versão nova |
-| 07 | PF Advogados | não | passigfirmino.adv.br | 3 (uma em vídeo) | não | sim, a confirmar | saiu da parede em 09/10/2026 (o Lucas preferiu um site mais bonito) |
-| 08 | Real | não | somosreal.framer.website | não | não | não | ano, frase dos mentores |
+| 01 | yī | sim | yi-site-theta.vercel.app | 3 (uma em vídeo) | sim | não | confirmar desafio e papel, o que faria diferente |
+| 02 | neth! | sim | somosneth.com | 3 | não | não | telas do painel por dentro, quais decisões foram do Lucas, números |
+| 03 | Acronos | sim | acronosds.framer.website | 3 | sim | não | adoção (produtos, times), antes e depois de um componente |
+| 04 | TravelDone | sim | traveldone.vercel.app | 3 (uma em vídeo) | sim | não | número de vendas ou alunos, se puder |
+| 05 | Acompanha | sim | não | 2, só texto | não | não | sem imagens por enquanto (decidido); nº de versões, módulo de Educação |
+| 06 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
+| 07 | WF Odontologia | não | wfodondotologia.vercel.app | 3 (antes e depois) | sim | não | analytics da versão nova |
+| 08 | PF Advogados | não | passigfirmino.adv.br | 3 (uma em vídeo) | não | sim, a confirmar | saiu da parede em 09/10/2026 (o Lucas preferiu um site mais bonito) |
+| 09 | Real | não | somosreal.framer.website | não | não | não | ano, frase dos mentores |
 
 Perguntas para o Lucas, uma por obra: `material/<slug>/notas.md` (também `material/area-central/` e `material/sites/`,
 que junta WF, TravelDone e Real). Depoimentos aprovados em Acronos, TravelDone, Acompanha, WF, PF e Real (`material/depoimentos.md`).
@@ -41,6 +42,10 @@ O Sendeski saiu do site em 09/10/2026 (protótipo, fora do ar); as telas origina
 
 ## Fatos levantados (para não procurar de novo)
 
+- **yī (03/12/2026):** marca fictícia, feita como estudo (o FAQ e o rodapé do site dizem isso). Seis chás: oxidação 10, 18, 26, 42, 58
+  e 76%; pesos 200, 300, 400, 500, 650 e 800. Infusão: abaixo de 75% do tempo é fraco, até 130% é no ponto, acima é amargo.
+  Inglês e chinês (`?lang=zh`), preços em US$ e ¥. Três artigos no Journal, tabela de comparação, caixa com os seis, sacola que não
+  finaliza a compra. GSAP e Lenis. O kit da marca (README, tokens, `teas.json`) está em `~/Downloads/yi-site.zip`.
 - **PF Advogados:** o Wayback Machine tem o site em dez/2024, ainda sobre defesa de CNH ("Recebeu notificação de suspensão da
   sua CNH??"), com as mesmas seções de hoje: Home, Nossos Serviços, Quem somos?, Perguntas frequentes, Avaliações. A cópia
   arquivada está sem CSS, então não serve como imagem de antes. O site atual é de Rio do Sul, tem 6 áreas, 10 perguntas

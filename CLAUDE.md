@@ -52,7 +52,8 @@ A estrutura dos casos já existe (Desafio, Decisões, Processo, Resultado, "Hoje
 Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as perguntas em `material/<slug>/notas.md`.
 
 - Quando as `notas.md` tiverem respostas: ficha (papel, duração), resultados reais, frases de clientes, processo.
-- neth! já é caso (Nº 01), feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.
+- yī é o Nº 01 desde 03/12/2026 (marca fictícia, projeto pessoal: dizer sempre que é estudo). `type: 'Projeto pessoal'` em `site.ts` muda a chamada final e o texto do link; o yī usa `type: 'Web'`.
+- neth! já é caso (Nº 02), feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.
 - Fluxo de documentos da Área Central: tem resultado citado na bio; pode virar caso (`material/area-central/notas.md`).
 - Analytics do Framer: volume baixo não vai para o site; só proporções que sustentam uma decisão (ex.: "quase nove em cada dez visitas pelo celular").
 

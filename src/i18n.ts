@@ -225,7 +225,7 @@ export type Kind = 'personal' | 'ds' | 'site' | 'product';
 export type LocalProject = Project & { kind: Kind };
 
 const kindOf = (p: Project): Kind =>
-  p.client === 'Projeto pessoal' ? 'personal' : p.service === 'Design system' ? 'ds' : p.type === 'Web' ? 'site' : 'product';
+  p.type === 'Projeto pessoal' ? 'personal' : p.service === 'Design system' ? 'ds' : p.type === 'Web' ? 'site' : 'product';
 
 function need<T>(v: T | undefined, where: string): T {
   if (v === undefined) throw new Error(`Falta a tradução: ${where}`);
