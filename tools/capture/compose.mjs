@@ -1,89 +1,9 @@
-import sharp from 'sharp';
 import fs from 'node:fs';
+import { desk, phones, pair, raw } from './lib.mjs';
 
 const OUT = '/Users/lucas/Developer/portfolio/src/assets/work/';
 const SRC = new URL('./out/', import.meta.url).pathname;
 const OLD = '/Users/lucas/Developer/portfolio/src/assets/work/';
-
-const round = async (input, w, h, r) => {
-  const img = await sharp(input).resize(w, h, { fit: 'fill' }).toBuffer();
-  const mask = Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}"/></svg>`);
-  return sharp(img).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
-};
-const shadow = async (w, h, r, blur, alpha) => {
-  const pad = blur * 3;
-  const svg = Buffer.from(
-    `<svg width="${w + pad * 2}" height="${h + pad * 2}"><rect x="${pad}" y="${pad}" width="${w}" height="${h}" rx="${r}" fill="rgba(0,0,0,${alpha})"/></svg>`,
-  );
-  return { buf: await sharp(svg).blur(blur).png().toBuffer(), pad };
-};
-const hairline = (w, h, r, color) =>
-  Buffer.from(`<svg width="${w}" height="${h}"><rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="none" stroke="${color}" stroke-width="1.5"/></svg>`);
-
-async function place(items, W, H, bg, file) {
-  const comps = [];
-  for (const it of items) {
-    const sh = await shadow(it.w, it.h, it.r, it.blur ?? 34, it.alpha ?? 0.16);
-    comps.push({ input: sh.buf, left: Math.round(it.x - sh.pad), top: Math.round(it.y - sh.pad + (it.drop ?? 22)) });
-    comps.push({ input: await round(it.src, it.w, it.h, it.r), left: Math.round(it.x), top: Math.round(it.y) });
-    comps.push({ input: hairline(it.w, it.h, it.r, it.line ?? 'rgba(0,0,0,0.07)'), left: Math.round(it.x), top: Math.round(it.y) });
-  }
-  await sharp({ create: { width: W, height: H, channels: 3, background: bg } })
-    .composite(comps)
-    .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' })
-    .toFile(file);
-}
-
-/** captura de desktop centrada num passe-partout 16:10 */
-async function desk(src, bg, file, opts = {}) {
-  const meta = await sharp(src).metadata();
-  const W = 2400, H = 1500;
-  const maxW = opts.maxW ?? 1840;
-  const scale = Math.min(maxW / meta.width, 1160 / meta.height, opts.upscale ? 9 : 1);
-  const w = Math.round(meta.width * scale), h = Math.round(meta.height * scale);
-  await place([{ src, w, h, x: (W - w) / 2, y: (H - h) / 2 - 8, r: opts.r ?? 18, alpha: opts.alpha, line: opts.line }], W, H, bg, file);
-}
-
-/** celulares lado a lado */
-async function phones(srcs, bg, file, opts = {}) {
-  const W = opts.W ?? 2400, H = opts.H ?? 1500;
-  const ph = opts.ph ?? 1230;
-  const metas = await Promise.all(srcs.map((s) => sharp(s).metadata()));
-  const ws = metas.map((m) => Math.round((m.width / m.height) * ph));
-  const gap = opts.gap ?? 96;
-  const total = ws.reduce((a, b) => a + b, 0) + gap * (srcs.length - 1);
-  let x = (W - total) / 2;
-  const items = srcs.map((src, i) => {
-    const it = { src, w: ws[i], h: ph, x, y: (H - ph) / 2 - 8, r: opts.r ?? 52, alpha: 0.18 };
-    x += ws[i] + gap;
-    return it;
-  });
-  await place(items, W, H, bg, file);
-}
-
-/** duas capturas de desktop lado a lado (antes e depois) */
-async function pair(a, b, bg, file) {
-  const W = 2400, H = 1500, gap = 80;
-  const w = (W - 2 * 160 - gap) / 2;
-  const [ma, mb] = await Promise.all([sharp(a).metadata(), sharp(b).metadata()]);
-  const h = Math.round((ma.height / ma.width) * w);
-  const y = (H - h) / 2 - 8;
-  await place(
-    [
-      { src: a, w, h: Math.round((ma.height / ma.width) * w), x: 160, y, r: 14 },
-      { src: b, w, h: Math.round((mb.height / mb.width) * w), x: 160 + w + gap, y, r: 14 },
-    ],
-    W,
-    H,
-    bg,
-    file,
-  );
-}
-
-/** tela cheia, sem passe-partout */
-async function raw(src, file, w = 2400) {
-  await sharp(src).resize({ width: w }).jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(file);
-}
 
 const p = (slug, f) => SRC + slug + '/' + f;
 const o = (slug, f) => {
