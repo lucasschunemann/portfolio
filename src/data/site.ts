@@ -286,6 +286,62 @@ export const projects: Project[] = [
     ],
     wall: { col: '9 / span 4', ratio: '4 / 5', drop: '14vh', img: img('acronos/00-parede') },
   },
+  {
+    slug: 'acerta',
+    name: 'Acerta',
+    year: '2026',
+    when: '2026',
+    type: 'Produto',
+    service: 'Design de produto',
+    client: 'Área Central',
+    industry: 'Materiais de construção',
+    tools: 'Figma',
+    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
+    summary: 'Inteligência de mercado para indústrias de material de construção, a partir das compras das lojas.',
+    challenge: [
+      'Uma indústria de material de construção vende para as lojas, mas não vê o que acontece depois: quanto do mercado é dela, em que região perde espaço, quem lidera cada categoria. O Acerta responde isso com as notas fiscais de compra das lojas. Desenhei o produto desde o discovery, e ele já está no ar.',
+      'As telas aqui usam dados fictícios.',
+    ],
+    decisions: [
+      {
+        title: 'Um recorte que desce um nível por vez',
+        text: 'Uma indústria costuma perguntar por um estado, uma categoria ou um produto. A análise começa na visão nacional e desce um nível a cada clique no mapa ou na lista: estado, categoria, classificação. O caminho fica no topo da tela, e cada nível vira uma etiqueta que sai com um clique, para voltar sem refazer o recorte.',
+        fig: {
+          src: img('acerta/02-recorte'),
+          caption: 'Da visão nacional a São Paulo e ao porcelanato esmaltado, com o caminho no topo de cada tela.',
+          layout: 'full',
+        },
+      },
+      {
+        title: 'As marcas da indústria em cor, os concorrentes sem nome',
+        text: 'O dado vem das compras das lojas, então inclui as marcas dos concorrentes. Nos gráficos de share, as marcas da indústria aparecem em cor e com o nome, e as outras viram Concorrente 1, 2 e 3, em linha tracejada. A indústria vê a própria posição sem ver o nome de quem está à frente.',
+        fig: {
+          src: img('acerta/03-share'),
+          caption: 'A evolução mensal do share: três marcas da indústria em cor e três concorrentes anônimos.',
+          layout: 'full',
+        },
+      },
+      {
+        title: 'Cada filtro diz o que muda',
+        text: 'Os filtros valem para todas as telas e mudam muito o resultado: comparar com todos os concorrentes ou só com os diretos, com todas as lojas ou só com os clientes da indústria. Por isso cada opção traz uma linha que explica o que ela considera, e o que está fora do plano aparece com cadeado, sem sumir da lista.',
+        fig: {
+          src: img('acerta/04-filtros'),
+          caption: 'As gavetas de filtros, de marcas e de período.',
+          layout: 'full',
+        },
+      },
+    ],
+    process: {
+      text: 'Cada comportamento novo sai do Figma com uma anotação para o desenvolvimento ao lado da tela. Na primeira versão da métrica por quantidade, a anotação define que valor é o padrão, que a escolha continua valendo ao trocar de classificação e que, numa classificação sem quantidade, a tela volta para valor e mostra um aviso.',
+      figs: [
+        { src: img('acerta/05-anotacao'), caption: 'A primeira versão da troca entre valor e quantidade, com a anotação de comportamento ao lado.', layout: 'full' },
+      ],
+    },
+    images: [
+      { src: img('acerta/01-capa'), caption: 'A análise de uma classificação: mercado, distribuição e presença por estado.' },
+      { src: img('acerta/06-radar'), caption: 'O radar de mercado: em quantas lojas cada marca lidera e como as lojas compram, direto ou por distribuidor.', layout: 'full' },
+    ],
+  },
   // segunda versão, em código; a primeira (Framer, 2025) segue em traveldone.framer.website
   {
     slug: 'traveldone',

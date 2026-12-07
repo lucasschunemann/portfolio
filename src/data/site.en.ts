@@ -271,6 +271,44 @@ export const projects: Record<string, ProjectText> = {
       'On the phone, the product screen and the base product screen, in one column.',
     ],
   },
+  acerta: {
+    when: '2026',
+    type: 'Product',
+    service: 'Product design',
+    industry: 'Building materials',
+    tools: 'Figma',
+    role: 'UX/UI for the whole product, from discovery to delivery, with Rodrigo de Moraes as PM',
+    summary: 'Market intelligence for building materials manufacturers, built on what stores buy.',
+    challenge: [
+      'A building materials manufacturer sells to stores but cannot see what happens next: how much of the market is theirs, where they are losing ground, who leads each category. Acerta answers that with the stores\' purchase invoices. I designed the product from discovery onward, and it is live.',
+      'The screens here use made-up data.',
+    ],
+    decisions: [
+      {
+        title: 'A view that narrows one level at a time',
+        text: 'A manufacturer usually asks about one state, one category or one product. The analysis starts at the national view and goes down one level with each click on the map or the list: state, category, classification. The path stays at the top of the screen, and each level becomes a tag that can be removed with one click, so you can go back without rebuilding the view.',
+        caption: 'From the national view to São Paulo and to glazed porcelain tiles, with the path at the top of each screen.',
+      },
+      {
+        title: "The manufacturer's brands in color, competitors without names",
+        text: "The data comes from what stores buy, so it includes competitors' brands. In the share charts, the manufacturer's brands appear in color and by name, and the others become Competitor 1, 2 and 3, as dashed lines. The manufacturer sees its own position without seeing the name of whoever is ahead.",
+        caption: "Monthly share: three of the manufacturer's brands in color and three anonymous competitors.",
+      },
+      {
+        title: 'Each filter says what it changes',
+        text: "The filters apply to every screen and change the result a lot: comparing with all competitors or only direct ones, with all stores or only the manufacturer's customers. So each option carries a line that explains what it includes, and anything outside the plan shows a lock instead of disappearing from the list.",
+        caption: 'The filter, brand and period drawers.',
+      },
+    ],
+    process: {
+      text: 'Every new behavior leaves Figma with a note for development next to the screen. In the first version of the quantity metric, the note says that value is the default, that the choice holds when you switch classification and that, in a classification without quantity data, the screen goes back to value and shows a warning.',
+      captions: ['The first version of the switch between value and quantity, with the behavior note next to it.'],
+    },
+    images: [
+      'The analysis of one classification: market, distribution and presence by state.',
+      'The market radar: in how many stores each brand leads, and how stores buy, directly or through distributors.',
+    ],
+  },
   von: {
     when: 'August to October 2026',
     type: 'Personal project',

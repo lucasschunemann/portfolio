@@ -16,6 +16,7 @@ const o = (slug, f) => {
 // tirado da cor de cada produto e clareado até ficar perto dos tint de compose.mjs
 const tint = {
   acompanha: '#dfe8e3',
+  acerta: '#dfe3ea',
 };
 
 /** recorta (x, y, w, h em px da fonte) e devolve um PNG em memória */
@@ -35,6 +36,42 @@ async function side(a, b, bg, file, opts = {}) {
       { src: a, w: wa, h, x, y, r },
       { src: b, w: wb, h, x: x + wa + gap, y, r },
     ],
+    W,
+    H,
+    bg,
+    file,
+  );
+}
+
+/** a primeira dobra de uma tela comprida (o fundo do frame acaba em 900 px; abaixo é transparente) */
+const fold = (src, h = 1800) => sharp(src).extract({ left: 0, top: 0, width: 3200, height: h }).flatten({ background: '#ffffff' }).png().toBuffer();
+
+/** uma tela grande e, à direita, a anotação de comportamento que acompanha a tela no Figma */
+async function noted(screen, note, bg, file) {
+  const gap = 64, sw = 1500, nw = 560;
+  const [ms, mn] = await Promise.all([screen, note].map((s) => sharp(s).metadata()));
+  const sh = Math.round((ms.height / ms.width) * sw), nh = Math.round((mn.height / mn.width) * nw);
+  const x = Math.floor((W - (sw + gap + nw)) / 2), y = Math.floor((H - sh) / 2);
+  await place(
+    [
+      { src: screen, w: sw, h: sh, x, y, r: 18 },
+      { src: note, w: nw, h: nh, x: x + sw + gap, y, r: 18 },
+    ],
+    W,
+    H,
+    bg,
+    file,
+  );
+}
+
+/** telas em cascata, cada uma um pouco à direita e abaixo da anterior, deixando à vista o topo das de trás */
+async function cascade(srcs, bg, file, w = 1500) {
+  const metas = await Promise.all(srcs.map((s) => sharp(s).metadata()));
+  const hs = metas.map((m) => Math.round((m.height / m.width) * w));
+  const n = srcs.length, h = Math.max(...hs);
+  const dx = Math.floor((W - 2 * MARGIN - w) / (n - 1)), dy = Math.floor((H - 2 * MARGIN - h) / (n - 1));
+  await place(
+    srcs.map((src, i) => ({ src, w, h: hs[i], x: MARGIN + dx * i, y: MARGIN + dy * i, r: 18, alpha: 0.22 })),
     W,
     H,
     bg,
@@ -66,6 +103,36 @@ const jobs = {
     await detail(a('docs-04-status.png'), { x: 120, y: 260, w: 3600, h: 1200 }, bg, out('06-status.jpg'));
     // celular: produto e produto base
     await phones([a('04-4-01-produto-mobile.png'), a('04-4-02-produto-base-mobile.png')], bg, out('07-celular.jpg'), { gap: 140 });
+  },
+  async acerta() {
+    const a = (f) => p('acerta', f);
+    const out = (f) => o('acerta', f);
+    const bg = tint.acerta;
+    // capa: a classificação, na primeira dobra
+    await desk(await fold(a('analise-fluxo-inicial-04-classificacao.png')), bg, out('01-capa.jpg'));
+    // decisão 1: o recorte desce do Brasil ao estado e à classificação
+    await cascade(
+      [
+        await fold(a('analise-fluxo-inicial-01-inicio.png')),
+        await fold(a('analise-fluxo-inicial-03-estado-categoria.png')),
+        await fold(a('analise-fluxo-inicial-04-classificacao.png')),
+      ],
+      bg,
+      out('02-recorte.jpg'),
+    );
+    // decisão 2: a evolução do share, com as marcas da indústria em cor e os concorrentes sem nome
+    await detail(a('analise-fluxo-inicial-04-classificacao.png'), { x: 440, y: 3480, w: 2440, h: 960 }, bg, out('03-share.jpg'));
+    // decisão 3: as gavetas de filtro, cada opção com uma linha que diz o que ela muda
+    await phones(
+      [a('analise-filtro-filtros-em-tela-01.png'), a('analise-filtro-marca.png'), a('analise-filtro-data.png')],
+      bg,
+      out('04-filtros.jpg'),
+      { r: 18, gap: 96 },
+    );
+    // processo: a primeira versão da métrica por quantidade, com a anotação de comportamento ao lado
+    await noted(await fold(a('analise-quantidade-v1-02-classificacao-valor.png')), a('anotacoes-classificacao-valor.png'), bg, out('05-anotacao.jpg'));
+    // sobra: o radar de mercado
+    await desk(await fold(a('radar-01-padrao.png')), bg, out('06-radar.jpg'));
   },
 };
 
