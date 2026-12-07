@@ -1,6 +1,6 @@
 # Projetos: o que existe e o que falta
 
-Estado em 03/12/2026. Imagens e vídeos em `src/assets/work/<slug>/`. "Ao vivo" = dá para capturar de novo com `tools/capture`.
+Estado em 06/12/2026. Imagens e vídeos em `src/assets/work/<slug>/`. "Ao vivo" = dá para capturar de novo com `tools/capture`.
 
 ## Como um caso é montado
 
@@ -26,15 +26,16 @@ Legenda descreve; o texto da decisão explica o porquê. Uma figura pode ser um 
 
 | Nº | Obra | Na parede | Ao vivo | Decisões | Processo | Resultado | Falta |
 |---|---|---|---|---|---|---|---|
-| 01 | yī | sim | yi-site-theta.vercel.app | 3 (uma em vídeo) | sim | não | confirmar desafio e papel, o que faria diferente |
-| 02 | neth! | sim | somosneth.com | 3 | não | não | telas do painel por dentro, quais decisões foram do Lucas, números |
+| 01 | Acompanha | sim | não (telas do Figma, dados fictícios) | 3 | sim (organização do arquivo) | não | revisar os textos que eu escrevi; número de uso, se puder |
+| 02 | Acerta | sim | não (telas do Figma, dados fictícios) | 3 | sim (anotações para dev) | não | revisar os textos; confirmar o ano; depoimento, se o Rodrigo quiser |
 | 03 | Acronos | sim | acronosds.framer.website | 3 | sim | não | adoção (produtos, times), antes e depois de um componente |
-| 04 | TravelDone | sim | traveldone.vercel.app | 3 (uma em vídeo) | sim | não | número de vendas ou alunos, se puder |
-| 05 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
-| 06 | Acompanha | não | não | 2, só texto | não | não | saiu da parede em 03/12/2026; sem imagens por enquanto (decidido); nº de versões, módulo de Educação |
-| 07 | WF Odontologia | não | wfodondotologia.vercel.app | 3 (antes e depois) | sim | não | analytics da versão nova |
-| 08 | PF Advogados | não | passigfirmino.adv.br | 3 (uma em vídeo) | não | sim, a confirmar | saiu da parede em 09/10/2026 (o Lucas preferiu um site mais bonito) |
-| 09 | Real | não | somosreal.framer.website | não | não | não | ano, frase dos mentores |
+| 04 | yī | sim | yi-site-theta.vercel.app | 3 (uma em vídeo) | sim | não | confirmar desafio e papel, o que faria diferente |
+| 05 | neth! | sim | somosneth.com | 3 | não | não | telas do painel por dentro, quais decisões foram do Lucas, números |
+| 06 | TravelDone | sim | traveldone.vercel.app | 3 (uma em vídeo) | sim | não | número de vendas ou alunos, se puder |
+| 07 | VON | sim | galery-lemon.vercel.app | 3 (uma em vídeo) | não | não | reação ou número |
+| 08 | WF Odontologia | não | wfodondotologia.vercel.app | 3 (antes e depois) | sim | não | analytics da versão nova |
+| 09 | PF Advogados | não | passigfirmino.adv.br | 3 (uma em vídeo) | não | sim, a confirmar | saiu da parede em 09/10/2026 (o Lucas preferiu um site mais bonito) |
+| 10 | Real | não | somosreal.framer.website | não | não | não | ano, frase dos mentores |
 
 Perguntas para o Lucas, uma por obra: `material/<slug>/notas.md` (também `material/area-central/` e `material/sites/`,
 que junta WF, TravelDone e Real). Depoimentos aprovados em Acronos, TravelDone, Acompanha, WF, PF e Real (`material/depoimentos.md`).
@@ -65,6 +66,11 @@ O Sendeski saiu do site em 09/10/2026 (protótipo, fora do ar); as telas origina
   contato no ar ainda tem texto de exemplo ("X SEGUIDORES", "Lorem ipsum").
 - **Analytics (Framer, 9 set. a 9 out. de 2026):** WF 29 visitantes (25 no celular, 24 pelo Instagram; medido na versão em Framer); Real 18 (16 no
   celular). No site só aparece a proporção do celular, na legenda; os números absolutos ficam fora.
+
+- **Acompanha e Acerta (06/12/2026):** produtos da Área Central, desenhados pelo Lucas do discovery à entrega; Rodrigo de
+  Moraes foi o PM. Imagens só com dados fictícios: as telas usadas foram duplicadas na página "portfólio · dados fictícios"
+  de cada arquivo do Figma e trocadas lá (os originais não mudam). IDs das cópias e o que mudou em `material/<slug>/notas.md`.
+  As pranchas saem de `tools/capture/figma.mjs`, que lê os PNGs exportados em 2x em `material/<slug>/figma/`.
 
 ## O que eu consigo fazer sozinho
 

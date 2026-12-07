@@ -16,7 +16,7 @@ export const site = {
     'Lucas Schünemann, product designer em Blumenau. Produtos digitais, design systems e sites para startups, SaaS e empresas B2B, da pesquisa à interface pronta para desenvolver.',
 };
 
-export const clients = ['Área Central', 'neth!', 'Acompanha', 'PF Advogados', 'WF Odontologia', 'RealPlay', 'MetaCumprida', 'Sendeski Café'];
+export const clients = ['Área Central', 'neth!', 'PF Advogados', 'WF Odontologia', 'RealPlay', 'MetaCumprida', 'Sendeski Café'];
 
 export const services = [
   {
@@ -120,113 +120,124 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  // marca fictícia, feita como estudo: o texto precisa dizer isso
   {
-    slug: 'yi',
-    name: 'yī',
-    year: '2026',
-    when: 'Dezembro de 2026',
-    type: 'Web',
-    service: 'Marca, design e desenvolvimento',
-    client: 'Projeto pessoal',
-    industry: 'Chá, loja online (marca fictícia)',
-    tools: 'HTML, CSS e JavaScript, com GSAP, na Vercel',
-    role: 'Projeto solo: marca, design e código',
-    link: 'https://yi-site-theta.vercel.app',
-    summary: 'Site de uma marca fictícia de chá chinês, em que a oxidação da folha define a linha, a letra e a cor de cada produto.',
+    slug: 'acompanha',
+    name: 'Acompanha',
+    year: '2025–26',
+    when: '2025 a 2026',
+    type: 'Produto',
+    service: 'Design de produto',
+    client: 'Área Central',
+    industry: 'Materiais de construção',
+    tools: 'Figma',
+    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
+    summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
     challenge: [
-      'Quem não conhece chá chinês encontra seis nomes difíceis e nenhuma pista do que muda de um para o outro. O site precisava mostrar essa diferença antes de a pessoa ler qualquer descrição.',
-      'O yī é um estudo. Os chás, os lugares e os tempos de preparo são reais; a loja e os preços são inventados, e o próprio site avisa.',
+      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha monitora preço e demanda do mercado regional e compara com o que a loja de fato pagou. Desenhei o produto desde o discovery, e o núcleo dele já está no ar.',
+      'As telas aqui usam dados fictícios.',
     ],
     decisions: [
       {
-        title: 'Um número define o desenho',
-        text: 'Os chás estão em ordem de oxidação, que é o quanto a folha reagiu com o ar antes de ir ao fogo: de 10% no Longjing a 76% no Lapsang. Esse número marca a altura da linha em cada lata. O peso da letra, de 200 a 800, e a cor, do verde ao vinho, seguem a mesma ordem. Dá para comparar dois chás só de olhar.',
+        title: 'A loja e a região no mesmo card',
+        text: 'A tela de produto passou por várias versões até chegar a esta. Quem decide uma compra quer saber se o preço que pagou é bom, e isso só se responde comparando. O card de análise de preços põe a faixa de preço da loja logo acima da faixa da região, com o volume de cada uma, e alterna entre melhor compra, tendência e última compra sem sair da tela.',
         fig: {
-          src: img('yi/02-prateleira'),
-          caption: 'A prateleira: a linha sobe, a letra engrossa e a cor escurece do primeiro ao último chá.',
-          layout: 'full',
+          src: img('acompanha/02-analise-de-precos'),
+          caption: 'A faixa de preço da loja e a da região, uma sobre a outra.',
+          layout: 'right',
         },
       },
       {
-        title: 'A tela vira a xícara',
-        text: 'Cada chá tem um tempo certo para a primeira infusão, difícil de guardar quando é só um número na ficha. Aqui a pessoa escolhe o chá, segura o botão do mouse e solta quando acha que está pronto. A cor sobe em tempo real até a linha do ponto certo, e o site responde se ficou fraco, no ponto ou amargo. No celular e no teclado, um botão faz o mesmo.',
+        title: 'Um simulador em vez de um cenário',
+        text: 'A Reforma Tributária troca IPI, PIS e COFINS pela CBS, e ICMS e ISS pelo IBS. Em vez de mostrar um cenário fixo dessa transição, a área de créditos traz um simulador na própria tela: a loja muda as alíquotas de CBS e IBS e vê na hora o crédito que teria no mês, ao lado do crédito real.',
         fig: {
-          src: img('yi/03-infusao'),
-          video: clip('yi/03-infusao'),
-          caption: 'A primeira infusão do Da Hong Pao, em tempo real: dez segundos a 95 °C.',
-          layout: 'full',
+          src: img('acompanha/03-simulador'),
+          caption: 'As alíquotas de CBS e IBS ficam editáveis, e o crédito simulado aparece ao lado do real.',
+          layout: 'center',
         },
       },
       {
-        title: 'A mesma regra em inglês e em chinês',
-        text: 'O site inteiro existe nos dois idiomas, com o preço em dólar num e em yuan no outro. Os nomes em caracteres chineses usam os mesmos pesos dos nomes em letras latinas, então a escala continua legível quando o idioma muda.',
+        title: 'Margem e markup lado a lado',
+        text: 'Margem e markup partem do mesmo custo e dão números diferentes, e trocar um pelo outro faz a loja vender abaixo do que planejou. A calculadora deixa escolher o custo de base (o menor, o maior ou um manual), sugere a faixa de margem da categoria e mostra o preço de venda, a margem e o markup juntos. Um botão de ajuda explica a diferença com as duas fórmulas e quando usar cada uma.',
         fig: {
-          src: img('yi/04-idiomas'),
-          caption: 'O mesmo cartão nos dois idiomas: o Longjing com a letra mais fina da escala e a linha em 10%.',
+          src: img('acompanha/04-calculadora'),
+          caption: 'A calculadora de margem e, ao lado, a explicação de margem bruta e markup.',
           layout: 'full',
         },
       },
     ],
     process: {
-      text: 'Comecei pela marca. Um kit reuniu as três regras (peso, linha e cor), o logo, os tokens em CSS e JSON e os dados dos seis chás num arquivo só. O site foi construído em cima dele: cada seção lê a cor, o peso e a linha do chá que está mostrando. As fotos são do Unsplash.',
+      text: 'Organizei o arquivo do Figma para que desenvolvimento e produto achassem tudo sem perguntar. Cada tela leva no nome o endereço onde mora (página, section e tela, como 06.3.02), cada section tem uma etiqueta de status (rascunho, em revisão, pronto para dev, implementado) e os componentes seguem os nomes do Vuetify, o framework usado no código. Uma página de documentação explica essas regras.',
+      figs: [
+        { src: img('acompanha/05-endereco'), caption: 'A regra do endereço, na documentação do arquivo.', layout: 'full' },
+        { src: img('acompanha/06-status'), caption: 'As etiquetas de status: só o que está pronto para dev vai para o código.', layout: 'full' },
+      ],
+    },
+    // aprovado por Rodrigo de Moraes em 09/10/2026
+    quote: {
+      text: 'O Lucas pegou um assunto árido como a Reforma Tributária e transformou num simulador que o lojista entende. A tela de produto foi e voltou várias vezes até ficar simples, e ele nunca se apegou à primeira versão.',
+      author: 'Rodrigo de Moraes',
+      role: 'Product Manager',
     },
     images: [
-      { src: img('yi/01-capa'), caption: 'A abertura: as seis latas em ordem de oxidação, cada uma com a sua linha.' },
-      { src: img('yi/05-celular'), caption: 'No celular, as colunas da prateleira viram faixas, na mesma ordem.', layout: 'full' },
+      { src: img('acompanha/01-capa'), caption: 'A tela de produto: preço, posição da loja e da região, mix de compras e análise de preços.' },
+      { src: img('acompanha/07-celular'), caption: 'No celular, a tela de produto e a de produto base, em uma coluna.', layout: 'full' },
     ],
     wall: { col: '1 / -1', ratio: '16 / 9' },
   },
   {
-    slug: 'neth',
-    name: 'neth!',
+    slug: 'acerta',
+    name: 'Acerta',
     year: '2026',
-    when: 'Em andamento',
+    when: '2026',
     type: 'Produto',
-    service: 'Direção de produto',
-    client: 'neth!',
-    industry: 'Saúde mental, educação em saúde',
+    service: 'Design de produto',
+    client: 'Área Central',
+    industry: 'Materiais de construção',
     tools: 'Figma',
-    role: 'Cofundador e CPO: direção de produto, protótipos, roadmap e gestão do time de desenvolvimento',
-    link: 'https://somosneth.com',
-    summary: 'Vídeos curtos sobre saúde mental, feitos por profissionais de saúde, para pessoas, empresas e consultórios.',
+    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
+    summary: 'Inteligência de mercado para indústrias de material de construção, a partir das compras das lojas.',
     challenge: [
-      'Quem tenta entender a própria saúde mental na internet esbarra antes em opinião e em promessa fácil, num formato feito para prender a atenção. O neth! precisava ser fácil de assistir e ter fonte para o que diz, sem tomar mais tempo de tela da pessoa.',
+      'Uma indústria de material de construção vende para as lojas, mas não vê o que acontece depois: quanto do mercado é dela, em que região perde espaço, quem lidera cada categoria. O Acerta responde isso com as notas fiscais de compra das lojas. Desenhei o produto desde o discovery, e ele já está no ar.',
+      'As telas aqui usam dados fictícios.',
     ],
     decisions: [
       {
-        title: 'Vídeo curto, sem feed infinito',
-        text: 'O formato é o vídeo curto. Não há feed infinito, anúncio nem meta de tempo de tela: a pessoa escolhe uma playlist por tema, assiste e sai. Avaliações curtas mostram a evolução em números.',
+        title: 'Um recorte que desce um nível por vez',
+        text: 'Uma indústria costuma perguntar por um estado, uma categoria ou um produto. A análise começa na visão nacional e desce um nível a cada clique no mapa ou na lista: estado, categoria, classificação. O caminho fica no topo da tela, e cada nível vira uma etiqueta que sai com um clique, para voltar sem refazer o recorte.',
         fig: {
-          src: img('neth/02-celular'),
-          caption: 'No celular: a abertura, as playlists por tema e o espaço sem anúncio.',
+          src: img('acerta/02-recorte'),
+          caption: 'Da visão nacional a São Paulo e ao porcelanato esmaltado, com o caminho no topo de cada tela.',
           layout: 'full',
         },
       },
       {
-        title: 'Nome e registro em cada vídeo',
-        text: 'Cada vídeo tem um responsável técnico com nome, formação e registro no conselho, e o roteiro passa por revisão antes da gravação. O site mostra esse caminho inteiro, inclusive os pontos em que um vídeo pode ser barrado.',
+        title: 'As marcas da indústria em cor, os concorrentes sem nome',
+        text: 'O dado vem das compras das lojas, então inclui as marcas dos concorrentes. Nos gráficos de share, as marcas da indústria aparecem em cor e com o nome, e as outras viram Concorrente 1, 2 e 3, em linha tracejada. A indústria vê a própria posição sem ver o nome de quem está à frente.',
         fig: {
-          src: img('neth/03-metodo'),
-          caption: 'O método na própria home: pauta com origem, nome e registro, revisão antes da câmera.',
-          layout: 'right',
+          src: img('acerta/03-share'),
+          caption: 'A evolução mensal do share: três marcas da indústria em cor e três concorrentes anônimos.',
+          layout: 'full',
         },
       },
       {
-        title: 'A conta é de quem assiste',
-        text: 'O mesmo catálogo chega por três caminhos: a assinatura individual, o plano para empresas, que cobre a etapa de informação e prevenção da NR-01, e o neth! Clínica, em que um profissional convida até 14 pacientes. Em todos, a conta é de quem usa. O RH vê números do time, não quais vídeos cada pessoa viu; o profissional libera o acesso, não acompanha o paciente.',
+        title: 'Cada filtro diz o que muda',
+        text: 'Os filtros valem para todas as telas e mudam muito o resultado: comparar com todos os concorrentes ou só com os diretos, com todas as lojas ou só com os clientes da indústria. Por isso cada opção traz uma linha que explica o que ela considera, e o que está fora do plano aparece com cadeado, sem sumir da lista.',
         fig: {
-          src: img('neth/04-empresas'),
-          caption: 'Para empresas: o que o RH vê e o que não vê, lado a lado.',
-          layout: 'center',
+          src: img('acerta/04-filtros'),
+          caption: 'As gavetas de filtros, de marcas e de período.',
+          layout: 'full',
         },
       },
     ],
+    process: {
+      text: 'Cada comportamento novo sai do Figma com uma anotação para o desenvolvimento ao lado da tela. Na primeira versão da métrica por quantidade, a anotação define que valor é o padrão, que a escolha continua valendo ao trocar de classificação e que, numa classificação sem quantidade, a tela volta para valor e mostra um aviso.',
+      figs: [
+        { src: img('acerta/05-anotacao'), caption: 'A primeira versão da troca entre valor e quantidade, com a anotação de comportamento ao lado.', layout: 'full' },
+      ],
+    },
     images: [
-      {
-        src: img('neth/01-capa'),
-        caption: 'A abertura, com a Janeth: a personagem que dá as boas-vindas e aparece nos assuntos mais pesados, onde só texto deixaria a tela dura demais.',
-      },
+      { src: img('acerta/01-capa'), caption: 'A análise de uma classificação: mercado, distribuição e presença por estado.' },
+      { src: img('acerta/06-radar'), caption: 'O radar de mercado: em quantas lojas cada marca lidera e como as lojas compram, direto ou por distribuidor.', layout: 'full' },
     ],
     wall: { col: '1 / span 7', ratio: '16 / 10' },
   },
@@ -286,61 +297,115 @@ export const projects: Project[] = [
     ],
     wall: { col: '9 / span 4', ratio: '4 / 5', drop: '14vh', img: img('acronos/00-parede') },
   },
+  // marca fictícia, feita como estudo: o texto precisa dizer isso
   {
-    slug: 'acerta',
-    name: 'Acerta',
+    slug: 'yi',
+    name: 'yī',
     year: '2026',
-    when: '2026',
-    type: 'Produto',
-    service: 'Design de produto',
-    client: 'Área Central',
-    industry: 'Materiais de construção',
-    tools: 'Figma',
-    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
-    summary: 'Inteligência de mercado para indústrias de material de construção, a partir das compras das lojas.',
+    when: 'Dezembro de 2026',
+    type: 'Web',
+    service: 'Marca, design e desenvolvimento',
+    client: 'Projeto pessoal',
+    industry: 'Chá, loja online (marca fictícia)',
+    tools: 'HTML, CSS e JavaScript, com GSAP, na Vercel',
+    role: 'Projeto solo: marca, design e código',
+    link: 'https://yi-site-theta.vercel.app',
+    summary: 'Site de uma marca fictícia de chá chinês, em que a oxidação da folha define a linha, a letra e a cor de cada produto.',
     challenge: [
-      'Uma indústria de material de construção vende para as lojas, mas não vê o que acontece depois: quanto do mercado é dela, em que região perde espaço, quem lidera cada categoria. O Acerta responde isso com as notas fiscais de compra das lojas. Desenhei o produto desde o discovery, e ele já está no ar.',
-      'As telas aqui usam dados fictícios.',
+      'Quem não conhece chá chinês encontra seis nomes difíceis e nenhuma pista do que muda de um para o outro. O site precisava mostrar essa diferença antes de a pessoa ler qualquer descrição.',
+      'O yī é um estudo. Os chás, os lugares e os tempos de preparo são reais; a loja e os preços são inventados, e o próprio site avisa.',
     ],
     decisions: [
       {
-        title: 'Um recorte que desce um nível por vez',
-        text: 'Uma indústria costuma perguntar por um estado, uma categoria ou um produto. A análise começa na visão nacional e desce um nível a cada clique no mapa ou na lista: estado, categoria, classificação. O caminho fica no topo da tela, e cada nível vira uma etiqueta que sai com um clique, para voltar sem refazer o recorte.',
+        title: 'Um número define o desenho',
+        text: 'Os chás estão em ordem de oxidação, que é o quanto a folha reagiu com o ar antes de ir ao fogo: de 10% no Longjing a 76% no Lapsang. Esse número marca a altura da linha em cada lata. O peso da letra, de 200 a 800, e a cor, do verde ao vinho, seguem a mesma ordem. Dá para comparar dois chás só de olhar.',
         fig: {
-          src: img('acerta/02-recorte'),
-          caption: 'Da visão nacional a São Paulo e ao porcelanato esmaltado, com o caminho no topo de cada tela.',
+          src: img('yi/02-prateleira'),
+          caption: 'A prateleira: a linha sobe, a letra engrossa e a cor escurece do primeiro ao último chá.',
           layout: 'full',
         },
       },
       {
-        title: 'As marcas da indústria em cor, os concorrentes sem nome',
-        text: 'O dado vem das compras das lojas, então inclui as marcas dos concorrentes. Nos gráficos de share, as marcas da indústria aparecem em cor e com o nome, e as outras viram Concorrente 1, 2 e 3, em linha tracejada. A indústria vê a própria posição sem ver o nome de quem está à frente.',
+        title: 'A tela vira a xícara',
+        text: 'Cada chá tem um tempo certo para a primeira infusão, difícil de guardar quando é só um número na ficha. Aqui a pessoa escolhe o chá, segura o botão do mouse e solta quando acha que está pronto. A cor sobe em tempo real até a linha do ponto certo, e o site responde se ficou fraco, no ponto ou amargo. No celular e no teclado, um botão faz o mesmo.',
         fig: {
-          src: img('acerta/03-share'),
-          caption: 'A evolução mensal do share: três marcas da indústria em cor e três concorrentes anônimos.',
+          src: img('yi/03-infusao'),
+          video: clip('yi/03-infusao'),
+          caption: 'A primeira infusão do Da Hong Pao, em tempo real: dez segundos a 95 °C.',
           layout: 'full',
         },
       },
       {
-        title: 'Cada filtro diz o que muda',
-        text: 'Os filtros valem para todas as telas e mudam muito o resultado: comparar com todos os concorrentes ou só com os diretos, com todas as lojas ou só com os clientes da indústria. Por isso cada opção traz uma linha que explica o que ela considera, e o que está fora do plano aparece com cadeado, sem sumir da lista.',
+        title: 'A mesma regra em inglês e em chinês',
+        text: 'O site inteiro existe nos dois idiomas, com o preço em dólar num e em yuan no outro. Os nomes em caracteres chineses usam os mesmos pesos dos nomes em letras latinas, então a escala continua legível quando o idioma muda.',
         fig: {
-          src: img('acerta/04-filtros'),
-          caption: 'As gavetas de filtros, de marcas e de período.',
+          src: img('yi/04-idiomas'),
+          caption: 'O mesmo cartão nos dois idiomas: o Longjing com a letra mais fina da escala e a linha em 10%.',
           layout: 'full',
         },
       },
     ],
     process: {
-      text: 'Cada comportamento novo sai do Figma com uma anotação para o desenvolvimento ao lado da tela. Na primeira versão da métrica por quantidade, a anotação define que valor é o padrão, que a escolha continua valendo ao trocar de classificação e que, numa classificação sem quantidade, a tela volta para valor e mostra um aviso.',
-      figs: [
-        { src: img('acerta/05-anotacao'), caption: 'A primeira versão da troca entre valor e quantidade, com a anotação de comportamento ao lado.', layout: 'full' },
-      ],
+      text: 'Comecei pela marca. Um kit reuniu as três regras (peso, linha e cor), o logo, os tokens em CSS e JSON e os dados dos seis chás num arquivo só. O site foi construído em cima dele: cada seção lê a cor, o peso e a linha do chá que está mostrando. As fotos são do Unsplash.',
     },
     images: [
-      { src: img('acerta/01-capa'), caption: 'A análise de uma classificação: mercado, distribuição e presença por estado.' },
-      { src: img('acerta/06-radar'), caption: 'O radar de mercado: em quantas lojas cada marca lidera e como as lojas compram, direto ou por distribuidor.', layout: 'full' },
+      { src: img('yi/01-capa'), caption: 'A abertura: as seis latas em ordem de oxidação, cada uma com a sua linha.' },
+      { src: img('yi/05-celular'), caption: 'No celular, as colunas da prateleira viram faixas, na mesma ordem.', layout: 'full' },
     ],
+    wall: { col: '1 / span 6', ratio: '16 / 10' },
+  },
+  {
+    slug: 'neth',
+    name: 'neth!',
+    year: '2026',
+    when: 'Em andamento',
+    type: 'Produto',
+    service: 'Direção de produto',
+    client: 'neth!',
+    industry: 'Saúde mental, educação em saúde',
+    tools: 'Figma',
+    role: 'Cofundador e CPO: direção de produto, protótipos, roadmap e gestão do time de desenvolvimento',
+    link: 'https://somosneth.com',
+    summary: 'Vídeos curtos sobre saúde mental, feitos por profissionais de saúde, para pessoas, empresas e consultórios.',
+    challenge: [
+      'Quem tenta entender a própria saúde mental na internet esbarra antes em opinião e em promessa fácil, num formato feito para prender a atenção. O neth! precisava ser fácil de assistir e ter fonte para o que diz, sem tomar mais tempo de tela da pessoa.',
+    ],
+    decisions: [
+      {
+        title: 'Vídeo curto, sem feed infinito',
+        text: 'O formato é o vídeo curto. Não há feed infinito, anúncio nem meta de tempo de tela: a pessoa escolhe uma playlist por tema, assiste e sai. Avaliações curtas mostram a evolução em números.',
+        fig: {
+          src: img('neth/02-celular'),
+          caption: 'No celular: a abertura, as playlists por tema e o espaço sem anúncio.',
+          layout: 'full',
+        },
+      },
+      {
+        title: 'Nome e registro em cada vídeo',
+        text: 'Cada vídeo tem um responsável técnico com nome, formação e registro no conselho, e o roteiro passa por revisão antes da gravação. O site mostra esse caminho inteiro, inclusive os pontos em que um vídeo pode ser barrado.',
+        fig: {
+          src: img('neth/03-metodo'),
+          caption: 'O método na própria home: pauta com origem, nome e registro, revisão antes da câmera.',
+          layout: 'right',
+        },
+      },
+      {
+        title: 'A conta é de quem assiste',
+        text: 'O mesmo catálogo chega por três caminhos: a assinatura individual, o plano para empresas, que cobre a etapa de informação e prevenção da NR-01, e o neth! Clínica, em que um profissional convida até 14 pacientes. Em todos, a conta é de quem usa. O RH vê números do time, não quais vídeos cada pessoa viu; o profissional libera o acesso, não acompanha o paciente.',
+        fig: {
+          src: img('neth/04-empresas'),
+          caption: 'Para empresas: o que o RH vê e o que não vê, lado a lado.',
+          layout: 'center',
+        },
+      },
+    ],
+    images: [
+      {
+        src: img('neth/01-capa'),
+        caption: 'A abertura, com a Janeth: a personagem que dá as boas-vindas e aparece nos assuntos mais pesados, onde só texto deixaria a tela dura demais.',
+      },
+    ],
+    wall: { col: '8 / span 5', ratio: '16 / 10', drop: '18vh' },
   },
   // segunda versão, em código; a primeira (Framer, 2025) segue em traveldone.framer.website
   {
@@ -409,7 +474,7 @@ export const projects: Project[] = [
         layout: 'center',
       },
     ],
-    wall: { col: '1 / span 6', ratio: '16 / 10' },
+    wall: { col: '1 / span 7', ratio: '16 / 10' },
   },
   {
     slug: 'von',
@@ -458,73 +523,10 @@ export const projects: Project[] = [
       { src: img('von/04-caso'), caption: 'O caso completo abre em tela cheia, com as imagens num monitor.', layout: 'left' },
       { src: img('von/06-celular'), caption: 'No celular: toque no chão para andar, pinça para o zoom.', layout: 'full' },
     ],
-    wall: { col: '8 / span 5', ratio: '16 / 10', drop: '18vh' },
+    wall: { col: '9 / span 4', ratio: '16 / 10', drop: '14vh' },
   },
 
   /* fora da parede: só no índice */
-  {
-    slug: 'acompanha',
-    name: 'Acompanha',
-    year: '2025–26',
-    when: '2025 a 2026',
-    type: 'Produto',
-    service: 'Design de produto',
-    client: 'Área Central',
-    industry: 'Materiais de construção',
-    tools: 'Figma',
-    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
-    summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
-    challenge: [
-      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha monitora preço e demanda do mercado regional e compara com o que a loja de fato pagou. Desenhei o produto desde o discovery, e o núcleo dele já está no ar.',
-      'As telas aqui usam dados fictícios.',
-    ],
-    decisions: [
-      {
-        title: 'A loja e a região no mesmo card',
-        text: 'A tela de produto passou por várias versões até chegar a esta. Quem decide uma compra quer saber se o preço que pagou é bom, e isso só se responde comparando. O card de análise de preços põe a faixa de preço da loja logo acima da faixa da região, com o volume de cada uma, e alterna entre melhor compra, tendência e última compra sem sair da tela.',
-        fig: {
-          src: img('acompanha/02-analise-de-precos'),
-          caption: 'A faixa de preço da loja e a da região, uma sobre a outra.',
-          layout: 'right',
-        },
-      },
-      {
-        title: 'Um simulador em vez de um cenário',
-        text: 'A Reforma Tributária troca IPI, PIS e COFINS pela CBS, e ICMS e ISS pelo IBS. Em vez de mostrar um cenário fixo dessa transição, a área de créditos traz um simulador na própria tela: a loja muda as alíquotas de CBS e IBS e vê na hora o crédito que teria no mês, ao lado do crédito real.',
-        fig: {
-          src: img('acompanha/03-simulador'),
-          caption: 'As alíquotas de CBS e IBS ficam editáveis, e o crédito simulado aparece ao lado do real.',
-          layout: 'center',
-        },
-      },
-      {
-        title: 'Margem e markup lado a lado',
-        text: 'Margem e markup partem do mesmo custo e dão números diferentes, e trocar um pelo outro faz a loja vender abaixo do que planejou. A calculadora deixa escolher o custo de base (o menor, o maior ou um manual), sugere a faixa de margem da categoria e mostra o preço de venda, a margem e o markup juntos. Um botão de ajuda explica a diferença com as duas fórmulas e quando usar cada uma.',
-        fig: {
-          src: img('acompanha/04-calculadora'),
-          caption: 'A calculadora de margem e, ao lado, a explicação de margem bruta e markup.',
-          layout: 'full',
-        },
-      },
-    ],
-    process: {
-      text: 'Organizei o arquivo do Figma para que desenvolvimento e produto achassem tudo sem perguntar. Cada tela leva no nome o endereço onde mora (página, section e tela, como 06.3.02), cada section tem uma etiqueta de status (rascunho, em revisão, pronto para dev, implementado) e os componentes seguem os nomes do Vuetify, o framework usado no código. Uma página de documentação explica essas regras.',
-      figs: [
-        { src: img('acompanha/05-endereco'), caption: 'A regra do endereço, na documentação do arquivo.', layout: 'full' },
-        { src: img('acompanha/06-status'), caption: 'As etiquetas de status: só o que está pronto para dev vai para o código.', layout: 'full' },
-      ],
-    },
-    // aprovado por Rodrigo de Moraes em 09/10/2026
-    quote: {
-      text: 'O Lucas pegou um assunto árido como a Reforma Tributária e transformou num simulador que o lojista entende. A tela de produto foi e voltou várias vezes até ficar simples, e ele nunca se apegou à primeira versão.',
-      author: 'Rodrigo de Moraes',
-      role: 'Product Manager',
-    },
-    images: [
-      { src: img('acompanha/01-capa'), caption: 'A tela de produto: preço, posição da loja e da região, mix de compras e análise de preços.' },
-      { src: img('acompanha/07-celular'), caption: 'No celular, a tela de produto e a de produto base, em uma coluna.', layout: 'full' },
-    ],
-  },
   // segunda versão, em código; a primeira (Framer, 2025) segue em wfodontologia.framer.website
   {
     slug: 'wf-odontologia',

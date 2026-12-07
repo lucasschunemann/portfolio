@@ -43,10 +43,10 @@ Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/
 | Tokens de cor e movimento (kit antigo da Quieto) | `brand/` |
 | Home / obra / textos | `src/views/Home.astro`, `Room.astro`, `Texts.astro`, `Text.astro` |
 | Figura da obra (layouts `full/right/left/center`, imagem ou vídeo) | `src/components/Fig.astro` |
-| Diagrama do Acompanha | `src/components/Diagram.astro` |
+| Diagrama do motor de créditos (só aparece numa obra sem capa; hoje nenhuma) | `src/components/Diagram.astro` |
 | Estilo (tokens no `:root`) | `src/styles/global.css` |
 | Material bruto e perguntas por obra (não vai pro git) | `material/<slug>/`, `material/<slug>/notas.md` |
-| Ferramentas de captura e composição | `tools/capture/` |
+| Ferramentas de captura e composição (sites: `compose.mjs`; telas do Figma: `figma.mjs`) | `tools/capture/` |
 
 Para uma obra nova: um objeto em `projects` (`site.ts`), o texto em inglês em `projects` (`site.en.ts`) e as imagens em `src/assets/work/<slug>/`. As duas páginas saem sozinhas.
 Só vai para a parede da home quem tem `wall`; o resto fica em "Outros projetos". Textos com `featured: true` aparecem na home.
@@ -57,15 +57,15 @@ A estrutura dos casos já existe (Desafio, Decisões, Processo, Resultado, "Hoje
 Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as perguntas em `material/<slug>/notas.md`.
 
 - Quando as `notas.md` tiverem respostas: ficha (papel, duração), resultados reais, frases de clientes, processo.
-- yī é o Nº 01 desde 03/12/2026 (marca fictícia, projeto pessoal: dizer sempre que é estudo). `type: 'Projeto pessoal'` em `site.ts` muda a chamada final e o texto do link; o yī usa `type: 'Web'`.
-- neth! já é caso (Nº 02), feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.
+- Acompanha e Acerta abrem a parede desde 06/12/2026: são os casos principais de UX/UI (produtos da Área Central, dados fictícios nas telas, ver `docs/PROJETOS.md`). Os textos das decisões fui eu que escrevi a partir das telas; o Lucas revisa.
+- yī: marca fictícia, projeto pessoal (dizer sempre que é estudo). `type: 'Projeto pessoal'` em `site.ts` muda a chamada final e o texto do link; o yī usa `type: 'Web'`.
+- neth! já é caso, feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.
 - Fluxo de documentos da Área Central: tem resultado citado na bio; pode virar caso (`material/area-central/notas.md`).
 - Analytics do Framer: volume baixo não vai para o site; só proporções que sustentam uma decisão (ex.: "quase nove em cada dez visitas pelo celular").
 
 ## Pontos em aberto
 
 - Textos que eu escrevi e o Lucas ainda deve revisar: abertura, serviços, etapas, "Conte sobre o seu projeto", "Eu respondo com os próximos passos", e os desafios e decisões de cada caso (a lista do que confirmar está em cada `notas.md`).
-- Acompanha fica sem imagens por enquanto (decidido em 09/10/2026): diagrama e duas decisões em texto.
 - O site da PF Advogados hoje é de Direito Imobiliário; nasceu para defesa de CNH (Wayback, dez/2024). Isso está no Resultado, a confirmar.
 - Respostas do Lucas (04/12/2026): agenda aberta, sem mês de vaga (`site.status`); aceita propostas de emprego, mesmo empregado (não citar no site que está empregado e procurando); landing page costuma levar menos de 20 dias; neth! segue em andamento; não vai levantar duração nem números do Acronos, não perguntar de novo.
 - Preços de referência (09/10/2026): sites a partir de R$ 2 mil, produto e UX/UI R$ 8 mil, design systems R$ 15 mil. Faixas do contato: até R$ 5 mil, R$ 5 a 15 mil, acima de R$ 15 mil.
