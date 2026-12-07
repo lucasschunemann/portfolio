@@ -5,7 +5,8 @@
 //   node tools/capture/clip.mjs [slug]
 //
 // Três movimentos:
-//   scroll: uma tela comprida desce dentro da janela de desktop (parada, desce, parada)
+//   scroll: uma tela comprida desce dentro da janela de desktop (parada, desce, parada); o menu lateral e o
+//           de cima ficam parados, como no produto
 //   drawer: uma gaveta entra pela direita sobre a tela, fica e sai
 //   steps:  telas trocam com um corte em cruz
 import fs from 'node:fs';
@@ -77,18 +78,23 @@ async function record(file, n, make) {
 /** a dobra de cima de uma tela (3200 × 1800), sobre branco */
 const fold = (f, top = 0) => sharp(f).extract({ left: 0, top, width: SW, height: SRC_VH }).flatten({ background: '#ffffff' }).png().toBuffer();
 
-/** parada 1 s, desce até `to` (px da fonte) em `secs`, parada 1 s */
-async function scroll(slug, file, name, { to, secs = 6 } = {}) {
+/** parada 1 s, desce até `to` (px da fonte) em `secs`, parada 1 s.
+ *  `fixed`: largura do menu lateral e altura do menu de cima (px da fonte), que não rolam */
+async function scroll(slug, file, name, { to, secs = 6, fixed = { left: 0, top: 0 } } = {}) {
   const bg = await base(tint[slug]);
   const img = await sharp(file).flatten({ background: '#ffffff' }).png().toBuffer();
   const { height } = await sharp(img).metadata();
   const end = Math.min(to ?? Infinity, height - SRC_VH);
+  const pins = [];
+  if (fixed.top) pins.push({ input: await sharp(img).extract({ left: 0, top: 0, width: SW, height: fixed.top }).png().toBuffer(), left: 0, top: 0 });
+  if (fixed.left) pins.push({ input: await sharp(img).extract({ left: 0, top: 0, width: fixed.left, height: SRC_VH }).png().toBuffer(), left: 0, top: 0 });
   const segs = [1, secs, 1];
   const n = Math.round(segs.reduce((a, b) => a + b) * FPS);
   await record(out(slug, name), n, async (i) => {
     const [k, p] = timeline(i / (n - 1), segs);
     const y = Math.round(k === 0 ? 0 : k === 1 ? ease(p) * end : end);
-    return frame(bg, await sharp(img).extract({ left: 0, top: y, width: SW, height: SRC_VH }).png().toBuffer());
+    const screen = await sharp(img).extract({ left: 0, top: y, width: SW, height: SRC_VH }).composite(pins).png().toBuffer();
+    return frame(bg, screen);
   });
 }
 
@@ -146,11 +152,11 @@ const jobs = {
     // decisão 3: a gaveta de filtro de marca entra sobre a análise
     await drawer('acerta', a('analise-fluxo-inicial-04-classificacao.png'), a('analise-filtro-marca.png'), 'v-filtro');
     // capa: a análise de uma classificação, de cima a baixo
-    await scroll('acerta', a('analise-fluxo-inicial-04-classificacao.png'), 'v-analise', { secs: 7 });
+    await scroll('acerta', a('analise-fluxo-inicial-04-classificacao.png'), 'v-analise', { secs: 7, fixed: { left: 128, top: 128 } });
   },
   async acompanha() {
     // decisão 2: a tela de minha loja desce até o simulador e para nele
-    await scroll('acompanha', src('acompanha', '05-1-05-minha-loja-05-mensal.png'), 'v-simulador', { to: 1250, secs: 3.5 });
+    await scroll('acompanha', src('acompanha', '05-1-05-minha-loja-05-mensal.png'), 'v-simulador', { to: 1250, secs: 3.5, fixed: { left: 128, top: 98 } });
   },
 };
 
