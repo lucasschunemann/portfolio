@@ -71,6 +71,12 @@ O Sendeski saiu do site em 09/10/2026 (protótipo, fora do ar); as telas origina
   Moraes foi o PM. Imagens só com dados fictícios: as telas usadas foram duplicadas na página "portfólio · dados fictícios"
   de cada arquivo do Figma e trocadas lá (os originais não mudam). IDs das cópias e o que mudou em `material/<slug>/notas.md`.
   As pranchas saem de `tools/capture/figma.mjs`, que lê os PNGs exportados em 2x em `material/<slug>/figma/`.
+  Design system: três frames montados no Figma com instâncias dos componentes originais ("ds · ícones", "ds · componentes",
+  "ds · módulo", nas mesmas páginas de cópia), exportados em 2x como `ds-*.png`. No Acerta, o módulo de distribuição e as
+  tags de marca traziam produtos, GTINs e marcas reais: viraram Ceramare e números inventados. Módulo do Acompanha: a sazonalidade.
+  Vídeos: `node tools/capture/clip.mjs [slug]` grava `v-*.mp4` e o pôster `v-*.jpg`. Acerta: `v-analise` (capa),
+  `v-recorte` (decisão 1), `v-filtro` (decisão 3). Acompanha: `v-simulador` (decisão 2). O Acompanha não tem tela de produto
+  comprida, então a capa dele continua imagem.
 
 ## O que eu consigo fazer sozinho
 

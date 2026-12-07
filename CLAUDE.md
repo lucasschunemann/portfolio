@@ -11,7 +11,12 @@ Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/
 - Uma letra só, Host Grotesk. Cabeçalho com o nome em texto. Retratos no Sobre (`src/assets/retratos/`). A abertura é um pôster: frase grande embaixo à esquerda e, na metade direita, o retrato do rio feito só de barras (`src/components/BarPortrait.astro`).
 - Organização de galeria (pedido do Lucas em 04/12/2026): projetos na parede, fotos do Sobre e figuras dos casos ficam fora do grid, com larguras e alturas diferentes (`wall` e `layout` em `site.ts`). Ele gosta da quebra de expectativa; não alinhar tudo. O que ele não quer são os detalhes da lista abaixo.
 - Tipografia (04/12/2026, o Lucas liberou "brincar um pouquinho"): as letras seguem o desencontro da galeria, sempre em Host Grotesk 400. A abertura desce em degraus (`home.lead` em `i18n.ts`, uma linha por item; ao mudar, conferir se nenhuma encosta no retrato), os títulos de seção são grandes e começam em colunas diferentes, o nome do projeto na parede cresce com a largura da peça (`cqi`) e o depoimento é a maior fala do caso.
-- Motion: só o retrato de barras na abertura e o campo de barras no rodapé (`src/components/Quiet.astro`). O resto da página não anima sozinho. Rolagem suave com Lenis (`smooth()` em `src/scripts/site.ts`, a pedido do Lucas): só roda do mouse e links para seções; no toque vale a rolagem do aparelho. Tudo para com movimento reduzido.
+- Motion (06/12/2026, o Lucas pediu animação criativa, "parece vivo e dá vontade de mexer"): a página só se mexe quando a pessoa mexe. Só o retrato de barras e o campo de barras do rodapé (`src/components/Quiet.astro`) se movem sem gesto. O que reage:
+  - o retrato de barras: as barras esticam e se afastam do cursor ou do dedo, com mola, e descem em degraus na rolagem;
+  - a parede: a imagem acompanha o cursor dentro da moldura (`follow()` em `site.ts`), e a capa viaja até o caso (View Transitions);
+  - os títulos grandes: deslizam até o lugar enquanto entram na tela (CSS `animation-timeline: view()`, sem JS);
+  - os vídeos dos casos: tocam só na tela.
+  As contas ficam em `src/scripts/motion.ts` (testes: `node --test src/scripts/motion.test.ts`). Rolagem suave com Lenis (`smooth()` em `src/scripts/site.ts`, a pedido do Lucas): só roda do mouse e links para seções; no toque vale a rolagem do aparelho. Tudo para com movimento reduzido.
 - Home: projetos na parede com "Outros projetos" logo abaixo (sem índice repetido), serviços em linhas com o preço, "Como funciona" dentro de Serviços, sobre, textos, contato.
 - Limpeza de 04/12/2026, a pedido do Lucas ("tirar todos os AI slop da estrutura e UX/UI"). Não devem voltar: fonte mono em rótulos, "Nº 01", "Fig. 1", "Decisão 01", "Retrato, I", contagens ("09 obras"), relógio, barrinhas pulsando, setas em botões e links, "·" separando dados, entrada animada em cada bloco, cortina nas imagens, linha que enche com a rolagem, lista que apaga no hover, "Composto em", "Atualizado em" e o vocabulário de galeria na interface ("Obras", "Luz acesa", "Sala vazia"). As rotas continuam `/obras/`.
 - O redesign na direção da Apple (03/12/2026, commit 5c17dd6) foi rejeitado: não mexer em fundo, letra e cores sem ele pedir.
@@ -46,7 +51,8 @@ Da fase Quieto ficaram só cores, fontes, favicon e o motion com barras; `brand/
 | Diagrama do motor de créditos (só aparece numa obra sem capa; hoje nenhuma) | `src/components/Diagram.astro` |
 | Estilo (tokens no `:root`) | `src/styles/global.css` |
 | Material bruto e perguntas por obra (não vai pro git) | `material/<slug>/`, `material/<slug>/notas.md` |
-| Ferramentas de captura e composição (sites: `compose.mjs`; telas do Figma: `figma.mjs`) | `tools/capture/` |
+| Ferramentas de captura e composição (sites: `compose.mjs`; telas do Figma: `figma.mjs`; clipes das telas do Figma: `clip.mjs`) | `tools/capture/` |
+| Contas de movimento (mola, empurrão do cursor, deslocamento da parede) | `src/scripts/motion.ts` |
 
 Para uma obra nova: um objeto em `projects` (`site.ts`), o texto em inglês em `projects` (`site.en.ts`) e as imagens em `src/assets/work/<slug>/`. As duas páginas saem sozinhas.
 Só vai para a parede da home quem tem `wall`; o resto fica em "Outros projetos". Textos com `featured: true` aparecem na home.
@@ -58,6 +64,7 @@ Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as pergu
 
 - Quando as `notas.md` tiverem respostas: ficha (papel, duração), resultados reais, frases de clientes, processo.
 - Acompanha e Acerta abrem a parede desde 06/12/2026: são os casos principais de UX/UI (produtos da Área Central, dados fictícios nas telas, ver `docs/PROJETOS.md`). Os textos das decisões fui eu que escrevi a partir das telas; o Lucas revisa.
+- Os dois têm a seção "Design system" (`system` em `site.ts`, só figuras com legenda): ícones, componentes e um módulo montado, em frames "ds · …" nas páginas de cópia do Figma. E telas em vídeo (`clip.mjs`): no Acerta a capa, o recorte e a gaveta de filtro; no Acompanha o simulador.
 - yī: marca fictícia, projeto pessoal (dizer sempre que é estudo). `type: 'Projeto pessoal'` em `site.ts` muda a chamada final e o texto do link; o yī usa `type: 'Web'`.
 - neth! já é caso, feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.
 - Fluxo de documentos da Área Central: tem resultado citado na bio; pode virar caso (`material/area-central/notas.md`).
