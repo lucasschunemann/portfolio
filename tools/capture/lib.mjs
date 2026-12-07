@@ -4,7 +4,7 @@ export const W = 2400;
 export const H = 1500;
 /** margem mínima da prancha: nada passa daqui */
 export const MARGIN = 120;
-const JPEG = { quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' };
+export const JPEG = { quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' };
 
 const round = async (input, w, h, r) => {
   const img = await sharp(input).resize(w, h, { fit: 'fill' }).toBuffer();

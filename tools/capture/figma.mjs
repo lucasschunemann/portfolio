@@ -2,7 +2,7 @@
 // O Figma não é chamado aqui: o script só lê os PNGs. Grava só os arquivos que cada job define e nunca apaga nada.
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { W, H, MARGIN, desk, phones, detail, place } from './lib.mjs';
+import { W, H, MARGIN, JPEG, desk, phones, detail, place } from './lib.mjs';
 
 const ROOT = '/Users/lucas/Developer/portfolio/';
 const OUT = ROOT + 'src/assets/work/';
@@ -136,9 +136,22 @@ const jobs = {
   },
 };
 
+/**
+ * Design system: três pranchas montadas no próprio Figma (frames "ds · ícones", "ds · componentes" e "ds · módulo",
+ * na página de cópias com dados fictícios), exportadas em 2x. Aqui só viram JPEG no tamanho das outras pranchas.
+ */
+async function ds(slug) {
+  for (const f of ['ds-icones', 'ds-componentes', 'ds-modulo']) {
+    await sharp(p(slug, f + '.png')).resize(W, H, { fit: 'cover' }).flatten({ background: tint[slug] }).jpeg(JPEG).toFile(o(slug, f + '.jpg'));
+  }
+}
+
 // node figma.mjs             monta todas
 // node figma.mjs acompanha   monta só essa
 const only = process.argv.slice(2);
-for (const [slug, job] of Object.entries(jobs)) if (!only.length || only.includes(slug)) await job();
+for (const [slug, job] of Object.entries(jobs)) if (!only.length || only.includes(slug)) {
+  await job();
+  await ds(slug);
+}
 
 console.log('ok');

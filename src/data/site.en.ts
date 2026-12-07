@@ -65,6 +65,8 @@ export type ProjectText = {
   challenge: string[];
   decisions: { title: string; text: string; caption?: string }[];
   process?: { text: string; captions?: string[] };
+  /** legendas de `system`, na mesma ordem */
+  system?: string[];
   result?: string[];
   /** tradução do depoimento e o cargo em inglês; o original não sai de site.ts */
   quote?: { text?: string; role: string };
@@ -266,6 +268,11 @@ export const projects: Record<string, ProjectText> = {
       text: 'Lucas took a dry subject like the tax reform and turned it into a simulator that store owners understand. The product screen went back and forth several times until it was simple, and he never got attached to the first version.',
       role: 'Product Manager',
     },
+    system: [
+      'Acompanha\'s icons, in a grid.',
+      'Buttons in six types and three states, status and opportunity tags, category chips and the filter.',
+      'A module built from these components: price and purchase seasonality across the year.',
+    ],
     images: [
       'The product screen: price, the store\'s and the region\'s position, purchase mix and price analysis.',
       'On the phone, the product screen and the base product screen, in one column.',
@@ -304,6 +311,11 @@ export const projects: Record<string, ProjectText> = {
       text: 'Every new behavior leaves Figma with a note for development next to the screen. In the first version of the quantity metric, the note says that value is the default, that the choice holds when you switch classification and that, in a classification without quantity data, the screen goes back to value and shows a warning.',
       captions: ['The first version of the switch between value and quantity, with the behavior note next to it.'],
     },
+    system: [
+      'Acerta\'s icons, in a grid.',
+      'Buttons, closed and applied filters, state, month and price range chips, selection, brand and status tags.',
+      'A module built from these components: a base product\'s distribution and the SKUs linked to it.',
+    ],
     images: [
       'The analysis of one classification: market, distribution and presence by state.',
       'The market radar: in how many stores each brand leads, and how stores buy, directly or through distributors.',

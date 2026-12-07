@@ -104,6 +104,8 @@ export type Project = {
   challenge: string[];
   decisions: Decision[];
   process?: { text: string; figs?: Figure[] };
+  /** pranchas do design system (ícones, componentes, um módulo montado); só legenda, sem texto */
+  system?: Figure[];
   /** só com dado real; sem isso a seção não aparece */
   result?: string[];
   /** as palavras de quem contratou, como foram ditas, com nome e permissão */
@@ -178,6 +180,11 @@ export const projects: Project[] = [
       author: 'Rodrigo de Moraes',
       role: 'Product Manager',
     },
+    system: [
+      { src: img('acompanha/ds-icones'), caption: 'Os ícones do Acompanha, numa grade.', layout: 'full' },
+      { src: img('acompanha/ds-componentes'), caption: 'Botões em seis tipos e três estados, tags de status e de oportunidade, chips de categoria e o filtro.', layout: 'right' },
+      { src: img('acompanha/ds-modulo'), caption: 'Um módulo montado com esses componentes: a sazonalidade de preço e de compra ao longo do ano.', layout: 'left' },
+    ],
     images: [
       { src: img('acompanha/01-capa'), caption: 'A tela de produto: preço, posição da loja e da região, mix de compras e análise de preços.' },
       { src: img('acompanha/07-celular'), caption: 'No celular, a tela de produto e a de produto base, em uma coluna.', layout: 'full' },
@@ -235,6 +242,11 @@ export const projects: Project[] = [
         { src: img('acerta/05-anotacao'), caption: 'A primeira versão da troca entre valor e quantidade, com a anotação de comportamento ao lado.', layout: 'full' },
       ],
     },
+    system: [
+      { src: img('acerta/ds-icones'), caption: 'Os ícones do Acerta, numa grade.', layout: 'full' },
+      { src: img('acerta/ds-componentes'), caption: 'Botões, filtros fechados e aplicados, chips de estado, mês e faixa de preço, seleção, tags de marca e de status.', layout: 'right' },
+      { src: img('acerta/ds-modulo'), caption: 'Um módulo montado com esses componentes: a distribuição de um produto base e os SKUs ligados a ele.', layout: 'left' },
+    ],
     images: [
       { src: img('acerta/01-capa'), caption: 'A análise de uma classificação: mercado, distribuição e presença por estado.' },
       { src: img('acerta/06-radar'), caption: 'O radar de mercado: em quantas lojas cada marca lidera e como as lojas compram, direto ou por distribuidor.', layout: 'full' },

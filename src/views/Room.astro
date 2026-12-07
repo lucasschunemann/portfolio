@@ -90,6 +90,15 @@ const personal = p.kind === 'personal';
       </>
     )}
 
+    {p.system && (
+      <>
+        <section class="room__text grid">
+          <h2 class="room__k">{t.system}</h2>
+        </section>
+        {p.system.map((f) => <Fig f={f} />)}
+      </>
+    )}
+
     {p.result && (
       <section class="room__text grid">
         <h2 class="room__k">{t.result}</h2>

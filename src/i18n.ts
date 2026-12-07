@@ -87,6 +87,7 @@ export const ui = {
       challenge: 'Desafio',
       decisions: 'Decisões',
       process: 'Processo',
+      system: 'Design system',
       result: 'Resultado',
       quote: 'Depoimento',
       translated: 'Traduzido do português',
@@ -169,6 +170,7 @@ export const ui = {
       challenge: 'Challenge',
       decisions: 'Decisions',
       process: 'Process',
+      system: 'Design system',
       result: 'Result',
       quote: 'Testimonial',
       translated: 'Translated from Portuguese',
@@ -219,6 +221,7 @@ function localize(p: Project): Project {
   const at = (k: string) => `${p.slug}.${k}`;
   if (t.decisions.length !== p.decisions.length) throw new Error(`Número de decisões diferente: ${p.slug}`);
   if (t.images.length !== p.images.length) throw new Error(`Número de legendas diferente: ${p.slug}`);
+  if ((t.system?.length ?? 0) !== (p.system?.length ?? 0)) throw new Error(`Número de legendas do design system diferente: ${p.slug}`);
   const cap = (f: Figure | undefined, c: string | undefined, k: string): Figure | undefined =>
     f && { ...f, caption: need(c, at(k)) };
   return {
@@ -244,6 +247,7 @@ function localize(p: Project): Project {
       text: need(t.process?.text, at('process')),
       figs: p.process.figs?.map((f, i) => cap(f, t.process?.captions?.[i], `process.captions[${i}]`)!),
     },
+    system: p.system?.map((f, i) => cap(f, t.system?.[i], `system[${i}]`)!),
     result: p.result && need(t.result, at('result')),
     retro: p.retro && need(t.retro, at('retro')),
     // o depoimento fica como foi dito; a tradução vai ao lado, marcada
