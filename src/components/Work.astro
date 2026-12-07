@@ -20,6 +20,8 @@ const sub =
       ? p.service
       : `${p.service}, ${p.client}`;
 const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
+// a peça na largura toda da parede pede uma imagem maior que as outras
+const full = wall.col === '1 / -1';
 ---
 
 <a
@@ -32,8 +34,9 @@ const alt = p.images[0]?.caption ?? `${p.name}: diagrama`;
       <Image
         src={cover}
         alt={alt}
-        widths={[480, 800, 1200, 1600, 2000]}
-        sizes="(max-width: 760px) 100vw, 60vw"
+        widths={full ? [800, 1200, 1600, 2000, 2800, 3600] : [480, 800, 1200, 1600, 2000]}
+        sizes={full ? '100vw' : '(max-width: 760px) 100vw, 60vw'}
+        quality={full ? 88 : undefined}
         loading={n <= 2 ? 'eager' : 'lazy'}
       />
     ) : (

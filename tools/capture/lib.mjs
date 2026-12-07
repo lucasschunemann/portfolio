@@ -35,14 +35,18 @@ export async function place(items, W, H, bg, file) {
     .toFile(file);
 }
 
-/** captura de desktop centrada num passe-partout 16:10 */
+/** captura de desktop centrada num passe-partout 16:10; `k` amplia a prancha inteira (capa na largura toda da parede) */
 export async function desk(src, bg, file, opts = {}) {
   const meta = await sharp(src).metadata();
-  const W = 2400, H = 1500;
-  const maxW = opts.maxW ?? 1840;
-  const scale = Math.min(maxW / meta.width, 1160 / meta.height, opts.upscale ? 9 : 1);
+  const k = opts.k ?? 1;
+  const W = 2400 * k, H = 1500 * k;
+  const maxW = (opts.maxW ?? 1840) * k;
+  const scale = Math.min(maxW / meta.width, (1160 * k) / meta.height, opts.upscale ? 9 : 1);
   const w = Math.round(meta.width * scale), h = Math.round(meta.height * scale);
-  await place([{ src, w, h, x: (W - w) / 2, y: (H - h) / 2 - 8, r: opts.r ?? 18, alpha: opts.alpha, line: opts.line }], W, H, bg, file);
+  await place(
+    [{ src, w, h, x: (W - w) / 2, y: (H - h) / 2 - 8 * k, r: (opts.r ?? 18) * k, blur: 34 * k, drop: 22 * k, alpha: opts.alpha, line: opts.line }],
+    W, H, bg, file,
+  );
 }
 
 /** celulares lado a lado */

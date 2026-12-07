@@ -85,7 +85,7 @@ const jobs = {
     const out = (f) => o('acompanha', f);
     const bg = tint.acompanha;
     // capa: a tela de produto inteira (o frame tem 900 px, o PNG em 2x não passa da dobra)
-    await desk(a('04-1-01-produto.png'), bg, out('01-capa.jpg'));
+    await desk(a('04-1-01-produto.png'), bg, out('01-capa.jpg'), { k: 1.5 }); // abre a parede na largura toda: 1,5x
     // decisão 1: o card Análise de Preços, com loja e região lado a lado
     await detail(a('04-1-01-produto.png'), { x: 2300, y: 145, w: 600, h: 1165 }, bg, out('02-analise-de-precos.jpg'));
     // decisão 2: o card Simulador de alíquotas, na aba Créditos IBS/CBS de Minha loja
