@@ -358,6 +358,37 @@ html.luz-switch::view-transition-old(root) {
   font-size: 16px;
   letter-spacing: 0;
 }
+/* os títulos grandes deslizam até o lugar enquanto entram na tela, ligados à rolagem (sem JS),
+   e param antes do meio da tela, onde se lê. Navegador sem suporte: ficam parados. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .block__t,
+    .diptych h2,
+    .contact h2 {
+      --from: -6vw;
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .block__t--in,
+    .diptych h2,
+    .contact h2 {
+      --from: 6vw;
+    }
+  }
+}
+/* corta a sobra dos títulos que deslizam; no main, e não no body, que passaria a regra para a janela */
+main {
+  overflow-x: clip;
+}
+@keyframes slide {
+  from {
+    translate: var(--from) 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
 
 /* projetos */
 .wall {
