@@ -249,7 +249,7 @@ export const projects: Record<string, ProjectText> = {
       {
         title: 'A simulator instead of a scenario',
         text: "Brazil's tax reform replaces IPI, PIS and COFINS with CBS, and ICMS and ISS with IBS. Instead of showing a fixed scenario of that transition, the credits area has a simulator on the screen itself: the store changes the CBS and IBS rates and immediately sees the credit it would get that month, next to the actual credit.",
-        caption: 'The CBS and IBS rates are editable, and the simulated credit sits next to the actual one.',
+        caption: 'The My store screen scrolls down to the simulator: the CBS and IBS rates are editable, and the simulated credit sits next to the actual one.',
       },
       {
         title: 'Margin and markup side by side',
@@ -294,7 +294,7 @@ export const projects: Record<string, ProjectText> = {
       {
         title: 'A view that narrows one level at a time',
         text: 'A manufacturer usually asks about one state, one category or one product. The analysis starts at the national view and goes down one level with each click on the map or the list: state, category, classification. The path stays at the top of the screen, and each level becomes a tag that can be removed with one click, so you can go back without rebuilding the view.',
-        caption: 'From the national view to São Paulo and to glazed porcelain tiles, with the path at the top of each screen.',
+        caption: 'From the national view to São Paulo, to floors and porcelain tiles and to glazed porcelain, one level at a time, with the path at the top of the screen.',
       },
       {
         title: "The manufacturer's brands in color, competitors without names",
@@ -304,7 +304,7 @@ export const projects: Record<string, ProjectText> = {
       {
         title: 'Each filter says what it changes',
         text: "The filters apply to every screen and change the result a lot: comparing with all competitors or only direct ones, with all stores or only the manufacturer's customers. So each option carries a line that explains what it includes, and anything outside the plan shows a lock instead of disappearing from the list.",
-        caption: 'The filter, brand and period drawers.',
+        caption: 'The brand drawer slides in over the analysis, and each option says what it counts.',
       },
     ],
     process: {

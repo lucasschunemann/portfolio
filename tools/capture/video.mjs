@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { ease } from './lib.mjs';
 
 const exe =
   process.env.CHROME_PATH ||
@@ -39,7 +40,6 @@ const [PH, R] = desk ? [920, 14] : [980, 48];
 const PW = Math.round((VW / VH) * PH);
 const PX = Math.round((W - PW) / 2), PY = Math.round((H - PH) / 2 - 8);
 
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 const page = await browser.newPage({

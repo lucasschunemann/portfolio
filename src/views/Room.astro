@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Diagram from '../components/Diagram.astro';
 import Fig from '../components/Fig.astro';
@@ -17,6 +17,8 @@ const t = ui[lang].room;
 const h = ui[lang].home;
 const { mailto, whatsapp } = content(lang);
 const [cover, ...rest] = p.images;
+// capa em vídeo: a imagem da capa vira o pôster, igual à da parede, para a transição não dar salto
+const poster = cover?.video ? await getImage({ src: cover.src, width: 2000, format: 'webp' }) : undefined;
 
 const meta = [p.when, p.client, p.industry, p.service, p.role, p.duration, p.tools]
   .map((v, i) => [t.meta[i], v] as [string, string | undefined])
@@ -49,7 +51,20 @@ const personal = p.kind === 'personal';
 
     <figure class="fig fig--full grid">
       <div class="fig__frame" transition:name={`obra-${p.slug}`}>
-        {cover ? (
+        {cover?.video && poster ? (
+          <video
+            src={cover.video}
+            poster={poster.src}
+            width={cover.src.width}
+            height={cover.src.height}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={cover.caption}
+            data-clip
+          />
+        ) : cover ? (
           <Image src={cover.src} alt={cover.caption} widths={[800, 1200, 1600, 2000, 2400]} sizes="100vw" loading="eager" />
         ) : (
           <Diagram lang={lang} />

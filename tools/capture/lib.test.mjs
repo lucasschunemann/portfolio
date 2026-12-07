@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { W, H, MARGIN, fit, sequenceLayout, detailLayout } from './lib.mjs';
+import { W, H, MARGIN, fit, sequenceLayout, detailLayout, ease, timeline } from './lib.mjs';
 
 const dentro = (i) => {
   assert.ok(i.x >= MARGIN && i.x + i.w <= W - MARGIN, `x fora da margem: ${JSON.stringify(i)}`);
@@ -30,4 +30,16 @@ test('detailLayout: recorte de tela alta fica dentro da margem e mantém a propo
 test('fit: marca upscaled acima de 2×', () => {
   assert.equal(fit(400, 225, 1840, 1160).upscaled, true);
   assert.equal(fit(3200, 1800, 1840, 1160).upscaled, false);
+});
+
+test('ease: começa em 0, termina em 1, passa por 0,5 no meio', () => {
+  assert.equal(ease(0), 0);
+  assert.equal(ease(1), 1);
+  assert.equal(ease(0.5), 0.5);
+});
+
+test('timeline: diz o trecho e o progresso dentro dele', () => {
+  assert.deepEqual(timeline(0, [1, 1]), [0, 0]);
+  assert.deepEqual(timeline(0.75, [1, 1]), [1, 0.5]);
+  assert.deepEqual(timeline(1, [1, 3]), [1, 1]);
 });

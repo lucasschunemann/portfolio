@@ -188,3 +188,19 @@ export async function annotated(v1, note, final, bg, file) {
     file,
   );
 }
+
+/* ------------------------------------------------------------ tempo dos vídeos */
+
+/** easeInOutCubic: sai devagar, acelera, chega devagar */
+export const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** t de 0 a 1 numa sequência de trechos com durações relativas: qual trecho e quanto dele já passou */
+export function timeline(t, segs) {
+  const total = segs.reduce((a, b) => a + b, 0);
+  let at = Math.min(1, Math.max(0, t)) * total;
+  for (let i = 0; i < segs.length; i++) {
+    if (at < segs[i] || i === segs.length - 1) return [i, Math.min(1, at / segs[i])];
+    at -= segs[i];
+  }
+  return [segs.length - 1, 1];
+}
