@@ -101,7 +101,9 @@ git commit -m "Composições de prancha num módulo comum, com sequência, detal
 
 ### Task 2: Exportar os frames do Figma e montar as folhas de contato
 
-**Bloqueada até:** o Lucas responder a pergunta 1 da spec (dados reais ou fictícios). Se for fictício, esta task para e volta para o Lucas: trocar dados é trabalho no Figma, fora deste plano.
+**Respondido em 06/12/2026:** dados fictícios, trocados por nós nas cópias (ver "Respostas do Lucas" na spec). Carregar a skill `figma:figma-use` antes de qualquer `use_figma`.
+
+- [ ] **Step 0: Cópias com dados fictícios.** Em cada arquivo, criar a página "portfólio · dados fictícios", duplicar nela os frames listados no Step 1 (lado a lado, na ordem do fluxo) e trocar nas cópias: marcas, nomes de produto, GTIN, preços, números de loja e região, nome e iniciais de usuário. Nunca editar um frame original. Dados plausíveis e coerentes entre as telas do mesmo caso. Conferir cada cópia com `get_screenshot` antes de exportar. Os IDs das cópias vão para `material/<slug>/notas.md`, ao lado do ID original. O Step 1 exporta as cópias, não os originais.
 
 **Files:**
 - Create: `material/acompanha/figma/*.png`, `material/acerta/figma/*.png` (fora do git)
@@ -113,8 +115,8 @@ git commit -m "Composições de prancha num módulo comum, com sequência, detal
   - Acompanha (`vTBHGbzr2kT3X3ChLvfzia`): `12617:7678` Produto, `11803:32894` Calculadora de margem, `11803:32967` Margem bruta x markup, `12617:12883` Produto mobile, `11803:34569` Produto base mobile, as telas principais de `07 docs fiscais` (procurar o simulador com `get_metadata` na página `11793:26002`), as de `02 onboarding e cloud` e as páginas de docs `12887:17`, `12885:143`, `12886:17`.
   - Acerta (`FCTg9I8qxnsUjij4sSuwW2`): fluxo inicial `511:1002`, `720:2490`, `720:2524`, `527:874`, `106:2701`; filtros `61:1392`, `83:791`, `132:541`; mobile `5:2624`, `894:1354`, `894:1394`, `894:1424`; quantidade v1 `1107:1619`, `1107:1821` com as anotações `1109:2715`, `1109:2723`; e as telas principais de radar de mercado (`845:1640`, procurar com `get_metadata`).
 - [ ] **Step 2: Conferir que nenhum PNG saiu em 1×**: `sips -g pixelWidth material/*/figma/*.png`; cada desktop deve ter 3200 px de largura.
-- [ ] **Step 3: Folhas de contato**: `node tools/capture/sheet.mjs` para as duas pastas, e mandar as folhas ao Lucas com a sugestão de qual frame vai em cada figura (a lista da seção "Os casos" da spec).
-- [ ] **Step 4: Esperar o Lucas escolher.** Anotar a escolha em cada `notas.md`.
+- [ ] **Step 3: Folhas de contato**: `node tools/capture/sheet.mjs` para as duas pastas (para mostrar ao Lucas no fim).
+- [ ] **Step 4: Anotar em cada `notas.md` qual frame vai em cada figura** (a lista da seção "Os casos" da spec). A escolha é nossa; o Lucas pode trocar depois.
 
 ### Task 3: Pranchas e caso do Acompanha
 

@@ -131,3 +131,17 @@ Vão para `material/acompanha/notas.md` e `material/acerta/notas.md`.
 - A escolha exata dos frames de cada figura, mostrada ao Lucas numa folha de contato antes de compor.
 - O texto das legendas e das decisões, sempre a partir das respostas do Lucas.
 - O degrau da `sequence` e o tamanho do recorte do `detail`, conferidos no desktop (1440) e no celular (390).
+
+## Respostas do Lucas (06/12/2026)
+
+1. Dados: trocar por fictícios nas telas usadas. Eu faço a troca no Figma.
+2. Os dois são produtos da Área Central, desenhados e idealizados pelo Lucas. Cliente na ficha: Área Central.
+3. Papel: UX/UI designer do produto inteiro, do discovery à entrega; Rodrigo de Moraes foi o PM.
+4. Todas as decisões de design são dele. O texto do porquê eu escrevo a partir das telas e das anotações do Figma, e ele revisa.
+5. O Acerta está no ar.
+6. Os dois são os casos principais de UX/UI e abrem a parede.
+
+**Como a troca de dados é feita (minha escolha):** as telas escolhidas são duplicadas numa página nova de cada arquivo,
+"portfólio · dados fictícios". Só as cópias mudam; as telas originais, que o time usa, ficam como estão. Troca: marcas,
+nomes de produto, GTIN, preços e números de loja e região, nome e iniciais de usuário. Os dados novos têm de ser plausíveis
+e coerentes entre as telas de um mesmo caso (o mesmo produto fictício aparece igual na capa e no detalhe).
