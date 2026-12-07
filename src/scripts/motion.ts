@@ -16,3 +16,9 @@ export function spring(x: number, v: number, goal: number, k: number, damp: numb
 export function speedBoost(speed: number): number {
   return 1 + 0.8 * (1 - Math.exp(-Math.max(0, speed) * 1.5));
 }
+
+/** cursor (x, y) dentro de um quadro w×h vira deslocamento em px, de -max a max em cada eixo */
+export function tilt(x: number, y: number, w: number, h: number, max: number): [number, number] {
+  const c = (v: number) => Math.min(1, Math.max(-1, v)) * max;
+  return [c((x / w) * 2 - 1) + 0, c((y / h) * 2 - 1) + 0];
+}

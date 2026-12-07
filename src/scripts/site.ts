@@ -2,6 +2,7 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { mailto, whatsapp } from '../data/contato';
+import { tilt } from './motion';
 
 /**
  * Rolagem suave na roda do mouse e nos links para seções. No toque, vale a rolagem do aparelho.
@@ -142,8 +143,43 @@ function toTop() {
   });
 }
 
+/**
+ * Na parede, a imagem acompanha o cursor dentro da moldura e volta ao centro quando ele sai.
+ * Só com mouse e sem movimento reduzido. No clique ela volta ao centro, para a capa viajar inteira até o caso.
+ */
+function follow() {
+  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  document.querySelectorAll<HTMLAnchorElement>('a.work').forEach((a) => {
+    const frame = a.querySelector<HTMLElement>('.work__frame');
+    if (!frame) return;
+    let raf = 0;
+    const set = (x: number, y: number) => {
+      frame.style.setProperty('--tx', `${x.toFixed(1)}px`);
+      frame.style.setProperty('--ty', `${y.toFixed(1)}px`);
+    };
+    a.onpointermove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const b = frame.getBoundingClientRect();
+        set(...tilt(e.clientX - b.left, e.clientY - b.top, b.width, b.height, 14));
+      });
+    };
+    a.onpointerleave = () => {
+      cancelAnimationFrame(raf);
+      set(0, 0);
+    };
+    a.onclick = () => {
+      cancelAnimationFrame(raf);
+      frame.classList.add('work__frame--still');
+      set(0, 0);
+    };
+  });
+}
+
 document.addEventListener('astro:page-load', () => {
   smooth();
+  follow();
   clips();
   light();
   budget();
