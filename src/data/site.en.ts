@@ -232,26 +232,44 @@ export const projects: Record<string, ProjectText> = {
     service: 'Product design',
     industry: 'Building materials',
     tools: 'Figma',
-    role: 'Product screens and flows, from the credit engine to the Education module',
+    role: 'UX/UI for the whole product, from discovery to delivery, with Rodrigo de Moraes as PM',
     summary: 'A SaaS that shows building materials stores whether they are buying well.',
     challenge: [
-      'A building materials store buys all the time, but does not always know whether it bought well. The product tracks regional market prices and demand and compares them with what the store actually paid. I joined the product to design the screens and flows that are now going into development.',
+      'A building materials store buys all the time, but does not always know whether it bought well. Acompanha tracks regional market prices and demand and compares them with what the store actually paid. I designed the product from discovery onward, and its core is already live.',
+      'The screens here use made-up data.',
     ],
     decisions: [
       {
-        title: 'One column, with confidence in plain sight',
-        text: 'The product screen went through several complete versions before settling on a single-column layout, with confidence indicators on the data. Someone deciding on a purchase needs to know how far they can trust the number in front of them. The visual vocabulary stayed close to Linear.',
+        title: 'The store and the region in the same card',
+        text: 'The product screen went through several versions before reaching this one. Someone deciding on a purchase wants to know whether the price they paid is good, and that can only be answered by comparison. The price analysis card puts the store\'s price range right above the region\'s, with the volume of each, and switches between best purchase, trend and last purchase without leaving the screen.',
+        caption: 'The store\'s price range and the region\'s, one above the other.',
       },
       {
         title: 'A simulator instead of a scenario',
-        text: "Brazil's tax reform replaces PIS, COFINS, ICMS and ISS with CBS and IBS. Instead of showing a fixed scenario of that transition, the credit engine has an editable simulator on the screen itself: the store changes the assumptions and sees the effect right away.",
+        text: "Brazil's tax reform replaces IPI, PIS and COFINS with CBS, and ICMS and ISS with IBS. Instead of showing a fixed scenario of that transition, the credits area has a simulator on the screen itself: the store changes the CBS and IBS rates and immediately sees the credit it would get that month, next to the actual credit.",
+        caption: 'The CBS and IBS rates are editable, and the simulated credit sits next to the actual one.',
+      },
+      {
+        title: 'Margin and markup side by side',
+        text: 'Margin and markup start from the same cost and give different numbers, and mixing them up makes a store sell below what it planned. The calculator lets the store choose the cost basis (the lowest, the highest or a manual one), suggests the margin range for the category and shows the selling price, the margin and the markup together. A help button explains the difference with both formulas and when to use each.',
+        caption: 'The margin calculator and, next to it, the explanation of gross margin and markup.',
       },
     ],
+    process: {
+      text: 'I organized the Figma file so that development and product could find everything without asking. Each screen carries its address in its name (page, section and screen, such as 06.3.02), each section has a status label (draft, in review, ready for dev, implemented) and components follow the names used in Vuetify, the framework in the code. A documentation page explains these rules.',
+      captions: [
+        'The address rule, in the file documentation.',
+        'The status labels: only what is ready for dev goes into the code.',
+      ],
+    },
     quote: {
       text: 'Lucas took a dry subject like the tax reform and turned it into a simulator that store owners understand. The product screen went back and forth several times until it was simple, and he never got attached to the first version.',
       role: 'Product Manager',
     },
-    images: [],
+    images: [
+      'The product screen: price, the store\'s and the region\'s position, purchase mix and price analysis.',
+      'On the phone, the product screen and the base product screen, in one column.',
+    ],
   },
   von: {
     when: 'August to October 2026',

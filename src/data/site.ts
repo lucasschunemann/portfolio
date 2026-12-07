@@ -413,31 +413,61 @@ export const projects: Project[] = [
     when: '2025 a 2026',
     type: 'Produto',
     service: 'Design de produto',
-    client: 'Acompanha',
+    client: 'Área Central',
     industry: 'Materiais de construção',
     tools: 'Figma',
-    role: 'Telas e fluxos do produto, do motor de créditos ao módulo de Educação',
+    role: 'UX/UI do produto inteiro, do discovery à entrega, com Rodrigo de Moraes como PM',
     summary: 'SaaS que mostra para lojas de material de construção se elas estão comprando bem.',
     challenge: [
-      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O produto monitora preço e demanda do mercado regional e compara com o que a loja de fato pagou. Entrei no produto para desenhar as telas e os fluxos que hoje seguem para desenvolvimento.',
+      'Uma loja de material de construção compra o tempo todo, mas nem sempre sabe se comprou bem. O Acompanha monitora preço e demanda do mercado regional e compara com o que a loja de fato pagou. Desenhei o produto desde o discovery, e o núcleo dele já está no ar.',
+      'As telas aqui usam dados fictícios.',
     ],
     decisions: [
       {
-        title: 'Uma coluna, com a confiança à vista',
-        text: 'A tela de produto passou por várias versões inteiras até fechar num layout de coluna única, com indicadores de confiança nos dados. Quem decide uma compra precisa saber o quanto pode confiar no número que está vendo. O vocabulário visual ficou próximo do Linear.',
+        title: 'A loja e a região no mesmo card',
+        text: 'A tela de produto passou por várias versões até chegar a esta. Quem decide uma compra quer saber se o preço que pagou é bom, e isso só se responde comparando. O card de análise de preços põe a faixa de preço da loja logo acima da faixa da região, com o volume de cada uma, e alterna entre melhor compra, tendência e última compra sem sair da tela.',
+        fig: {
+          src: img('acompanha/02-analise-de-precos'),
+          caption: 'A faixa de preço da loja e a da região, uma sobre a outra.',
+          layout: 'right',
+        },
       },
       {
         title: 'Um simulador em vez de um cenário',
-        text: 'A Reforma Tributária troca PIS, COFINS, ICMS e ISS por CBS e IBS. Em vez de mostrar um cenário fixo dessa transição, o motor de créditos traz um simulador editável na própria tela: a loja muda as premissas e vê o efeito na hora.',
+        text: 'A Reforma Tributária troca IPI, PIS e COFINS pela CBS, e ICMS e ISS pelo IBS. Em vez de mostrar um cenário fixo dessa transição, a área de créditos traz um simulador na própria tela: a loja muda as alíquotas de CBS e IBS e vê na hora o crédito que teria no mês, ao lado do crédito real.',
+        fig: {
+          src: img('acompanha/03-simulador'),
+          caption: 'As alíquotas de CBS e IBS ficam editáveis, e o crédito simulado aparece ao lado do real.',
+          layout: 'center',
+        },
+      },
+      {
+        title: 'Margem e markup lado a lado',
+        text: 'Margem e markup partem do mesmo custo e dão números diferentes, e trocar um pelo outro faz a loja vender abaixo do que planejou. A calculadora deixa escolher o custo de base (o menor, o maior ou um manual), sugere a faixa de margem da categoria e mostra o preço de venda, a margem e o markup juntos. Um botão de ajuda explica a diferença com as duas fórmulas e quando usar cada uma.',
+        fig: {
+          src: img('acompanha/04-calculadora'),
+          caption: 'A calculadora de margem e, ao lado, a explicação de margem bruta e markup.',
+          layout: 'full',
+        },
       },
     ],
+    process: {
+      text: 'Organizei o arquivo do Figma para que desenvolvimento e produto achassem tudo sem perguntar. Cada tela leva no nome o endereço onde mora (página, section e tela, como 06.3.02), cada section tem uma etiqueta de status (rascunho, em revisão, pronto para dev, implementado) e os componentes seguem os nomes do Vuetify, o framework usado no código. Uma página de documentação explica essas regras.',
+      figs: [
+        { src: img('acompanha/05-endereco'), caption: 'A regra do endereço, na documentação do arquivo.', layout: 'full' },
+        { src: img('acompanha/06-status'), caption: 'As etiquetas de status: só o que está pronto para dev vai para o código.', layout: 'full' },
+      ],
+    },
     // aprovado por Rodrigo de Moraes em 09/10/2026
     quote: {
       text: 'O Lucas pegou um assunto árido como a Reforma Tributária e transformou num simulador que o lojista entende. A tela de produto foi e voltou várias vezes até ficar simples, e ele nunca se apegou à primeira versão.',
       author: 'Rodrigo de Moraes',
       role: 'Product Manager',
     },
-    images: [],
+    images: [
+      { src: img('acompanha/01-capa'), caption: 'A tela de produto: preço, posição da loja e da região, mix de compras e análise de preços.' },
+      { src: img('acompanha/07-celular'), caption: 'No celular, a tela de produto e a de produto base, em uma coluna.', layout: 'full' },
+    ],
   },
   // segunda versão, em código; a primeira (Framer, 2025) segue em wfodontologia.framer.website
   {
