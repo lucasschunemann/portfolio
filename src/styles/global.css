@@ -193,7 +193,7 @@ body {
   }
 }
 /* ==========================================================================
-   Abertura: pôster. Frase grande embaixo à esquerda, retrato em barras (BarPortrait.astro) à direita
+   Abertura
    ========================================================================== */
 .intro {
   min-height: calc(100svh - 52px);
