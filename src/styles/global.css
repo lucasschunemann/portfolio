@@ -1265,6 +1265,28 @@ main {
 /* ==========================================================================
    Movimento reduzido
    ========================================================================== */
+/* casos: cada figura chega ao brilho normal enquanto entra na tela; a capa já começa em foco.
+   Só brilho e opacidade, nunca desfoque: as telas precisam ser lidas. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fig:not(.fig--cover) .fig__frame {
+      animation: focus-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes focus-in {
+  from {
+    opacity: 0.55;
+    filter: brightness(0.6);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
