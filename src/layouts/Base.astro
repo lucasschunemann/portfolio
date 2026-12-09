@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/host-grotesk/wght.css';
-import '@fontsource-variable/host-grotesk/wght-italic.css';
-import '../../brand/tokens.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 import '../styles/global.css';
 
 import { ClientRouter } from 'astro:transitions';
@@ -55,33 +54,13 @@ const enPath = lang === 'en' ? here : alt;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#EEEAE2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#141412" />
     <script is:inline>
-      // tema: segue o aparelho (e acompanha quando ele muda); "acesa" ou "apagada" só se a pessoa escolher no rodapé
-      (function () {
-        var dark = matchMedia('(prefers-color-scheme: dark)');
-        var apply = function (doc) {
-          var t = null;
-          try {
-            t = localStorage.getItem('tema');
-          } catch (e) {}
-          if (t !== 'acesa' && t !== 'apagada') t = dark.matches ? 'apagada' : 'acesa';
-          doc.documentElement.dataset.luz = t;
-          doc.documentElement.classList.add('js');
-        };
-        try {
-          // chave antiga, gravada por cliques sem querer: todo mundo volta a seguir o aparelho
-          localStorage.removeItem('luz');
-        } catch (e) {}
-        apply(document);
-        dark.addEventListener('change', function () {
-          apply(document);
-        });
-        document.addEventListener('astro:before-swap', function (e) {
-          apply(e.newDocument);
-        });
-      })();
+      // o site é só escuro; a chave antiga do tema deixa de valer
+      document.documentElement.classList.add('js');
+      try {
+        localStorage.removeItem('tema');
+      } catch (e) {}
     </script>
     <ClientRouter />
   </head>

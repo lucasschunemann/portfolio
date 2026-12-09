@@ -39,9 +39,6 @@ export const ui = {
     logo: 'Lucas Schünemann, início',
     switchTo: { label: 'EN', title: 'Read in English' },
     foot: {
-      light: 'Tema',
-      lightAria: 'Tema da página',
-      lightModes: ['automático', 'claro', 'escuro'],
       top: 'Topo',
     },
     home: {
@@ -123,9 +120,6 @@ export const ui = {
     logo: 'Lucas Schünemann, home',
     switchTo: { label: 'PT', title: 'Ler em português' },
     foot: {
-      light: 'Theme',
-      lightAria: 'Page theme',
-      lightModes: ['auto', 'light', 'dark'],
       top: 'Top',
     },
     home: {

@@ -1,5 +1,4 @@
 ---
-import Quiet from './Quiet.astro';
 import { content, ui, type Lang } from '../i18n';
 
 interface Props {
@@ -11,14 +10,9 @@ const { site } = content(lang);
 ---
 
 <footer class="foot">
-  <Quiet mode="rise" class="foot__bars" />
   <div class="colophon grid">
   <span>© 2026 {site.name}</span>
   <span class="colophon__end">
-    <!-- os valores guardados continuam "acesa" e "apagada"; data-tema-labels só troca o que aparece -->
-    <button type="button" class="link" data-tema data-tema-labels={t.lightModes.join('|')} aria-label={t.lightAria}>
-      {t.light}: <span data-tema-label>{t.lightModes[0]}</span>
-    </button>
     <a href="#top" class="link" data-top>{t.top}</a>
   </span>
   </div>

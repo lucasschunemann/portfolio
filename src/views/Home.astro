@@ -4,8 +4,6 @@ import Base from '../layouts/Base.astro';
 import perfil from '../assets/retratos/perfil.jpg';
 import copo from '../assets/retratos/copo.jpg';
 import Work from '../components/Work.astro';
-import BarPortrait from '../components/BarPortrait.astro';
-import rio from '../assets/retratos/rio.jpg';
 import { getArticles } from '../data/articles';
 import { content, href, ui, type Lang } from '../i18n';
 
@@ -25,7 +23,6 @@ const offWall = projects.filter((p) => !p.wall);
 <Base>
   <!-- abertura -->
   <section class="intro grid">
-    <BarPortrait src={rio} alt={t.portrait} focus={[0.6, 0.36]} zoom={1.5} class="intro__portrait" />
     <div class="intro__copy">
       <h1 class="intro__text">{t.lead.map((l) => <span>{l} </span>)}</h1>
       <p class="intro__sub mute">{t.leadMute}</p>

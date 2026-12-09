@@ -61,49 +61,6 @@ function clips() {
   vids.forEach((v) => clipIo!.observe(v));
 }
 
-/**
- * Tema no rodapé: automático (segue o aparelho), claro ou escuro, nessa ordem.
- * O botão é procurado pela tag: o <html> também tem data-luz, e foi assim que o clique já pegou a página inteira.
- * O que fica guardado é sempre o nome em português; data-tema-labels traz os nomes que aparecem.
- */
-const modes = ['automática', 'acesa', 'apagada'] as const;
-type Mode = (typeof modes)[number];
-function light() {
-  const btn = document.querySelector<HTMLButtonElement>('button[data-tema]');
-  const label = btn?.querySelector<HTMLElement>('[data-tema-label]');
-  if (!btn || !label) return;
-  const root = document.documentElement;
-  const names = btn.dataset.temaLabels?.split('|') ?? [...modes];
-  const show = (m: Mode) => names[modes.indexOf(m)] ?? m;
-  const saved = (): Mode => {
-    try {
-      const t = localStorage.getItem('tema');
-      if (t === 'acesa' || t === 'apagada') return t;
-    } catch {}
-    return 'automática';
-  };
-  label.textContent = show(saved());
-  btn.onclick = () => {
-    const next = modes[(modes.indexOf(saved()) + 1) % modes.length];
-    const auto = matchMedia('(prefers-color-scheme: dark)').matches ? 'apagada' : 'acesa';
-    const apply = () => {
-      try {
-        if (next === 'automática') localStorage.removeItem('tema');
-        else localStorage.setItem('tema', next);
-      } catch {}
-      root.dataset.luz = next === 'automática' ? auto : next;
-      label.textContent = show(next);
-    };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !reduce) {
-      root.classList.add('luz-switch');
-      document.startViewTransition(apply).finished.finally(() => root.classList.remove('luz-switch'));
-    } else {
-      apply();
-    }
-  };
-}
-
 /** A faixa de orçamento escolhida no contato vai junto no e-mail e no WhatsApp. */
 function budget() {
   const box = document.querySelector<HTMLFieldSetElement>('[data-budget]');
@@ -181,7 +138,6 @@ document.addEventListener('astro:page-load', () => {
   smooth();
   follow();
   clips();
-  light();
   budget();
   copy();
   toTop();
