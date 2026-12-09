@@ -10,7 +10,7 @@ O site precisa convencer quem tem um projeto a chamar o Lucas e mostrar a recrut
 
 - Em qualquer tela, o assunto fica claro em um segundo.
 - Parecer trabalho de designer de produto, não de desenvolvedor criativo.
-- Dar para reconhecer o site sem o nome: grafite, fotos noturnas, vidro, âmbar mínimo.
+- Dar para reconhecer o site sem o nome: Plus Jakarta Sans, grafite, fotos noturnas, vidro, âmbar mínimo.
 
 ## Fora do escopo
 
@@ -49,7 +49,7 @@ O site precisa convencer quem tem um projeto a chamar o Lucas e mostrar a recrut
 | Superfícies | `#2B2A26` |
 | Acento | `#D9A25B`, em doses mínimas |
 
-- Host Grotesk 400, títulos grandes com `letter-spacing` levemente negativo, maiúscula só no começo.
+- Plus Jakarta Sans (troca pedida pelo Lucas em 09/12/2026, no lugar da Host Grotesk), via `@fontsource-variable/plus-jakarta-sans`. Texto em 400, títulos grandes em 400 com `letter-spacing` levemente negativo, maiúscula só no começo.
 - O índigo sai. O âmbar aparece em: item ativo da lista de projetos, contorno de foco do teclado e o preço "A partir de" nos serviços. Em nenhum outro lugar.
 - Botão principal: fundo pérola com texto grafite. Secundário: contorno `#3A3935`.
 - Grão de filme sutil (SVG em `::after`) só nos contêineres de foto, nunca sobre texto.
