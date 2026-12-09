@@ -237,7 +237,7 @@ body:has([data-sheet]) main {
 .backdrop__sharp {
   filter: brightness(0.88);
 }
-/* sem JS, tudo nítido sob a folha escura; com JS, o recorte começa na borda da folha */
+/* sem JS, a foto fica desfocada atrás de tudo; com JS, o recorte começa na borda da folha */
 .backdrop__blur,
 .backdrop__contact {
   clip-path: inset(var(--clip, 0px) 0 0 0);
