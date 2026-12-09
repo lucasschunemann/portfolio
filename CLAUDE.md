@@ -78,6 +78,6 @@ Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as pergu
 - Preços de referência (09/10/2026): sites a partir de R$ 2 mil, produto e UX/UI R$ 8 mil, design systems R$ 15 mil. Faixas do contato: até R$ 5 mil, R$ 5 a 15 mil, acima de R$ 15 mil.
 - Depoimentos (09/10/2026): rascunhados por mim e aprovados um a um pelas pessoas, em seis obras (o neth! fica sem, por ser a empresa do Lucas). Novo depoimento segue o mesmo caminho: rascunho em `material/depoimentos.md`, aprovação, publicação.
 - Inglês (22/11/2026): traduções minhas, a revisar pelo Lucas. Preços continuam em reais ("From R$ 8k"). As traduções dos depoimentos não passaram pelas pessoas; se preferir, apague `quote.text` em `site.en.ts` e só o original aparece.
-- E-mail e domínio próprios: o Lucas vai mandar.
-- Domínio próprio: definir `site` em `astro.config.mjs` e usar URL absoluta no `og:image` (os `hreflang` já viram absolutos quando `site` existir). `og.jpg` e `og-en.jpg` saem de `tools/capture/og.mjs`.
-- O rodapé dos sites novos da WF e do TravelDone ("Site por") ainda leva a lucasvon.framer.website, o portfólio antigo. Trocar quando houver domínio.
+- Domínio: lucasschunemann.com (comprado na Cloudflare em 09/12/2026). `site` em `astro.config.mjs` deixa `og:image`, `og:url`, `canonical` e `hreflang` absolutos. Hospedagem sugerida: Cloudflare Pages ligado ao GitHub (build `npm run build`, saída `dist`). `og.jpg` e `og-en.jpg` saem de `tools/capture/og.mjs`.
+- E-mail próprio: o Lucas vai mandar.
+- O rodapé dos sites novos da WF e do TravelDone ("Site por") ainda leva a lucasvon.framer.website, o portfólio antigo. Trocar por lucasschunemann.com quando o site estiver no ar.

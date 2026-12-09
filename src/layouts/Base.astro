@@ -41,7 +41,9 @@ const enPath = lang === 'en' ? here : alt;
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:locale:alternate" content={ogLocale[other]} />
-    <meta property="og:image" content={lang === 'en' ? '/og-en.jpg' : '/og.jpg'} />
+    <meta property="og:image" content={abs(lang === 'en' ? '/og-en.jpg' : '/og.jpg')} />
+    <meta property="og:url" content={abs(here)} />
+    <link rel="canonical" href={abs(here)} />
     {alternate && (
       <>
         <link rel="alternate" hreflang="pt-BR" href={abs(ptPath)} />
