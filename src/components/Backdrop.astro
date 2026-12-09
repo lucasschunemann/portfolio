@@ -1,0 +1,30 @@
+---
+/**
+ * A foto fixa atrás da home. Três camadas: a nítida, a mesma já desfocada (exportada assim, sem filter no navegador)
+ * e a do contato. A desfocada só aparece da borda da folha de vidro para baixo: --clip, escrito por glass() em site.ts.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  sharp: ImageMetadata;
+  blur: ImageMetadata;
+  contact: ImageMetadata;
+  alt: string;
+}
+const { sharp, blur, contact, alt } = Astro.props;
+---
+
+<div class="backdrop" data-backdrop>
+  <Image
+    class="backdrop__sharp"
+    src={sharp}
+    alt={alt}
+    widths={[800, 1200, 1600, 2400]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <Image class="backdrop__blur" src={blur} alt="" widths={[600, 1200]} sizes="100vw" loading="eager" />
+  <Image class="backdrop__contact" src={contact} alt="" widths={[600, 1200]} sizes="100vw" />
+  <span class="backdrop__grain" aria-hidden="true"></span>
+</div>

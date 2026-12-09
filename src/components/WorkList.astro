@@ -1,0 +1,57 @@
+---
+/**
+ * Projetos da home: nomes à esquerda, prévia à direita. Passar o mouse ou o teclado num nome põe a tela dele em foco
+ * (projectList(), em site.ts). No celular não há prévia ao lado: cada nome leva a própria capa, e o do centro da tela fica ativo.
+ */
+import { Image } from 'astro:assets';
+import { href, type Lang, type LocalProject } from '../i18n';
+
+interface Props {
+  projects: LocalProject[];
+  lang: Lang;
+}
+const { projects, lang } = Astro.props;
+const cover = (p: LocalProject) => p.images[0]?.src ?? p.wall?.img;
+---
+
+<div class="plist grid" data-list>
+  <ul class="plist__names">
+    {projects.map((p, i) => (
+      <li>
+        <a
+          href={href(lang, `/obras/${p.slug}/`)}
+          class:list={['plist__item', { 'is-on': i === 0 }]}
+          data-i={i}
+          data-sum={p.summary}
+        >
+          <span class="plist__t">{p.name}</span>
+          <span class="plist__kind">{p.service}</span>
+          {cover(p) && (
+            <span class="plist__m">
+              <Image src={cover(p)!} alt="" widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
+              <span class="mute">{p.summary}</span>
+            </span>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="plist__side">
+    <div class="plist__preview" data-preview aria-hidden="true">
+      {projects.map((p, i) =>
+        cover(p) ? (
+          <div class:list={['plist__frame', { 'is-on': i === 0 }]} data-i={i} transition:name={`obra-${p.slug}`}>
+            <Image
+              src={cover(p)!}
+              alt=""
+              widths={[800, 1200, 1600, 2000]}
+              sizes="(max-width: 760px) 100vw, 58vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          </div>
+        ) : null,
+      )}
+    </div>
+    <p class="plist__sum mute" data-sum-out aria-hidden="true">{projects[0]?.summary}</p>
+  </div>
+</div>

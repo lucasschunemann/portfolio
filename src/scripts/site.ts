@@ -2,7 +2,7 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { mailto, whatsapp } from '../data/contato';
-import { tilt } from './motion';
+import { glassClip, nearest, sheetTint } from './motion';
 
 /**
  * Rolagem suave na roda do mouse e nos links para seções. No toque, vale a rolagem do aparelho.
@@ -11,7 +11,7 @@ import { tilt } from './motion';
 let lenis: Lenis | null = null;
 function smooth() {
   lenis?.destroy();
-  lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({ lerp: 0.09, autoRaf: true });
+  lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({ lerp: 0.07, autoRaf: true });
 }
 document.addEventListener('astro:before-swap', () => {
   lenis?.destroy();
@@ -101,42 +101,86 @@ function toTop() {
 }
 
 /**
- * Na parede, a imagem acompanha o cursor dentro da moldura e volta ao centro quando ele sai.
- * Só com mouse e sem movimento reduzido. No clique ela volta ao centro, para a capa viajar inteira até o caso.
+ * O vidro da home. A foto desfocada começa na borda da folha (--clip), a tinta escurece conforme se desce (--tint)
+ * e a foto do contato aparece quando ele chega (--contact). Nas outras páginas, só o cabeçalho vira vidro (glass-on).
+ * Roda no evento da Lenis, para andar junto com a rolagem suave, e no scroll nativo, no toque e com movimento reduzido.
  */
-function follow() {
-  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
-  document.querySelectorAll<HTMLAnchorElement>('a.work').forEach((a) => {
-    const frame = a.querySelector<HTMLElement>('.work__frame');
-    if (!frame) return;
-    let raf = 0;
-    const set = (x: number, y: number) => {
-      frame.style.setProperty('--tx', `${x.toFixed(1)}px`);
-      frame.style.setProperty('--ty', `${y.toFixed(1)}px`);
-    };
-    a.onpointermove = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const b = frame.getBoundingClientRect();
-        set(...tilt(e.clientX - b.left, e.clientY - b.top, b.width, b.height, 14));
-      });
-    };
-    a.onpointerleave = () => {
-      cancelAnimationFrame(raf);
-      set(0, 0);
-    };
-    a.onclick = () => {
-      cancelAnimationFrame(raf);
-      frame.classList.add('work__frame--still');
-      set(0, 0);
-    };
-  });
+let glassOff: (() => void) | null = null;
+function glass() {
+  glassOff?.();
+  const root = document.documentElement;
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]');
+  const contact = document.querySelector<HTMLElement>('[data-contact]');
+  const update = () => {
+    const vh = innerHeight;
+    if (sheet) {
+      const r = sheet.getBoundingClientRect();
+      root.style.setProperty('--clip', `${glassClip(r.top, vh).toFixed(1)}px`);
+      root.style.setProperty('--tint', sheetTint((vh - r.top) / r.height).toFixed(3));
+      root.classList.toggle('glass-on', r.top < 56);
+    } else {
+      root.classList.toggle('glass-on', scrollY > 8);
+    }
+    if (contact) {
+      const t = contact.getBoundingClientRect().top;
+      root.style.setProperty('--contact', Math.min(1, Math.max(0, (vh - t) / (vh / 2))).toFixed(3));
+    }
+  };
+  update();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  lenis?.on('scroll', update);
+  glassOff = () => {
+    removeEventListener('scroll', update);
+    removeEventListener('resize', update);
+    for (const k of ['--clip', '--tint', '--contact']) root.style.removeProperty(k);
+    root.classList.remove('glass-on');
+  };
 }
+document.addEventListener('astro:before-swap', () => glassOff?.());
+
+/**
+ * Lista de projetos da home: o nome sob o mouse ou com o foco do teclado põe a sua tela na prévia.
+ * No celular (sem prévia ao lado), o nome mais perto do meio da tela fica ativo.
+ */
+let listOff: (() => void) | null = null;
+function projectList() {
+  listOff?.();
+  listOff = null;
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  if (!list) return;
+  const items = [...list.querySelectorAll<HTMLAnchorElement>('.plist__item')];
+  const frames = [...list.querySelectorAll<HTMLElement>('.plist__frame')];
+  const sum = list.querySelector<HTMLElement>('[data-sum-out]');
+  const pick = (i: number) => {
+    items.forEach((a, j) => a.classList.toggle('is-on', i === j));
+    frames.forEach((f) => f.classList.toggle('is-on', f.dataset.i === String(i)));
+    if (sum) sum.textContent = items[i]?.dataset.sum ?? '';
+  };
+  items.forEach((a, i) => {
+    a.onmouseenter = () => pick(i);
+    a.onfocus = () => pick(i);
+  });
+  const phone = matchMedia('(max-width: 760px)');
+  const center = () => {
+    if (!phone.matches) return;
+    const mids = items.map((a) => {
+      const r = a.getBoundingClientRect();
+      return r.top + r.height / 2;
+    });
+    const i = nearest(mids, innerHeight / 2);
+    if (i >= 0 && !items[i].classList.contains('is-on')) pick(i);
+  };
+  addEventListener('scroll', center, { passive: true });
+  center();
+  listOff = () => removeEventListener('scroll', center);
+}
+document.addEventListener('astro:before-swap', () => listOff?.());
 
 document.addEventListener('astro:page-load', () => {
   smooth();
-  follow();
+  glass();
+  projectList();
   clips();
   budget();
   copy();

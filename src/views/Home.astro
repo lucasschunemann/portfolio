@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import perfil from '../assets/retratos/perfil.jpg';
-import copo from '../assets/retratos/copo.jpg';
-import Work from '../components/Work.astro';
+import Backdrop from '../components/Backdrop.astro';
+import WorkList from '../components/WorkList.astro';
+import kyotoRua from '../assets/fotos/kyoto-rua.jpg';
+import kyotoRuaBlur from '../assets/fotos/kyoto-rua-blur.jpg';
+import xangaiRuaBlur from '../assets/fotos/xangai-rua-blur.jpg';
+import xangaiRio from '../assets/fotos/xangai-rio.jpg';
+import kyotoPoste from '../assets/fotos/kyoto-poste.jpg';
 import { getArticles } from '../data/articles';
 import { content, href, ui, type Lang } from '../i18n';
 
@@ -21,15 +25,20 @@ const offWall = projects.filter((p) => !p.wall);
 ---
 
 <Base>
-  <!-- abertura -->
-  <section class="intro grid">
-    <div class="intro__copy">
-      <h1 class="intro__text">{t.lead.map((l) => <span>{l} </span>)}</h1>
-      <p class="intro__sub mute">{t.leadMute}</p>
-      <div class="intro__meta">
-        <a class="pill pill--solid" href="#contato">{t.start}</a>
-        <a class="pill" href="#obras">{t.seeWork}</a>
-      </div>
+  <Backdrop sharp={kyotoRua} blur={kyotoRuaBlur} contact={xangaiRuaBlur} alt={t.backdrop} />
+
+  <!-- abertura: só a frase, no céu de Kyoto -->
+  <section class="opening grid">
+    <h1 class="opening__t">{t.lead.map((l) => <span>{l} </span>)}</h1>
+  </section>
+
+  <!-- a folha de vidro: tudo o que vem depois passa por cima da foto, que fica desfocada atrás -->
+  <div class="sheet" data-sheet>
+  <section class="hello grid">
+    <p class="hello__sub">{t.leadMute}</p>
+    <div class="hello__cta">
+      <a class="pill pill--solid" href="#contato">{t.start}</a>
+      <a class="pill" href="#obras">{t.seeWork}</a>
     </div>
   </section>
 
@@ -44,9 +53,7 @@ const offWall = projects.filter((p) => !p.wall);
   <!-- projetos: os casos completos com imagem, os outros em lista logo abaixo -->
   <section class="block" id="obras" aria-labelledby="obras-t">
     <h2 class="block__t" id="obras-t">{t.wall}</h2>
-    <div class="wall grid">
-      {onWall.map((p, i) => <Work p={p} n={i + 1} lang={lang} />)}
-    </div>
+    <WorkList projects={onWall} lang={lang} />
     <div class="more grid">
       <h3>{t.more}</h3>
       <ul class="rows rows--works">
@@ -100,11 +107,11 @@ const offWall = projects.filter((p) => !p.wall);
   <section class="block" id="sobre" aria-labelledby="sobre-t">
     <div class="diptych grid">
       <h2 id="sobre-t">{t.about}</h2>
-      <figure class="diptych__a">
-        <Image src={perfil} alt={t.portraits[0]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 30vw" />
+      <figure class="diptych__a grain">
+        <Image src={xangaiRio} alt={t.portraits[0]} widths={[600, 1000, 1600]} sizes="(max-width: 760px) 100vw, 42vw" />
       </figure>
-      <figure class="diptych__b">
-        <Image src={copo} alt={t.portraits[1]} widths={[480, 800]} sizes="(max-width: 760px) 50vw, 22vw" />
+      <figure class="diptych__b grain">
+        <Image src={kyotoPoste} alt={t.portraits[1]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 60vw, 22vw" />
       </figure>
     </div>
     <div class="about grid">
@@ -146,7 +153,7 @@ const offWall = projects.filter((p) => !p.wall);
   </section>
 
   <!-- contato -->
-  <section class="block contact" id="contato" aria-labelledby="contato-t">
+  <section class="block contact" id="contato" aria-labelledby="contato-t" data-contact>
     <div class="grid">
       <h2 id="contato-t">{t.contactLead}</h2>
       <div class="contact__body">
@@ -176,4 +183,5 @@ const offWall = projects.filter((p) => !p.wall);
       </div>
     </div>
   </section>
+  </div>
 </Base>

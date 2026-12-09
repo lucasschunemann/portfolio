@@ -44,7 +44,7 @@ export const ui = {
     home: {
       /** uma linha por item: a quebra faz parte do desenho da abertura */
       lead: ['Desenho produtos', 'digitais e sites', 'que as pessoas', 'entendem', 'de primeira.'],
-      portrait: 'Lucas Schünemann sorrindo, encostado num guarda-corpo à beira de um rio',
+      backdrop: 'Lucas numa rua de Kyoto ao anoitecer, com lanternas acesas nas casas de madeira',
       leadMute:
         'Sou Lucas, product designer em Blumenau. Trabalho com startups, empresas de software e negócios locais, da pesquisa até a interface pronta para desenvolver ou o site no ar.',
       start: 'Falar sobre um projeto',
@@ -60,8 +60,8 @@ export const ui = {
       about: 'Sobre',
       linkedin: 'Ver experiência no LinkedIn',
       portraits: [
-        'Lucas de perfil, olhando um rio, com morros e prédios ao fundo',
-        'Lucas de boné, bebendo de um copo, diante de casas em estilo enxaimel',
+        'Lucas olhando para a câmera à noite, à beira do rio em Xangai, com os prédios iluminados desfocados atrás',
+        'Lucas de boné, encostado num poste em Kyoto ao anoitecer, com casas de madeira e luz quente ao fundo',
       ],
       texts: 'Textos',
       allTexts: 'Todos os textos',
@@ -124,7 +124,7 @@ export const ui = {
     },
     home: {
       lead: ['I design digital', 'products and sites', 'that people', 'understand', 'the first time.'],
-      portrait: 'Lucas Schünemann smiling, leaning on a railing by a river',
+      backdrop: 'Lucas on a street in Kyoto at dusk, with lanterns lit in the wooden houses',
       leadMute:
         "I'm Lucas, a product designer in Blumenau, Brazil. I work with startups, software companies and local businesses, from research to an interface ready to build or a live website.",
       start: 'Discuss a project',
@@ -140,8 +140,8 @@ export const ui = {
       about: 'About',
       linkedin: 'See my experience on LinkedIn',
       portraits: [
-        'Lucas in profile, looking at a river, with hills and buildings behind',
-        'Lucas in a cap, drinking from a glass, in front of half-timbered houses',
+        'Lucas looking at the camera at night by the river in Shanghai, with the lit buildings out of focus behind him',
+        'Lucas in a cap, leaning on a post in Kyoto at dusk, with wooden houses and warm light behind him',
       ],
       texts: 'Writing',
       allTexts: 'All articles',
