@@ -60,7 +60,7 @@ export const ui = {
       about: 'Sobre',
       linkedin: 'Ver experiência no LinkedIn',
       portraits: [
-        'Lucas olhando para a câmera à noite, à beira do rio em Xangai, com os prédios iluminados desfocados atrás',
+        'Lucas Schünemann sorrindo, encostado num guarda-corpo à beira de um rio',
         'Lucas de boné, encostado num poste em Kyoto ao anoitecer, com casas de madeira e luz quente ao fundo',
       ],
       texts: 'Textos',
@@ -140,7 +140,7 @@ export const ui = {
       about: 'About',
       linkedin: 'See my experience on LinkedIn',
       portraits: [
-        'Lucas looking at the camera at night by the river in Shanghai, with the lit buildings out of focus behind him',
+        'Lucas Schünemann smiling, leaning on a railing by a river',
         'Lucas in a cap, leaning on a post in Kyoto at dusk, with wooden houses and warm light behind him',
       ],
       texts: 'Writing',

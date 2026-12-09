@@ -44,7 +44,7 @@ Direção "Foco", escolhida pelo Lucas em 09/12/2026 (opção B, "Vidro", de tr�
 | Textos/artigos (um Markdown cada) | `src/content/artigos/*.md` |
 | Imagens e vídeos das obras (pranchas já compostas) | `src/assets/work/<slug>/` |
 | Fotos do Lucas (Kyoto, Xangai), geradas por `tools/fotos.mjs` | `src/assets/fotos/` |
-| Retratos antigos (fora de uso) | `src/assets/retratos/` |
+| Retratos (o do rio é a foto grande do Sobre) | `src/assets/retratos/` |
 | Kit antigo da Quieto (não é mais importado) | `brand/` |
 | Foto fixa da home e lista de projetos | `src/components/Backdrop.astro`, `src/components/WorkList.astro` |
 | Home / obra / textos | `src/views/Home.astro`, `Room.astro`, `Texts.astro`, `Text.astro` |

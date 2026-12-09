@@ -693,7 +693,7 @@ main {
   background: var(--panel);
 }
 .diptych__a img {
-  object-position: 34% 50%;
+  object-position: 55% 30%;
 }
 .diptych__b img {
   aspect-ratio: 2 / 3;
