@@ -64,7 +64,7 @@ A estrutura dos casos já existe (Desafio, Decisões, Processo, Resultado, "Hoje
 Veja `docs/PROJETOS.md` (estado obra por obra e fatos já levantados) e as perguntas em `material/<slug>/notas.md`.
 
 - Quando as `notas.md` tiverem respostas: ficha (papel, duração), resultados reais, frases de clientes, processo.
-- Acompanha e Acerta abrem a parede desde 06/12/2026: são os casos principais de UX/UI (produtos da Área Central, dados fictícios nas telas, ver `docs/PROJETOS.md`). Os textos das decisões fui eu que escrevi a partir das telas; o Lucas revisa.
+- Acompanha e Acerta estão escondidos desde 10/12/2026 (`hidden` em `src/i18n.ts`): o Lucas está refazendo os dois. Antes abriam a parede (06/12/2026): são os casos principais de UX/UI (produtos da Área Central, dados fictícios nas telas, ver `docs/PROJETOS.md`). Os textos das decisões fui eu que escrevi a partir das telas; o Lucas revisa.
 - Os dois têm a seção "Design system" (`system` em `site.ts`, só figuras com legenda): ícones, componentes e um módulo montado, em frames "ds · …" nas páginas de cópia do Figma. E telas em vídeo (`clip.mjs`): no Acerta a capa, o recorte e a gaveta de filtro; no Acompanha o simulador.
 - yī: marca fictícia, projeto pessoal (dizer sempre que é estudo). `type: 'Projeto pessoal'` em `site.ts` muda a chamada final e o texto do link; o yī usa `type: 'Web'`.
 - neth! já é caso, feito só com o site público. Falta o que só o Lucas tem: telas do painel, quais decisões foram dele, números.

@@ -252,16 +252,26 @@ function localize(p: Project): Project {
 
 const enProjects = pt.projects.map(localize);
 
+/**
+ * Obras escondidas por enquanto: somem da home, dos serviços e das páginas, mas o conteúdo fica em site.ts.
+ * Acompanha e Acerta (10/12/2026): o Lucas está refazendo os dois casos. Para voltar, tire o slug daqui.
+ */
+const hidden = new Set(['acompanha', 'acerta']);
+
 export function content(lang: Lang) {
   const E = lang === 'en';
   return {
     site: E ? { ...pt.site, ...en.site } : pt.site,
     clients: pt.clients,
-    services: pt.services.map((s, i) => (E ? { ...s, ...en.services[i] } : s)),
+    services: pt.services
+      .map((s, i) => (E ? { ...s, ...en.services[i] } : s))
+      .map((s) => ({ ...s, refs: s.refs.filter((r) => !hidden.has(r)) })),
     process: E ? en.process : pt.process,
     bio: E ? en.bio : pt.bio,
     facts: E ? en.facts : pt.facts,
-    projects: (E ? enProjects : pt.projects).map((p, i) => ({ ...p, kind: kindOf(pt.projects[i]) })) as LocalProject[],
+    projects: ((E ? enProjects : pt.projects).map((p, i) => ({ ...p, kind: kindOf(pt.projects[i]) })) as LocalProject[]).filter(
+      (p) => !hidden.has(p.slug),
+    ),
     budgets: budgets[lang],
     mailto: (subject?: string, budget?: string) => mailto(subject, budget, lang),
     whatsapp: (budget?: string) => whatsapp(budget, lang),
